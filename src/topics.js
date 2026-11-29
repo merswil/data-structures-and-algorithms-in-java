@@ -163,7 +163,7 @@ function buildTopics() {
     var s = document.createElement('section'); s.className = 'page topic'; s.id = 't-' + t.key;
     var g = GLANCE[t.key] || {};
     var head = document.createElement('div'); head.className = 'thead';
-    head.innerHTML = '<span class="pill">' + esc(GROUPS[t.w]) + '</span><span class="pill">Topic ' + t.num + '</span><h2>' + esc(t.title) + '</h2>';
+    head.innerHTML = '<span class="pill">' + esc(GROUPS[t.w]) + '</span><span class="pill">Topic ' + t.num + '</span><h2><span class="badge">' + t.num + '</span>' + esc(t.title) + '</h2>';
     s.appendChild(head);
     var tabs = document.createElement('div'); tabs.className = 'tabs subtabs'; tabs.setAttribute('role', 'tablist'); s.appendChild(tabs);
     var panels = {};
@@ -253,6 +253,11 @@ function buildHome() {
   }
   grid.className = 'topicgrid';
   grid.innerHTML = h;
+  var hs = document.getElementById('heroStats');
+  if (hs) {
+    var n = function (v, l) { return '<div class="stat"><b>' + v + '</b><span>' + l + '</span></div>'; };
+    hs.innerHTML = n(TOPICS.length, 'topics') + n(typeof EX !== 'undefined' ? EX.length : 66, 'coding exercises') + n(typeof QZ !== 'undefined' ? QZ.length : 0, 'quiz questions') + n(23, 'runnable Java programs');
+  }
 }
 
 function buildCheat() {
