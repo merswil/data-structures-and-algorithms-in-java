@@ -13,6 +13,13 @@ import java.util.*;
  */
 public class Runner {
     public static void main(String[] a) throws Exception {
+        try { run(a); } catch (Throwable t) {
+            StringWriter sw = new StringWriter(); t.printStackTrace(new PrintWriter(sw));
+            try { write(Paths.get(a[2]), "INTERNAL_ERROR\n" + sw); } catch (Throwable ignore) { }
+        }
+    }
+
+    static void run(String[] a) throws Exception {
         Path src = Paths.get(a[0]), work = Paths.get(a[1]), outFile = Paths.get(a[2]);
         Files.createDirectories(work);
         StringWriter diag = new StringWriter();
@@ -38,13 +45,14 @@ public class Runner {
     }
 
     static boolean compile(Path src, Path work, PrintWriter diag) throws Exception {
-        try { // Eclipse compiler: pure Java, works inside CheerpJ
-            Class<?> c = Class.forName("org.eclipse.jdt.internal.compiler.batch.Main");
-            Constructor<?> k = c.getConstructor(PrintWriter.class, PrintWriter.class, boolean.class, Map.class, Object.class);
-            Object o = k.newInstance(diag, diag, false, null, null);
-            Method cm = c.getMethod("compile", String[].class);
-            return (Boolean) cm.invoke(o, (Object) new String[]{"-17", "-nowarn", "-encoding", "UTF-8", "-cp", System.getProperty("java.class.path"), "-d", work.toString(), src.toString()});
-        } catch (ClassNotFoundException e) { /* fall through: local testing with the JDK compiler */ }
+        Class<?> bc = null;
+        try { bc = Class.forName("org.eclipse.jdt.core.compiler.batch.BatchCompiler"); } catch (ClassNotFoundException e) { /* local testing without ecj */ }
+        if (bc != null) { // Eclipse compiler: pure Java, works inside CheerpJ
+            Class<?> prog = Class.forName("org.eclipse.jdt.core.compiler.CompilationProgress");
+            Method cm = bc.getMethod("compile", String[].class, PrintWriter.class, PrintWriter.class, prog);
+            String[] args = {"-17", "-nowarn", "-encoding", "UTF-8", "-cp", System.getProperty("java.class.path"), "-d", work.toString(), src.toString()};
+            return (Boolean) cm.invoke(null, args, diag, diag, null);
+        }
         javax.tools.JavaCompiler jc = javax.tools.ToolProvider.getSystemJavaCompiler();
         if (jc == null) { diag.println("No Java compiler is available."); return false; }
         return jc.run(null, null, new WriterOut(diag), "-encoding", "UTF-8", "-cp", System.getProperty("java.class.path"), "-d", work.toString(), src.toString()) == 0;

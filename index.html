@@ -3080,7 +3080,7 @@ function runJava(code, onStage) {
     var outp = '/files/out' + n + '.txt';
     return cheerpjRunMain('Runner', base + 'runner.jar:' + base + 'ecj.jar:' + base + 'tra2017.jar', '/str/Demo' + n + '/Demo.java', '/files/w' + n, outp)
       .then(function () { return cjFileBlob(outp); })
-      .then(function (b) { return b.text(); })
+      .then(function (b) { return b ? b.text() : 'INTERNAL_ERROR\nThe Java runner finished without writing a result. Open the browser console (F12) for details. Check that java-runtime/ecj.jar, runner.jar and tra2017.jar all load (Network tab, no red 404 lines).'; })
       .then(function (t) {
         var i = t.indexOf('\n'), st = t.slice(0, i), body = t.slice(i + 1);
         body = body.split('\n').filter(function (l) { return !/^\s+at (java\.base\/jdk\.internal\.reflect|java\.base\/java\.lang\.reflect|Runner\.)/.test(l); }).join('\n');
@@ -3218,8 +3218,9 @@ function wireCodePanel(root, key) {
         if (r.status === 'OK') jr.innerHTML = '<pre class="code">' + esc(r.text) + '</pre><p class="small good">Ran with exit status 0.</p>';
         else if (r.status === 'COMPILE_ERROR') jr.innerHTML = '<div class="exout bad"><b>Compile error</b><pre class="code">' + esc(r.text) + '</pre></div>';
         else if (r.status === 'RUNTIME_ERROR') jr.innerHTML = '<div class="exout bad"><b>The program stopped with an exception</b><pre class="code">' + esc(r.text) + '</pre></div>';
+        else if (r.status === 'INTERNAL_ERROR') jr.innerHTML = '<div class="exout bad"><b>The Java runner failed</b><pre class="code">' + esc(r.text) + '</pre><p class="small">Send this message to your helper if it keeps happening.</p></div>';
         else if (r.text === 'NOHOST') jr.innerHTML = '<div class="callout warn"><b class="t">Open the hosted site</b>Real Java runs on the published website (GitHub Pages), because the Java runtime files are loaded from there. In this preview use the stored output below, or open <code>https://' + 'merswil.github.io/data-structures-and-algorithms-in-java/</code>.</div>';
-        else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code> and <code>java-runtime/ecj.jar</code> may be missing on the site.</p></div>';
+        else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code>, <code>ecj.jar</code> and <code>tra2017.jar</code> may be missing on the site.</p></div>';
       });
     }
     jed.oninput = function () { try { localStorage.setItem('dsa2-java-' + key + (vid === 'tra' ? '-tra' : ''), jed.value); } catch (e) { } };

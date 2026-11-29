@@ -123,8 +123,9 @@ function wireCodePanel(root, key) {
         if (r.status === 'OK') jr.innerHTML = '<pre class="code">' + esc(r.text) + '</pre><p class="small good">Ran with exit status 0.</p>';
         else if (r.status === 'COMPILE_ERROR') jr.innerHTML = '<div class="exout bad"><b>Compile error</b><pre class="code">' + esc(r.text) + '</pre></div>';
         else if (r.status === 'RUNTIME_ERROR') jr.innerHTML = '<div class="exout bad"><b>The program stopped with an exception</b><pre class="code">' + esc(r.text) + '</pre></div>';
+        else if (r.status === 'INTERNAL_ERROR') jr.innerHTML = '<div class="exout bad"><b>The Java runner failed</b><pre class="code">' + esc(r.text) + '</pre><p class="small">Send this message to your helper if it keeps happening.</p></div>';
         else if (r.text === 'NOHOST') jr.innerHTML = '<div class="callout warn"><b class="t">Open the hosted site</b>Real Java runs on the published website (GitHub Pages), because the Java runtime files are loaded from there. In this preview use the stored output below, or open <code>https://' + 'merswil.github.io/data-structures-and-algorithms-in-java/</code>.</div>';
-        else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code> and <code>java-runtime/ecj.jar</code> may be missing on the site.</p></div>';
+        else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code>, <code>ecj.jar</code> and <code>tra2017.jar</code> may be missing on the site.</p></div>';
       });
     }
     jed.oninput = function () { try { localStorage.setItem('dsa2-java-' + key + (vid === 'tra' ? '-tra' : ''), jed.value); } catch (e) { } };

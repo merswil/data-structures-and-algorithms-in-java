@@ -23,7 +23,7 @@ function runJava(code, onStage) {
     var outp = '/files/out' + n + '.txt';
     return cheerpjRunMain('Runner', base + 'runner.jar:' + base + 'ecj.jar:' + base + 'tra2017.jar', '/str/Demo' + n + '/Demo.java', '/files/w' + n, outp)
       .then(function () { return cjFileBlob(outp); })
-      .then(function (b) { return b.text(); })
+      .then(function (b) { return b ? b.text() : 'INTERNAL_ERROR\nThe Java runner finished without writing a result. Open the browser console (F12) for details. Check that java-runtime/ecj.jar, runner.jar and tra2017.jar all load (Network tab, no red 404 lines).'; })
       .then(function (t) {
         var i = t.indexOf('\n'), st = t.slice(0, i), body = t.slice(i + 1);
         body = body.split('\n').filter(function (l) { return !/^\s+at (java\.base\/jdk\.internal\.reflect|java\.base\/java\.lang\.reflect|Runner\.)/.test(l); }).join('\n');
