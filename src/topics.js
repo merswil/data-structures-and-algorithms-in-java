@@ -76,10 +76,16 @@ function codePanel(key) {
   if (!jv) return '<p class="small">No program for this topic.</p>';
   var h = '';
   js = null;
-  if (jv) h += '<div class="runbox javabox"><div class="runbar"><b class="jb">Java version</b><span class="grow"></span><button type="button" class="primary" data-ja="run">Run Java</button><button type="button" data-ja="reset">Reset</button><button type="button" data-ja="copy">Copy</button><button type="button" data-ja="dl">Download</button></div>' +
-    '<p class="small">Real Java: your code is compiled and run in the browser by a Java virtual machine (CheerpJ). Edit anything and press <b>Run Java</b> (or Ctrl + Enter). The class must be called <code>Demo</code>.</p>' +
-    '<textarea class="exeditor jed" spellcheck="false" rows="18" aria-label="Demo.java for ' + key + '">' + esc(jv.code) + '</textarea><div class="runout jrun" aria-live="polite"><span class="small">Output appears here. The output of a run on a JDK is stored below for comparison.</span></div>' +
-    '<details class="jstored"><summary>Output of a reference run on a JDK</summary><pre class="code jout">' + esc(jv.out) + '</pre></details></div>';
+  if (jv) {
+    var vs = [{ id: 'plain', title: 'Java version', d: jv }];
+    if (jv.tra) vs.push({ id: 'tra', title: 'The same topic with the course library (fi.uef.cs.tra)', d: jv.tra });
+    vs.forEach(function (v) {
+      h += '<div class="runbox javabox" data-v="' + v.id + '"><div class="runbar"><b class="jb">' + esc(v.title) + '</b><span class="grow"></span><button type="button" class="primary" data-ja="run">Run Java</button><button type="button" data-ja="reset">Reset</button><button type="button" data-ja="copy">Copy</button><button type="button" data-ja="dl">Download</button></div>' +
+        '<p class="small">Real Java: your code is compiled and run in the browser by a Java virtual machine (CheerpJ). Edit anything and press <b>Run Java</b> (or Ctrl + Enter). The class must be called <code>Demo</code>.' + (v.id === 'tra' ? ' The course library <code>tra2017.jar</code> is already on the class path, so <code>import fi.uef.cs.tra.*;</code> works.' : '') + '</p>' +
+        '<textarea class="exeditor jed" spellcheck="false" rows="18" aria-label="' + esc(v.title) + ' for ' + key + '">' + esc(v.d.code) + '</textarea><div class="runout jrun" aria-live="polite"><span class="small">Output appears here. The output of a run on a JDK is stored below for comparison.</span></div>' +
+        '<details class="jstored"><summary>Output of a reference run on a JDK</summary><pre class="code jout">' + esc(v.d.out) + '</pre></details></div>';
+    });
+  }
   return h;
 }
 function wireCodePanel(root, key) {
@@ -106,10 +112,10 @@ function wireCodePanel(root, key) {
       else if (a === 'copyjs') copyText(ed.value, out);
     };
   });
-  var box = root.querySelector('.javabox');
-  if (box) {
+  root.querySelectorAll('.javabox').forEach(function (box) {
+    var vid = box.getAttribute('data-v'), vd = vid === 'tra' ? jv.tra : jv;
     var jed = box.querySelector('.jed'), jr = box.querySelector('.jrun');
-    var js2 = null; try { js2 = localStorage.getItem('dsa2-java-' + key); } catch (e) { }
+    var js2 = null; try { js2 = localStorage.getItem('dsa2-java-' + key + (vid === 'tra' ? '-tra' : '')); } catch (e) { }
     if (js2) jed.value = js2;
     function jrun() {
       jr.innerHTML = '<span class="small">Starting …</span>';
@@ -121,7 +127,7 @@ function wireCodePanel(root, key) {
         else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code> and <code>java-runtime/ecj.jar</code> may be missing on the site.</p></div>';
       });
     }
-    jed.oninput = function () { try { localStorage.setItem('dsa2-java-' + key, jed.value); } catch (e) { } };
+    jed.oninput = function () { try { localStorage.setItem('dsa2-java-' + key + (vid === 'tra' ? '-tra' : ''), jed.value); } catch (e) { } };
     jed.onkeydown = function (ev) {
       if (ev.key === 'Tab') { ev.preventDefault(); var s = jed.selectionStart; jed.value = jed.value.slice(0, s) + '    ' + jed.value.slice(jed.selectionEnd); jed.selectionStart = jed.selectionEnd = s + 4; jed.oninput(); }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); jrun(); }
@@ -130,12 +136,12 @@ function wireCodePanel(root, key) {
       b.onclick = function () {
         var a = b.getAttribute('data-ja');
         if (a === 'run') jrun();
-        else if (a === 'reset') { jed.value = jv.code; jed.oninput(); jr.innerHTML = '<span class="small">Original program restored.</span>'; }
+        else if (a === 'reset') { jed.value = vd.code; jed.oninput(); jr.innerHTML = '<span class="small">Original program restored.</span>'; }
         else if (a === 'copy') copyText(jed.value, jr);
         else if (a === 'dl') { try { exDownload('Demo.java', jed.value); jr.innerHTML = '<span class="small">If nothing was saved (some viewers block downloads), use Copy and paste into a file named Demo.java.</span>'; } catch (e) { jr.innerHTML = '<span class="small">Download blocked here: use Copy.</span>'; } }
       };
     });
-  }
+  });
 }
 
 /* ---------- worked questions, quiz and past-exam questions of one topic ---------- */

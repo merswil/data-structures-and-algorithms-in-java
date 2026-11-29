@@ -43,11 +43,11 @@ public class Runner {
             Constructor<?> k = c.getConstructor(PrintWriter.class, PrintWriter.class, boolean.class, Map.class, Object.class);
             Object o = k.newInstance(diag, diag, false, null, null);
             Method cm = c.getMethod("compile", String[].class);
-            return (Boolean) cm.invoke(o, (Object) new String[]{"-17", "-nowarn", "-proceedOnError:false", "-d", work.toString(), src.toString()});
+            return (Boolean) cm.invoke(o, (Object) new String[]{"-17", "-nowarn", "-encoding", "UTF-8", "-cp", System.getProperty("java.class.path"), "-d", work.toString(), src.toString()});
         } catch (ClassNotFoundException e) { /* fall through: local testing with the JDK compiler */ }
         javax.tools.JavaCompiler jc = javax.tools.ToolProvider.getSystemJavaCompiler();
         if (jc == null) { diag.println("No Java compiler is available."); return false; }
-        return jc.run(null, null, new WriterOut(diag), "-d", work.toString(), src.toString()) == 0;
+        return jc.run(null, null, new WriterOut(diag), "-encoding", "UTF-8", "-cp", System.getProperty("java.class.path"), "-d", work.toString(), src.toString()) == 0;
     }
     static class WriterOut extends OutputStream { final PrintWriter w; WriterOut(PrintWriter w) { this.w = w; } public void write(int b) { w.write(b); } }
 

@@ -21,7 +21,7 @@ function runJava(code, onStage) {
     var base = '/app' + jrtBase() + 'java-runtime/';
     cheerpOSAddStringFile('/str/Demo' + n + '/Demo.java', code);
     var outp = '/files/out' + n + '.txt';
-    return cheerpjRunMain('Runner', base + 'runner.jar:' + base + 'ecj.jar', '/str/Demo' + n + '/Demo.java', '/files/w' + n, outp)
+    return cheerpjRunMain('Runner', base + 'runner.jar:' + base + 'ecj.jar:' + base + 'tra2017.jar', '/str/Demo' + n + '/Demo.java', '/files/w' + n, outp)
       .then(function () { return cjFileBlob(outp); })
       .then(function (b) { return b.text(); })
       .then(function (t) {
