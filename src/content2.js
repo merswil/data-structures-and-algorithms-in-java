@@ -154,7 +154,7 @@ function initExam() {
   };
   document.getElementById('tReset').onclick = function () { clearInterval(examTimer); examTimer = null; examLeft = 7200; fmt(); b.textContent = 'Start timer'; state.textContent = 'Not started. No book, no notes, no computer.'; };
   var th = document.getElementById('themeBtn');
-  function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); th.textContent = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'; }
+  function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); th.title = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'; }
   var saved = 'dark'; try { saved = localStorage.getItem('dsa2-theme') || 'dark'; } catch (e) { }
   applyTheme(saved);
   th.onclick = function () { var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('dsa2-theme', t); } catch (e) { } };

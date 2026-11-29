@@ -73,13 +73,13 @@ function copyText(t, msgEl) {
 
 function codePanel(key) {
   var js = typeof JSDEMO !== 'undefined' && JSDEMO[key], jv = typeof JDEMO !== 'undefined' && JDEMO[key];
-  if (!js && !jv) return '<p class="small">No program for this topic.</p>';
-  var h = '<div class="callout"><b class="t">Run it right here</b>This is a small program that explains the topic. Press <b>Run</b> (or Ctrl + Enter): it executes in your browser and prints its steps. Edit anything and run again; <b>Reset</b> restores the original. The same program exists in <b>Java</b> below, because the exam is in Java.</div>';
-  if (js) h += '<div class="runbox"><div class="runbar"><b>JavaScript version</b><span class="grow"></span><button type="button" class="primary" data-a="run">Run</button><button type="button" data-a="reset">Reset</button><button type="button" data-a="copyjs">Copy</button></div><textarea class="exeditor jsed" spellcheck="false" rows="16" aria-label="Program for ' + key + '">' + esc(js.code) + '</textarea><div class="runout" aria-live="polite"><span class="small">Output appears here.</span></div></div>';
-  if (jv) h += '<details class="jcode"><summary>Java version <span class="small">Demo.java, ' + jv.code.split('\n').length + ' lines. Run it on your computer with <code>java Demo.java</code> (JDK 11 or newer)</span></summary>' +
-    '<p class="small">A browser cannot run Java, so the output below was captured from a real run on a JDK. Copy or download the file and compare your own run with it.</p>' +
-    '<div class="jbar"><button type="button" data-j="code" aria-pressed="true">Code</button><button type="button" data-j="out" aria-pressed="false">Output of the Java run</button><span class="grow"></span><button type="button" data-j="copy">Copy</button><button type="button" data-j="dl">Download Demo.java</button></div>' +
-    '<textarea class="exeditor jed" spellcheck="false" rows="18" readonly aria-label="Demo.java for ' + key + '">' + esc(jv.code) + '</textarea><pre class="code jout" hidden>' + esc(jv.out) + '</pre><p class="small jmsg" aria-live="polite"></p></details>';
+  if (!jv) return '<p class="small">No program for this topic.</p>';
+  var h = '';
+  js = null;
+  if (jv) h += '<div class="runbox javabox"><div class="runbar"><b class="jb">Java version</b><span class="grow"></span><button type="button" class="primary" data-ja="run">Run Java</button><button type="button" data-ja="reset">Reset</button><button type="button" data-ja="copy">Copy</button><button type="button" data-ja="dl">Download</button></div>' +
+    '<p class="small">Real Java: your code is compiled and run in the browser by a Java virtual machine (CheerpJ). Edit anything and press <b>Run Java</b> (or Ctrl + Enter). The class must be called <code>Demo</code>.</p>' +
+    '<textarea class="exeditor jed" spellcheck="false" rows="18" aria-label="Demo.java for ' + key + '">' + esc(jv.code) + '</textarea><div class="runout jrun" aria-live="polite"><span class="small">Output appears here. The output of a run on a JDK is stored below for comparison.</span></div>' +
+    '<details class="jstored"><summary>Output of a reference run on a JDK</summary><pre class="code jout">' + esc(jv.out) + '</pre></details></div>';
   return h;
 }
 function wireCodePanel(root, key) {
@@ -106,15 +106,33 @@ function wireCodePanel(root, key) {
       else if (a === 'copyjs') copyText(ed.value, out);
     };
   });
-  var box = root.querySelector('.jcode');
+  var box = root.querySelector('.javabox');
   if (box) {
-    var jed = box.querySelector('.jed'), jout = box.querySelector('.jout'), msg = box.querySelector('.jmsg');
-    box.querySelectorAll('.jbar button').forEach(function (b) {
+    var jed = box.querySelector('.jed'), jr = box.querySelector('.jrun');
+    var js2 = null; try { js2 = localStorage.getItem('dsa2-java-' + key); } catch (e) { }
+    if (js2) jed.value = js2;
+    function jrun() {
+      jr.innerHTML = '<span class="small">Starting …</span>';
+      runJava(jed.value, function (m) { jr.innerHTML = '<span class="small">' + esc(m) + '</span>'; }).then(function (r) {
+        if (r.status === 'OK') jr.innerHTML = '<pre class="code">' + esc(r.text) + '</pre><p class="small good">Ran with exit status 0.</p>';
+        else if (r.status === 'COMPILE_ERROR') jr.innerHTML = '<div class="exout bad"><b>Compile error</b><pre class="code">' + esc(r.text) + '</pre></div>';
+        else if (r.status === 'RUNTIME_ERROR') jr.innerHTML = '<div class="exout bad"><b>The program stopped with an exception</b><pre class="code">' + esc(r.text) + '</pre></div>';
+        else if (r.text === 'NOHOST') jr.innerHTML = '<div class="callout warn"><b class="t">Open the hosted site</b>Real Java runs on the published website (GitHub Pages), because the Java runtime files are loaded from there. In this preview use the stored output below, or open <code>https://' + 'merswil.github.io/data-structures-and-algorithms-in-java/</code>.</div>';
+        else jr.innerHTML = '<div class="exout bad"><b>The Java runtime could not start</b><p>' + esc(r.text === 'LOADER' ? 'The CheerpJ loader could not be downloaded. Check your internet connection and try again.' : r.text) + '</p><p class="small">If the problem stays, the files <code>java-runtime/runner.jar</code> and <code>java-runtime/ecj.jar</code> may be missing on the site.</p></div>';
+      });
+    }
+    jed.oninput = function () { try { localStorage.setItem('dsa2-java-' + key, jed.value); } catch (e) { } };
+    jed.onkeydown = function (ev) {
+      if (ev.key === 'Tab') { ev.preventDefault(); var s = jed.selectionStart; jed.value = jed.value.slice(0, s) + '    ' + jed.value.slice(jed.selectionEnd); jed.selectionStart = jed.selectionEnd = s + 4; jed.oninput(); }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); jrun(); }
+    };
+    box.querySelectorAll('[data-ja]').forEach(function (b) {
       b.onclick = function () {
-        var a = b.getAttribute('data-j');
-        if (a === 'code' || a === 'out') { jed.hidden = a !== 'code'; jout.hidden = a !== 'out'; box.querySelector('[data-j=code]').setAttribute('aria-pressed', a === 'code'); box.querySelector('[data-j=out]').setAttribute('aria-pressed', a === 'out'); }
-        else if (a === 'copy') copyText(jv.code, msg);
-        else if (a === 'dl') { try { exDownload('Demo.java', jv.code); msg.textContent = 'If nothing was saved (some viewers block downloads), use Copy and paste into a file named Demo.java.'; } catch (e) { msg.textContent = 'Download blocked here: use Copy.'; } }
+        var a = b.getAttribute('data-ja');
+        if (a === 'run') jrun();
+        else if (a === 'reset') { jed.value = jv.code; jed.oninput(); jr.innerHTML = '<span class="small">Original program restored.</span>'; }
+        else if (a === 'copy') copyText(jed.value, jr);
+        else if (a === 'dl') { try { exDownload('Demo.java', jed.value); jr.innerHTML = '<span class="small">If nothing was saved (some viewers block downloads), use Copy and paste into a file named Demo.java.</span>'; } catch (e) { jr.innerHTML = '<span class="small">Download blocked here: use Copy.</span>'; } }
       };
     });
   }
@@ -141,7 +159,6 @@ function questionsPanel(key) {
 
 /* ---------- build everything ---------- */
 var SUBTABS = [['theory', 'Theory'], ['lab', 'Visual lab'], ['code', 'Program'], ['ex', 'Exercises'], ['q', 'Questions'], ['quiz', 'Quiz']];
-var TOPIC_TAB = {};
 
 function buildTopics() {
   var main = document.querySelector('main'), firstOld = document.getElementById('home').nextElementSibling;
@@ -165,11 +182,9 @@ function buildTopics() {
     var head = document.createElement('div'); head.className = 'thead';
     head.innerHTML = '<span class="pill">' + esc(GROUPS[t.w]) + '</span><span class="pill">Topic ' + t.num + '</span><h2><span class="badge">' + t.num + '</span>' + esc(t.title) + '</h2>';
     s.appendChild(head);
-    var tabs = document.createElement('div'); tabs.className = 'tabs subtabs'; tabs.setAttribute('role', 'tablist'); s.appendChild(tabs);
     var panels = {};
-    SUBTABS.forEach(function (st) { var p = document.createElement('div'); p.className = 'panel'; p.setAttribute('data-p', st[0]); p.hidden = true; s.appendChild(p); panels[st[0]] = p; });
+    SUBTABS.forEach(function (st) { var p = document.createElement('div'); p.className = 'panel'; p.setAttribute('data-p', st[0]); s.appendChild(p); panels[st[0]] = p; });
     /* theory */
-    if (g.idea) { var gl = document.createElement('div'); gl.className = 'glance'; gl.innerHTML = '<div><b>In one line</b>' + esc(g.idea) + '</div><div><b>Cost</b>' + esc(g.cost) + '</div><div><b>In the exam</b>' + esc(g.exam) + '</div>'; panels.theory.appendChild(gl); }
     t.theory.forEach(function (el) { panels.theory.appendChild(el); });
     /* lab */
     t.labs.forEach(function (el) { panels.lab.appendChild(el); });
@@ -179,15 +194,13 @@ function buildTopics() {
     mountExercises(panels.ex, EX.filter(function (e) { return e.topic === t.key; }));
     panels.q.innerHTML = questionsPanel(t.key);
     renderQuiz(panels.quiz, t.key);
-    /* sub-tab buttons (hide the ones that are empty) */
-    var counts = { lab: t.labs.length, ex: EX.filter(function (e) { return e.topic === t.key; }).length, quiz: QZ.filter(function (q) { return q.topic === t.key; }).length };
+    /* one page: a heading before every section, empty sections are dropped */
+    var empty = { lab: !t.labs.length, ex: !EX.some(function (e) { return e.topic === t.key; }), quiz: !QZ.some(function (q) { return q.topic === t.key; }), q: /^<p class="small">No separate/.test(panels.q.innerHTML) };
     SUBTABS.forEach(function (st) {
-      if (counts[st[0]] === 0) return;
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-t', st[0]);
-      b.innerHTML = st[1] + (counts[st[0]] ? ' <span class="cnt">' + counts[st[0]] + '</span>' : '');
-      tabs.appendChild(b);
+      var p = panels[st[0]];
+      if (empty[st[0]] || !p.innerHTML.trim() && !p.children.length) { p.remove(); return; }
+      var h = document.createElement('h3'); h.className = 'sec'; h.id = t.key + '-' + st[0]; h.textContent = st[1]; p.insertBefore(h, p.firstChild);
     });
-    tabs.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; showTab(t.key, b.getAttribute('data-t')); };
     /* previous / next */
     var nav = document.createElement('div'); nav.className = 'topicnav';
     var prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
@@ -196,15 +209,7 @@ function buildTopics() {
     main.insertBefore(s, firstOld);
   });
   for (w = 1; w <= 6; w++) { var old = document.getElementById('w' + w); if (old) old.remove(); }
-  TOPICS.forEach(function (t) { showTab(t.key, 'theory'); });
 }
-function showTab(key, tab) {
-  var s = document.getElementById('t-' + key); if (!s) return;
-  TOPIC_TAB[key] = tab;
-  s.querySelectorAll('.subtabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-t') === tab)); b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === tab)); });
-  s.querySelectorAll(':scope > .panel').forEach(function (p) { p.hidden = p.getAttribute('data-p') !== tab; });
-}
-
 function buildNav() {
   var nav = document.getElementById('navTopics'); if (!nav) return;
   var h = '';
@@ -235,6 +240,8 @@ function refreshProgress() {
     document.querySelectorAll('[data-dot="' + t.key + '"]').forEach(function (d) { d.textContent = list.length ? n + '/' + list.length : ''; d.className = 'dot' + (list.length && n === list.length ? ' full' : n ? ' part' : ''); });
   });
   var total = EX.filter(function (e) { return solved[e.id]; }).length;
+  TOPICS.forEach(function (t) { var l = EX.filter(function (e) { return e.topic === t.key; }), n = l.filter(function (e) { return solved[e.id]; }).length; document.querySelectorAll('[data-bar="' + t.key + '"]').forEach(function (i) { i.style.width = (l.length ? Math.round(n / l.length * 100) : 0) + '%'; }); });
+  var pill = document.getElementById('progressPill'); if (pill) pill.textContent = total + ' solved';
   var bar = document.getElementById('homeProg');
   if (bar) {
     var qs = {}; try { qs = JSON.parse(localStorage.getItem(QZ_KEY) || '{}'); } catch (e) { }
@@ -245,13 +252,16 @@ function refreshProgress() {
 
 function buildHome() {
   var grid = document.querySelector('#home .mapgrid'); if (!grid) return;
-  var h = '';
+  var h = '', roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   for (var w = 1; w <= 6; w++) {
-    h += '<div class="gblock"><h4>' + esc(GROUPS[w]) + '</h4>';
-    TOPICS.filter(function (t) { return t.w === w; }).forEach(function (t) { var g = GLANCE[t.key] || {}; h += '<a href="#t-' + t.key + '"><b>' + t.num + ' · ' + esc(t.title) + '</b><span>' + esc(g.idea || '') + '</span></a>'; });
-    h += '</div>';
+    h += '<section class="part-card"><div class="part-head"><span class="part-id">Part ' + roman[w - 1] + '</span><h3>' + esc(GROUPS[w]) + '</h3></div><ul class="mod-list">';
+    TOPICS.filter(function (t) { return t.w === w; }).forEach(function (t) {
+      var n = EX.filter(function (e) { return e.topic === t.key; }).length;
+      h += '<li class="mod-row"><a class="mod-link" href="#t-' + t.key + '"><span class="num">' + t.num + '</span><span class="t">' + esc(t.title) + '</span></a><a class="mod-practice" href="#t-' + t.key + '"><span class="bar"><i data-bar="' + t.key + '" style="width:0%"></i></span><span class="cnt">' + (n ? n + ' exercise' + (n > 1 ? 's' : '') : 'program + quiz') + '</span></a></li>';
+    });
+    h += '</ul></section>';
   }
-  grid.className = 'topicgrid';
+  grid.className = 'curriculum';
   grid.innerHTML = h;
   var hs = document.getElementById('heroStats');
   if (hs) {
@@ -275,3 +285,10 @@ function appInit() {
   buildCheat();
   refreshProgress();
 }
+
+/* top navigation: highlight the current section */
+function setTop() {
+  var id = (location.hash || '#home').slice(1); if (/^t-/.test(id)) id = 'home';
+  document.querySelectorAll('#topnav a').forEach(function (a) { if (a.getAttribute('data-top') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange', setTop); setTop();

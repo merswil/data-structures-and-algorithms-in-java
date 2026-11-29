@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Download the Eclipse Java compiler (ecj) for the in-browser Java runner
+        run: curl -fSL -o java-runtime/ecj.jar https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar && ls -l java-runtime
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
