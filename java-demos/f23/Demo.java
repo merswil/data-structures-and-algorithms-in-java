@@ -7,6 +7,7 @@ import java.util.*;
 public class Demo {
     static final int WHITE = 0, GRAY = 1, BLACK = 2;
     static final String NAMES = "ABCD";
+    static String pad(int n) { StringBuilder s = new StringBuilder(); for (int i = 0; i < n; i++) s.append("  "); return s.toString(); }
     static int[][] adj = {{1, 3}, {2}, {0}, {}};
     static int[] color = new int[4], tin = new int[4], tout = new int[4];
     static int clock = 0;
@@ -15,18 +16,18 @@ public class Demo {
     static void dfs(int v, int depth) {
         color[v] = GRAY;                           // entered, not finished: v is on the current path
         tin[v] = ++clock;
-        System.out.println("  ".repeat(depth) + "enter " + NAMES.charAt(v) + "  (now GRAY)");
+        System.out.println(pad(depth) + "enter " + NAMES.charAt(v) + "  (now GRAY)");
         for (int w : adj[v]) {
             String type;
             if (color[w] == WHITE) type = "tree edge";
             else if (color[w] == GRAY) { type = "BACK edge -> cycle!"; cycle = true; }   // target is on the current path
             else type = tin[v] < tin[w] ? "forward edge" : "cross edge";                  // target already BLACK
-            System.out.println("  ".repeat(depth) + NAMES.charAt(v) + "->" + NAMES.charAt(w) + " is a " + type + "  (target colour " + new String[]{"WHITE", "GRAY", "BLACK"}[color[w]] + ")");
+            System.out.println(pad(depth) + NAMES.charAt(v) + "->" + NAMES.charAt(w) + " is a " + type + "  (target colour " + new String[]{"WHITE", "GRAY", "BLACK"}[color[w]] + ")");
             if (color[w] == WHITE) dfs(w, depth + 1);
         }
         color[v] = BLACK;                          // finished
         tout[v] = ++clock;
-        System.out.println("  ".repeat(depth) + "leave " + NAMES.charAt(v) + "  (now BLACK)");
+        System.out.println(pad(depth) + "leave " + NAMES.charAt(v) + "  (now BLACK)");
     }
 
     public static void main(String[] args) {
