@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures and Algorithms in Java</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+%%CSS%%
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><button id="menuBtn" type="button" aria-label="Open the menu">☰ Menu</button><b>Data Structures and Algorithms in Java</b></header>
+<div class="scrim" id="scrim"></div>
+<nav class="rail" aria-label="Topics">
+  <h1>Data Structures and Algorithms in Java</h1>
+  <p class="sub">University of Eastern Finland · Data Structures and Algorithms II</p>
+  <a href="#home" class="navtop">Start here</a>
+  <a href="#cheat" class="navtop">Cheat sheet<small>every algorithm on one page</small></a>
+  <input id="navSearch" type="search" placeholder="Find a topic …" aria-label="Find a topic">
+  <div id="navTopics"></div>
+  <div class="navgroup"><div class="navhead">Practice and exams</div>
+    <a href="#code">All code exercises</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#bank">Past exam questions</a>
+    <a href="#exam">Sample exams</a>
+  </div>
+  <button class="theme" id="themeBtn" type="button">Switch to light theme</button>
+</nav>
+<main>
+
+<section class="page" id="home">
+  <h2>Data Structures and Algorithms in Java</h2>
+  <p class="lede">Every algorithm of the course, runnable one step at a time, with the theory written out, practice questions with full solutions, and a timed sample exam at the end. Every topic has its own tab. Open a topic and you find the theory, a visual lab, a program you can run, exercises with hidden tests, questions and a quiz, all in one place.</p>
+  <div id="homeProg"></div>
+  <div class="mapgrid"></div>
+  <div class="topicgrid practicegrid">
+    <div class="gblock"><h4>Practice and exams</h4>
+    <a href="#code"><b>All code exercises</b><span>Every programming exercise in one list. Write the code in the box, run it against hidden tests.</span></a>
+    <a href="#quiz"><b>Quiz</b><span>Auto-graded multiple choice with an explanation after every answer.</span></a>
+    <a href="#bank"><b>Past exam questions</b><span>The real questions from the past papers, each with a model answer.</span></a>
+    <a href="#exam"><b>Sample exams</b><span>Paper A and Paper B, 60 points, 2 hours, with a timer.</span></a>
+    <a href="#cheat"><b>Cheat sheet</b><span>All algorithms, costs and exam tasks on one page.</span></a></div>
+  </div>
+  <h3>How a topic tab works</h3>
+  <p>Each topic has the same six sub-tabs. <b>Theory</b> explains the idea with a diagram. <b>Visual lab</b> lets you step through the algorithm. <b>Program</b> is a short program that explains the topic: run it in the box, change it, run it again (the Java version is next to it). <b>Exercises</b> are functions you write yourself and test in the browser. <b>Questions</b> are worked questions and real past-paper questions. <b>Quiz</b> checks the main ideas.</p>
+  <h3>How to use the lab</h3>
+  <p>Every lab has the same controls. <b>Next</b> and <b>Back</b> move one step; the yellow bar above the picture says in words what just happened and why. <b>Play</b> runs the steps automatically, and the slider jumps anywhere. Most labs also let you change the input (the graph, a word, the numbers) and rebuild the run at once.</p>
+  <p>A good routine for each topic is: read the short theory, predict the next step before pressing Next, finish the lab, run and change the program, solve the exercises, then close the page and do the practice question on paper before opening its solution. In the exam you earn marks for visible steps, so always write the table or the level sums, not only the final answer.</p>
+  <div class="callout"><b class="t">About the Java answers</b>Code uses the course library <code>fi.uef.cs.tra</code> (<code>tra2017.jar</code>): <code>DiGraph</code> and <code>Graph</code> hold <code>Vertex</code> objects. The colours are the constants <code>DiGraph.WHITE</code>, <code>DiGraph.GRAY</code>, <code>DiGraph.BLACK</code> (for an undirected <code>Graph</code>, <code>Graph.WHITE</code> and so on), and the colour of a new vertex is undefined, so every method sets all colours first. The Java answers on this page were compiled and run against the real jar.</div>
+  <h3>Exam tasks and where to practise</h3>
+  <div class="tw"><table><thead><tr><th>Typical exam task</th><th>Topic tabs</th></tr></thead><tbody>
+  <tr><td>True/false claims about O, Θ, Ω; counting loop iterations; predicting running time</td><td><a href="#t-f11">1.1</a> <a href="#t-f12">1.2</a> <a href="#t-f13">1.3</a> <a href="#t-f14">1.4</a> <a href="#t-f15">1.5</a></td></tr>
+  <tr><td>Recursion tree with level sums; recurrence solved to a class</td><td><a href="#t-f21">2.1</a></td></tr>
+  <tr><td>Write Java with DFS or BFS (cycle, reachability, components, sink, countWithin)</td><td><a href="#t-f23">2.3</a> <a href="#t-f34">3.4</a></td></tr>
+  <tr><td>Hand simulation: Dijkstra, Kruskal/Prim, Floyd, SCC, articulation points</td><td><a href="#t-f24">2.4</a> <a href="#t-f31">3.1</a> <a href="#t-f32">3.2</a> <a href="#t-f33">3.3</a> <a href="#t-f35">3.5</a></td></tr>
+  <tr><td>Matching, maximum flow and minimum cut; dynamic programming tables</td><td><a href="#t-f41">4.1</a> <a href="#t-f42">4.2</a> <a href="#t-f43">4.3</a></td></tr>
+  <tr><td>Prefix function, suffix array, edit distance, Aho–Corasick</td><td><a href="#t-f51">5.1</a> <a href="#t-f52">5.2</a> <a href="#t-f53">5.3</a> <a href="#t-f54">5.4</a></td></tr>
+  <tr><td>B-tree insertion and disk-access counts</td><td><a href="#t-f61">6.1</a> <a href="#t-f62">6.2</a></td></tr>
+  </tbody></table></div>
+
+</section>
+
+<!-- ============================ WEEK 1 ============================ -->
+<section class="page" id="w1">
+  <span class="pill">Week 1</span><h2>Complexity and measuring</h2>
+  <p class="lede">How to say, in one symbol, how the running time of an algorithm grows with the size of its input, and how to compute that symbol from code.</p>
+
+  <h3>1.1 What complexity measures</h3>
+  <p>The <b>input size</b> n is the quantity the work depends on (the number of list elements, or V and E for a graph). The <b>time complexity</b> is the number of basic steps (comparisons, assignments, array accesses) as a function of n. We do not count seconds, because seconds depend on the machine. We count steps and keep only the <b>growth rate</b>, because for large n the growth rate decides everything. The <b>space complexity</b> is the extra memory an algorithm needs, counted the same way.</p>
+  <p>Three notations describe growth, and the exam asks you to tell them apart. <b>O(f(n))</b> is an <i>upper bound</i>: the running time grows no faster than f(n) (apart from a constant factor, for large n). <b>Ω(f(n))</b> is a <i>lower bound</i>: it grows at least as fast. <b>Θ(f(n))</b> means both: it grows exactly like f(n). The small versions are strict: <b>o(f)</b> means strictly slower than f, <b>ω(f)</b> strictly faster. So n² = o(n² log n) is true, but n² = Θ(n² log n) is false.</p>
+  <div class="callout"><b class="t">Rules for dropping terms</b>Drop constant factors (5n² → n²) and lower-order terms (n² + 10n → n²). Keep the fastest-growing term. Logarithm bases do not matter, because log₂ n = c · log₁₀ n for a constant c, so log(n²) = 2 log n = Θ(log n). But exponent <i>bases</i> matter: 3ⁿ is not O(2ⁿ), because (3/2)ⁿ grows without limit, while 2ⁿ⁺¹ = 2 · 2ⁿ = Θ(2ⁿ).</div>
+
+  <div data-fig="f11"></div>
+  <h3>1.2 The ladder of classes</h3>
+  <p>Learn this order by heart, from slowest growth to fastest: constant 1, then log n, √n, n, n log n, n², n³, any polynomial, then exponential 2ⁿ, and finally the factorial n!. Anything polynomial is eventually beaten by any exponential, and 2ⁿ is eventually beaten by n!. Any positive power of n beats any power of log n, so √n = ω(log n).</p>
+  <div class="tw"><table><thead><tr><th>Class</th><th>Name</th><th>Typical example</th></tr></thead><tbody>
+  <tr><td>Θ(1)</td><td>constant</td><td>array access, push on a stack</td></tr>
+  <tr><td>Θ(log n)</td><td>logarithmic</td><td>binary search, B-tree height</td></tr>
+  <tr><td>Θ(n)</td><td>linear</td><td>one loop over the data, DFS/BFS (O(V+E)), KMP</td></tr>
+  <tr><td>Θ(n log n)</td><td>linearithmic</td><td>merge sort, heap sort, Kruskal's sort of the edges</td></tr>
+  <tr><td>Θ(n²)</td><td>quadratic</td><td>two nested loops, edit distance table, Prim with arrays (V²)</td></tr>
+  <tr><td>Θ(n³)</td><td>cubic</td><td>Floyd–Warshall (V³)</td></tr>
+  <tr><td>Θ(2ⁿ)</td><td>exponential</td><td>naive recursion with two calls on size n−1, trying all subsets</td></tr>
+  <tr><td>Θ(n!)</td><td>factorial</td><td>trying all orderings (travelling salesman by brute force)</td></tr>
+  </tbody></table></div>
+  <div data-fig="f12"></div>
+  <div data-lab="growth"></div>
+
+  <h3>1.3 Counting loop iterations</h3>
+  <p>Three rules cover nearly every exam fragment. Statements one after another <b>add</b>, and the larger term wins. A loop inside a loop <b>multiplies</b> when the inner loop's length does not depend on the outer variable. When the inner length <b>depends</b> on the outer variable (for example j runs up to i), do not multiply: <b>add up the inner lengths</b> for every value of the outer variable. A variable that is doubled or halved every round makes the loop run about log₂ n times.</p>
+  <div class="callout warn"><b class="t">The classic trap</b>For i = 1, 2, 4, …, n with an inner loop j = 1…i, many students answer n log n because "two loops and one doubles". The inner lengths are 1, 2, 4, …, n, a <b>geometric series</b> (each term double the last) that adds up to 2n − 1. The answer is Θ(n). Run loop 6 in the lab below to see it.</div>
+  <div data-fig="f13"></div>
+  <div data-lab="loops"></div>
+
+  <h3>1.4 Measuring: predicting time from one experiment</h3>
+  <p>If you know the class, one measurement is enough to predict the time for another size, because the unknown constant cancels. For a Θ(n²) program that took 4 s at n = 10 000, a hundred times more data (n = 1 000 000) costs 100² = 10 000 times more time, 40 000 s, about 11 hours. For Θ(n log n) the factor is 100 · (log 10⁶ / log 10⁴) = 150, so 600 s. Doubling n is the usual experiment: the time ratio tends to 2 for linear, about 2.1 for n log n, 4 for quadratic, 8 for cubic. The converse also works: measure the ratio and read off the class.</p>
+  <div data-fig="f14"></div>
+  <div data-lab="ratio"></div>
+
+  <h3>1.5 Best, worst and average case</h3>
+  <p>One algorithm can take different times on different inputs of the same size. The <b>worst case</b> is the largest time over all inputs of size n and is the usual guarantee. The <b>best case</b> is the smallest. The <b>average case</b> averages over a stated distribution of inputs. A randomised algorithm (random quicksort pivot) has an <b>expected</b> time that holds for every input, because the randomness is inside the algorithm. A statement such as "O(n²) is always slower than O(n)" is false: O is only an upper bound and hides constants, so it can only be trusted for large enough n.</p>
+
+  <div data-fig="f15"></div>
+  <h3>Practice questions · Week 1</h3>
+  <div data-qa="w1"></div>
+</section>
+
+<!-- ============================ WEEK 2 ============================ -->
+<section class="page" id="w2">
+  <span class="pill">Week 2</span><h2>Recursion trees, depth-first search, cycles and strong connectivity</h2>
+  <p class="lede">First how to solve the running time of recursive code, then the single most reused graph algorithm of the course: DFS with three colours.</p>
+
+  <h3>2.1 Recursion trees</h3>
+  <p>A recursive algorithm's cost is described by a <b>recurrence</b>, an equation such as T(n) = 2T(n/2) + n: "to solve size n, make 2 calls of size n/2 and do n extra work". The <b>recursion tree</b> draws every call as a node. The method never changes: (1) write the recurrence; (2) for level i, find how many calls there are and how much work each does; (3) multiply to get the <b>level sum</b>; (4) count the levels (n/2ⁱ reaches 1 after log₂ n levels when the size is halved; n levels when the size drops by one); (5) add the level sums.</p>
+  <p>The <b>shape of the level sums</b> decides the answer. If they <b>grow</b> from level to level, the last level dominates (3T(n/2) + n gives Θ(n^1.585)). If they are <b>equal</b>, multiply by the number of levels (merge sort: n per level times log n levels). If they <b>shrink</b>, the first level dominates (2T(n/2) + n² gives Θ(n²)). With T(n) = aT(n/b) + n^c this is the <b>master theorem</b>: compare log_b a with c; larger gives Θ(n^(log_b a)), equal gives Θ(n^c log n), smaller gives Θ(n^c). When the size only drops by one, as in T(n) = 2T(n−1) + 1, the tree has n levels and 2ⁱ calls at level i, so the total is Θ(2ⁿ).</p>
+  <div data-fig="f21"></div>
+  <div data-lab="rec"></div>
+
+  <h3>2.2 Graph vocabulary and the library</h3>
+  <p>A <b>graph</b> has V vertices and E edges. In a <b>directed</b> graph (DiGraph) an edge u→v goes one way; in an <b>undirected</b> graph (Graph) it goes both ways. A <b>path</b> is a sequence of vertices joined by edges; a <b>cycle</b> is a path that returns to its start. A graph is <b>connected</b> if every vertex can reach every other. A <b>tree</b> is a connected graph without cycles and has exactly V − 1 edges. A <b>DAG</b> is a directed acyclic graph. With <b>adjacency lists</b> every vertex stores its neighbours, so a full traversal costs O(V + E); with an <b>adjacency matrix</b> (a V×V table) looking up one edge costs O(1) but a traversal costs O(V²). The library gives <code>G.vertices()</code>, <code>v.neighbors()</code>, <code>v.edges()</code> (with <code>e.getEndPoint(v)</code>), <code>v.addEdge(w, weight)</code>, <code>G.vertexCount()</code>, and the colour methods <code>v.setColor(...)</code> and <code>v.getColor()</code>.</p>
+
+  <div data-fig="f22"></div>
+  <h3>2.3 Depth-first search with colours</h3>
+  <p>DFS goes as deep as it can along edges, then backs up. Colours remember the state of each vertex: <b>WHITE</b> not yet visited, <b>GRAY</b> visited and its recursive call is still running (it is on the path currently being walked), <b>BLACK</b> completely finished. A recursive call to a WHITE neighbour makes a <b>tree edge</b>. An edge to a GRAY vertex is a <b>back edge</b>: the target is an ancestor, so the edge closes a cycle. An edge to a BLACK vertex is only a second route to a finished vertex and is harmless. The outer loop that starts a search from every WHITE vertex makes sure every component is covered. Total time <b>O(V + E)</b>, because each vertex is entered once and each edge is looked at once.</p>
+  <div data-fig="f23"></div>
+  <div data-lab="dfs"></div>
+  <h4>Cycle detection and topological order</h4>
+  <p><b>Directed cycle:</b> return true when a GRAY vertex is met. Using only two colours is wrong, because a vertex reached by two routes in a DAG would be reported as a cycle. <b>Undirected cycle:</b> every edge can be walked both ways, so remember the vertex you came from (the <b>parent</b>) and ignore it; any other non-WHITE neighbour proves a cycle. A <b>topological order</b> lists the vertices so that every edge points forward. Put each vertex at the front of a list the moment it turns BLACK. For an edge u→v, v always finishes before u, so v is already in the list when u is put in front of it. A graph with a cycle has no topological order.</p>
+
+  <h3>2.4 Strongly connected components</h3>
+  <p>In a directed graph, a <b>strongly connected component</b> (SCC) is a maximal set of vertices in which every vertex can reach every other. Contracting each component to a point leaves a DAG. <b>Kosaraju's algorithm</b> finds them with two DFS runs: number the vertices by finishing order on the original graph, reverse every edge, then start searches in the reversed graph from the highest number downwards. The vertex that finishes last lies in a "source" component, and in the reversed graph a search from it cannot leave its own component, so each tree of the second phase is exactly one SCC. Time O(V + E).</p>
+  <div data-fig="f24"></div>
+  <div data-lab="scc"></div>
+
+  <h3>Practice questions · Week 2</h3>
+  <div data-qa="w2"></div>
+</section>
+
+<!-- ============================ WEEK 3 ============================ -->
+<section class="page" id="w3">
+  <span class="pill">Week 3</span><h2>Shortest paths, spanning trees, BFS and articulation points</h2>
+  <p class="lede">Weighted graphs: how far is it, what is the cheapest way to connect everything, and which vertex is a single point of failure.</p>
+
+  <h3>3.1 Shortest paths from one vertex</h3>
+  <p>The weight of a path is the sum of its edge weights. <b>Relaxing</b> an edge u→v means testing whether dist[u] + w(u,v) is smaller than dist[v] and, if so, replacing dist[v] and remembering u as the <b>predecessor</b>. <b>Dijkstra's algorithm</b> keeps a priority queue of unsettled vertices, repeatedly settles the one with the smallest tentative distance (its distance is then final) and relaxes its outgoing edges. It is a <b>greedy</b> method: it never revisits a settled vertex. That is only correct if no edge weight is negative, because then every other route to a vertex must pass through something at least as far away. Time <b>O((V + E) log V)</b> with a binary heap, <b>O(V²)</b> with a plain array (better for dense graphs).</p>
+  <p><b>Bellman–Ford</b> handles negative weights: it makes V − 1 rounds, relaxing every edge in each round, in <b>O(V·E)</b>. If a further round still improves something, there is a <b>negative cycle</b> and no shortest path exists. Try the negative-edge graph in the lab: Dijkstra fixes a at 2 although the true distance is 1.</p>
+  <div data-fig="f31"></div>
+  <div data-lab="dij"></div>
+
+  <h3>3.2 All pairs: Floyd–Warshall</h3>
+  <p>For the shortest distance between <i>every</i> pair, keep a matrix D and, for k = 1…V, let D[i][j] = min(D[i][j], D[i][k] + D[k][j]). After step k, D[i][j] is the best path using only the first k vertices as intermediate stops. Three nested loops: <b>Θ(V³)</b> time, Θ(V²) memory. It is dynamic programming on the set of allowed intermediate vertices and works with negative edges, as long as there is no negative cycle.</p>
+  <div data-fig="f32"></div>
+  <div data-lab="floyd"></div>
+
+  <h3>3.3 Minimum spanning trees</h3>
+  <p>A <b>spanning tree</b> connects all V vertices with V − 1 edges and no cycle; the <b>minimum</b> one has the smallest total weight. Both classical algorithms are greedy. <b>Kruskal</b> sorts the edges and takes each cheapest edge that joins two different components; the test "are these ends in the same component?" uses a <b>disjoint-set (union-find)</b> structure in almost constant time, so the sort dominates: <b>O(E log E) = O(E log V)</b>. <b>Prim</b> grows one tree from a start vertex, always adding the cheapest edge from the tree to a vertex outside; with a binary heap it costs <b>O(E log V)</b>, and with two arrays (<code>lowcost</code>, <code>closest</code>) and an adjacency matrix <b>O(V²)</b>. Dense graph (E ≈ V²): Prim with arrays. Sparse graph (E ≈ V): Kruskal or Prim with a heap.</p>
+  <div data-fig="f33"></div>
+  <div data-lab="mst"></div>
+
+  <h3>3.4 Breadth-first search</h3>
+  <p>BFS uses a <b>queue</b> (first in, first out) and visits vertices level by level, so the level at which a vertex is first found is the smallest number of edges needed to reach it. Colour a vertex when it enters the queue, not when it leaves, otherwise it could be queued twice. Time <b>O(V + E)</b>. Use BFS, not DFS, whenever the question is about the fewest edges: DFS may reach a vertex first by a long route.</p>
+  <div data-fig="f34"></div>
+  <div data-lab="bfs"></div>
+
+  <h3>3.5 Articulation points</h3>
+  <p>An <b>articulation point</b> (cut vertex) is a vertex whose removal disconnects the graph; a graph without one is <b>2-connected</b>, and networks are designed that way so one failure cannot split them. Run DFS and record <b>num[v]</b>, the order of discovery, and <b>low[v]</b>, the smallest num reachable from the subtree of v by tree edges followed by at most one back edge. A non-root vertex u is an articulation point if it has a child w with <b>low[w] ≥ num[u]</b>: the subtree of w cannot climb above u. The root is one if it has <b>two or more</b> children in the DFS tree. Time O(V + E).</p>
+  <div data-fig="f35"></div>
+  <div data-lab="art"></div>
+
+  <h3>Practice questions · Week 3</h3>
+  <div data-qa="w3"></div>
+</section>
+
+<!-- ============================ WEEK 4 ============================ -->
+<section class="page" id="w4">
+  <span class="pill">Week 4</span><h2>Matching, maximum flow and algorithm strategies</h2>
+  <p class="lede">Pairing things up, pushing as much as possible through a network, and choosing the right design strategy.</p>
+
+  <h3>4.1 Bipartite matching</h3>
+  <p>A graph is <b>bipartite</b> if its vertices split into two sides (teachers and courses) with all edges going between the sides. A <b>matching</b> is a set of edges with no vertex used twice; it is <b>maximum</b> if no matching is larger and <b>perfect</b> if it covers every vertex. An <b>augmenting path</b> starts at an unmatched vertex on one side, alternates between edges outside and inside the matching, and ends at an unmatched vertex on the other side. It has an odd number of edges, and flipping it (outside edges enter, inside edges leave) gives a matching with one more edge. <b>Berge's theorem:</b> a matching is maximum exactly when no augmenting path exists. Each search is a BFS, O(V + E), and at most V/2 augmentations are needed, so the total is O(V·(V + E)). Matching is also a special case of flow: source → left → right → sink, all capacities 1.</p>
+  <div data-fig="f41"></div>
+  <div data-lab="match"></div>
+
+  <h3>4.2 Maximum flow</h3>
+  <p>A <b>flow network</b> is a directed graph with a source s, a sink t and a <b>capacity</b> on every edge. A <b>flow</b> assigns each edge an amount between 0 and its capacity such that at every other vertex the flow in equals the flow out. The <b>residual graph</b> shows what can still be done: a forward edge with the spare capacity (capacity minus flow) and a backward edge with capacity equal to the flow, which lets an earlier decision be cancelled. An <b>augmenting path</b> is a path from s to t in the residual graph; its <b>bottleneck</b> is its smallest residual capacity. <b>Ford–Fulkerson</b> keeps augmenting until no path exists; choosing the path with the fewest edges (BFS) is <b>Edmonds–Karp</b>, with at most about V·E/2 rounds and total time <b>O(V·E²)</b> independent of the capacities. When it stops, the vertices still reachable from s form one side of a <b>minimum cut</b>, and the <b>max-flow min-cut theorem</b> says the capacity of that cut equals the maximum flow.</p>
+  <div data-fig="f42"></div>
+  <div data-lab="flow"></div>
+
+  <h3>4.3 Design strategies</h3>
+  <div class="tw"><table><thead><tr><th>Strategy</th><th>Idea</th><th>Examples in this course</th></tr></thead><tbody>
+  <tr><td>Divide and conquer</td><td>Split into independent subproblems of the same kind, solve recursively, combine.</td><td>merge sort, quicksort, binary search</td></tr>
+  <tr><td>Dynamic programming</td><td>Subproblems overlap, so solve each once, store it in a table, build up from small to large.</td><td>Floyd–Warshall, edit distance, coin change, stair counting</td></tr>
+  <tr><td>Greedy</td><td>Make the best-looking choice now and never undo it. Needs a correctness argument.</td><td>Dijkstra, Prim, Kruskal</td></tr>
+  <tr><td>Backtracking</td><td>Build a solution step by step; at a dead end undo the last step and try another branch.</td><td>all simple paths, puzzles, N-queens</td></tr>
+  <tr><td>Randomisation</td><td>Use random choices so that no fixed input is always bad.</td><td>random pivot in quicksort</td></tr>
+  <tr><td>Heuristic</td><td>A rule of thumb that gives a good answer fast but no guarantee.</td><td>nearest-neighbour tour</td></tr>
+  </tbody></table></div>
+  <p>The question to ask: <i>do the subproblems repeat?</i> If yes, dynamic programming. If they are independent, divide and conquer. If one irrevocable best choice per step is provably enough, greedy. If you try choices and undo them, backtracking. Greedy fails for coins {1, 4, 6} and sum 8: greedy takes 6 + 1 + 1 (three coins) but 4 + 4 needs two.</p>
+  <div data-fig="f43"></div>
+  <div data-lab="coin"></div>
+
+  <h3>Practice questions · Week 4</h3>
+  <div data-qa="w4"></div>
+</section>
+
+<!-- ============================ WEEK 5 ============================ -->
+<section class="page" id="w5">
+  <span class="pill">Week 5</span><h2>Strings</h2>
+  <p class="lede">Finding patterns in text quickly, and measuring how different two words are.</p>
+
+  <h3>5.1 Exact search with KMP</h3>
+  <p>The naive search slides the pattern one position at a time and compares from scratch: O(n·m) for a text of length n and a pattern of length m. <b>Knuth–Morris–Pratt</b> never moves backwards in the text. After a mismatch it asks how much of the pattern still matches, and the answer was prepared in advance as the <b>prefix function</b> f: f[i] is the length of the longest proper prefix of P[0..i] that is also a suffix of P[0..i]. While scanning, a counter k holds the number of matched pattern characters: if T[i] = P[k] then k grows; otherwise k becomes f[k−1] and the comparison is retried; when k reaches m there is a match. Each iteration either advances i or lowers k, and k rises at most once per text character, so the search is O(n) and building f is O(m): <b>O(n + m)</b>.</p>
+  <div data-fig="f51"></div>
+  <div data-lab="kmp"></div>
+
+  <h3>5.2 Suffix arrays and suffix trees</h3>
+  <p>A <b>suffix</b> is the part of the text from some position to the end. The <b>suffix array</b> SA lists the start positions of all suffixes in alphabetical order of the suffixes. All suffixes that begin with the same pattern sit next to each other, so two binary searches find the block in <b>O(m log n)</b>. A <b>suffix tree</b> is a compressed trie of all suffixes and answers a search in O(m). Both are the right choice when the <b>text stays fixed and many patterns are searched</b>; KMP is the right choice for one pattern or a changing text.</p>
+  <div data-fig="f52"></div>
+  <div data-lab="sa"></div>
+
+  <h3>5.3 Edit distance</h3>
+  <p>The <b>edit distance</b> of two words is the fewest operations (insert, delete, replace one character) turning one into the other. With D[i][j] for the first i and j characters: D[i][0] = i, D[0][j] = j and D[i][j] = min(D[i−1][j] + 1, D[i][j−1] + 1, D[i−1][j−1] + (0 if the characters are equal, else 1)). The answer is D[n][m]; following the choices backwards from the corner gives the edit script. Time and space O(n·m); the space drops to O(min(n, m)) if only the distance is needed. Filling row 0 with zeros turns the table into <b>approximate search</b> of a pattern in a text.</p>
+  <div data-fig="f53"></div>
+  <div data-lab="ed"></div>
+
+  <h3>5.4 Many patterns: Aho–Corasick</h3>
+  <p>For a whole set of patterns, store them in a <b>trie</b> (one node per distinct prefix). Give each node a <b>failure link</b> to the node of the longest proper suffix of its string that is also a prefix of some pattern, built by BFS, and an <b>output list</b> of the patterns that end there (including those inherited through the failure link). Reading the text, follow the edge for the next character; if there is none, follow failure links until there is one. The whole text is scanned once: O(n + total pattern length + number of matches).</p>
+  <div data-fig="f54"></div>
+  <div data-lab="aho"></div>
+
+  <h3>Practice questions · Week 5</h3>
+  <div data-qa="w5"></div>
+</section>
+
+<!-- ============================ WEEK 6 ============================ -->
+<section class="page" id="w6">
+  <span class="pill">Week 6</span><h2>External memory and B-trees</h2>
+  <p class="lede">When the data does not fit in main memory, the cost that counts is the number of disk accesses.</p>
+
+  <h3>6.1 The disk model</h3>
+  <p>A disk is read in <b>blocks</b> (for example 4096 bytes). The first access to a block pays a <b>seek</b> of several milliseconds, while transferring the bytes is far cheaper, so reading many consecutive blocks costs little more than reading one. Main memory is a million times faster. Therefore: count disk accesses, prefer <b>sequential</b> access, and use large buffers. <b>External merge sort</b> first sorts memory-sized pieces in main memory, then merges sorted runs sequentially; each pass doubles (or multiplies) the run length, so about log₂ (number of runs) passes are needed, each reading and writing the file once. Quicksort and heap sort jump around and are slow on disk.</p>
+  <div data-fig="f61"></div>
+  <div data-lab="disk"></div>
+
+  <h3>6.2 B-trees</h3>
+  <p>A <b>B-tree</b> of minimum degree t is a balanced search tree designed so one node fills one disk block. Every node except the root has at least t − 1 keys, every node at most 2t − 1; a node with k keys has k + 1 children; all leaves are at the <b>same depth</b>. Because t is large (hundreds), the tree is very shallow: with n keys the height is at most log_t((n + 1)/2), so a search reads one node per level. <b>Search:</b> in each node find the first key ≥ the searched key, stop if equal, else descend into the matching child. <b>Insertion</b> (rule used in the exam): insert into a leaf at the sorted place; as soon as a node holds 2t − 1 keys, split it, moving the middle key up into the parent; the parent may overflow and split in turn, and splitting the root creates a new root, the only way the tree grows taller. <b>Deletion</b> is the reverse: if a node becomes too small, borrow a key from a sibling or merge two siblings and pull a key down from the parent.</p>
+  <div data-fig="f62"></div>
+  <div data-lab="bt"></div>
+
+  <h3>Practice questions · Week 6</h3>
+  <div data-qa="w6"></div>
+</section>
+
+<!-- ============================ EXAM ============================ -->
+<section class="page" id="cheat">
+  <span class="pill">Reference</span><h2>Cheat sheet</h2>
+  <p class="lede">Every algorithm of the course: the idea in one line, what it costs, and what the exam asks. Click a row to open its topic.</p>
+  <div id="cheatBox"></div>
+</section>
+
+<section class="page" id="code">
+  <span class="pill">Practice</span><h2>Code exercises</h2>
+  <p class="lede">Programming tasks from all topics and from the past exams. Write the function in the box and run it; the tests are hidden. Every topic tab also has its own exercises.</p>
+  <div id="codeBox"></div>
+</section>
+
+<section class="page" id="quiz">
+  <span class="pill">Practice</span><h2>Quiz</h2>
+  <p class="lede">Pick an answer and you see at once whether it is right, with the reason. Your answers are remembered on this device.</p>
+  <div id="quizBox"></div>
+</section>
+
+<section class="page" id="bank">
+  <span class="pill">Past papers</span><h2>Past exam questions</h2>
+  <p class="lede">Every distinct question from the three past-paper files, worded as in the papers (typos included), sorted by subject. Open a card to see where it was asked and a model answer. Questions asked many times are the ones to master first.</p>
+  <div id="bankBox"></div>
+</section>
+
+<section class="page" id="exam">
+  <span class="pill">Sample exams</span><h2>DSA II sample exams</h2>
+  <div class="tabs" id="paperTabs" role="group" aria-label="Choose paper"><button data-p="A" aria-pressed="true">Paper A</button><button data-p="B" aria-pressed="false">Paper B</button></div>
+  <p class="small" id="paperNote"></p>
+  <p class="lede"><span id="examLead"></span>  Answer on paper, then reveal the model answer, mark yourself strictly (points only for what is written), and enter your points.</p>
+  <div class="timer"><span class="t" id="clock">120:00</span><button id="tStart" class="primary">Start timer</button><button id="tReset">Reset</button><span id="tState" class="small">Not started. No book, no notes, no computer.</span></div>
+  <div id="examBox"></div>
+  <div class="callout" id="scoreBox"><b class="t">Your score</b><span id="scoreTxt">Enter your points under each question.</span></div>
+  <button id="showAll">Show all model answers</button> <button id="hideAll">Hide all</button>
+  <h3>How to read your result</h3>
+  <p>Below 60 % (36 points): go back to the topics where you lost the most points and redo the practice questions after a day. Between 60 and 80 %: the knowledge is there; practise showing every step, because hand simulations lose most marks to missing intermediate tables. Above 80 %: repeat the exam under the real time limit and explain the written answers aloud.</p>
+</section>
+
+</main>
+</div>
+<script>
+%%JS%%
+</script>
+</body>
+</html>

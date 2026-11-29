@@ -1,0 +1,102 @@
+/* ---------- auto-graded quiz ---------- */
+var QZ = [];
+function Qz(w, q, right, wrong, why) { var pos = (QZ.length * 5 + 2) % (wrong.length + 1), o = wrong.slice(); o.splice(pos, 0, right); QZ.push({ w: w, q: q, o: o, a: pos, e: why }); }
+
+/* Week 1 */
+Qz(1, 'Which loop nest executes its inner statement Θ(n log n) times?', 'for (i = 1; i < n; i *= 2) for (j = 0; j < n; j++) …', ['for (i = 0; i < n; i++) for (j = 0; j < n; j++) …', 'for (i = n; i >= 1; i /= 2) for (j = 1; j <= i; j++) …', 'for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) …'], 'The outer variable doubles, so it takes log₂ n values, and each round does n inner steps: n · log n. The loop that halves i and runs j up to i sums n + n/2 + … ≈ 2n = Θ(n). The plain double loop is Θ(n²), and the triangular one does n(n−1)/2 steps, also Θ(n²).');
+Qz(1, 'Which claim is true for f(n) = 3n³ + 5n² − 5?', 'f(n) = Ω(n³)', ['f(n) = o(n³)', 'f(n) = Θ(n²)', 'f(n) = ω(n³)'], 'The dominant term is 3n³, so f grows like n³: f = Θ(n³), which includes Ω(n³) and O(n³). It is not o(n³) or ω(n³), because those exclude the same growth rate, and it grows faster than n², so Θ(n²) is wrong.');
+Qz(1, 'If f(n) = o(h(n)), then …', 'h(n) = ω(f(n))', ['h(n) = O(f(n))', 'f(n) = Θ(h(n))', 'h(n) = o(f(n))'], 'f = o(h) means f(n)/h(n) → 0. Then h(n)/f(n) → ∞, which is exactly h = ω(f). Little-o and little-omega are mirror images, like < and >.');
+Qz(1, 'A program takes 2 s for n = 10⁵ and 16 s for n = 2·10⁵. Which class fits best?', 'Θ(n³)', ['Θ(n)', 'Θ(n²)', 'Θ(2ⁿ)'], 'The ratio is 16 / 2 = 8 = 2ᵏ, so k = 3. A ratio near 2 would mean linear, near 4 quadratic. Exponential time would blow up much faster than a factor 8 when n only doubles.');
+Qz(1, 'n log n + 4n + 5 is …', 'o(n√n)', ['Ω(n²)', 'Θ(n)', 'ω(n√n)'], 'log n grows slower than √n, so (n log n)/(n√n) = (log n)/√n → 0, which means o(n√n). It grows faster than n (so not Θ(n)) and slower than n² (so not Ω(n²)).');
+Qz(1, 'Linear search for a key in an unsorted array of n cells: best case and worst case are …', 'Θ(1) and Θ(n)', ['Θ(n) and Θ(n)', 'Θ(1) and Θ(log n)', 'Θ(log n) and Θ(n)'], 'Best case: the key is in the first cell, one comparison. Worst case: it is in the last cell or missing, n comparisons. The average (n+1)/2 is also Θ(n).');
+Qz(1, 'Which list orders the classes from slowest to fastest growing?', 'log n, n, n log n, n², 2ⁿ, n!', ['n, log n, n², n log n, n!, 2ⁿ', 'log n, n log n, n, n², 2ⁿ, n!', '1, n, log n, n², n!, 2ⁿ'], 'For large n: logarithmic < linear < n log n < quadratic < exponential < factorial. Factorial n! beats 2ⁿ because each extra step multiplies by n, not by 2.');
+
+/* Week 2 */
+Qz(2, 'T(n) = 2T(n/2) + n (two half-size calls and a linear loop) is …', 'Θ(n log n)', ['Θ(n)', 'Θ(n²)', 'Θ(2ⁿ)'], 'Every level of the recursion tree sums to n and there are log₂ n levels. Equal level sums: multiply by the number of levels. (Master theorem, case 2.)');
+Qz(2, 'T(n) = T(n−1) + n² (one call of size n−1 and a double loop) is …', 'Θ(n³)', ['Θ(n²)', 'Θ(2ⁿ)', 'Θ(n² log n)'], 'There is a chain of n levels with costs n², (n−1)², …, 1. The sum of squares is n(n+1)(2n+1)/6 ≈ n³/3. One call per level means no exponential growth.');
+Qz(2, 'T(n) = 2T(n−1) + n is …', 'Θ(2ⁿ)', ['Θ(n²)', 'Θ(n log n)', 'Θ(n · 2ⁿ)'], 'The size shrinks only by 1 but the number of calls doubles at each level, so about 2ⁿ calls. The loop adds a small factor that does not change the class: the total is about 2ⁿ⁺¹ − n − 2.');
+Qz(2, 'T(n) = 2T(n/2) + 1 (two half-size calls, constant extra work) is …', 'Θ(n)', ['Θ(log n)', 'Θ(n log n)', 'Θ(1)'], 'The level sums are 1, 2, 4, … and grow, so the last level dominates. There are about n leaves, in total 2n − 1 calls, each costing a constant: Θ(n).');
+Qz(2, 'During DFS on a directed graph, an edge leads to a GRAY vertex. This means …', 'the edge closes a cycle (it is a back edge)', ['the edge is a tree edge', 'the target has already finished, so the edge is harmless', 'the graph is not connected'], 'GRAY means the vertex is entered but not finished, so it lies on the current DFS path. An edge back to it closes a cycle. WHITE targets give tree edges, BLACK targets are already finished.');
+Qz(2, 'DFS over a graph stored as an adjacency matrix costs …', 'Θ(V²)', ['Θ(V + E)', 'Θ(E)', 'Θ(V log V)'], 'To list the neighbours of one vertex you scan a whole row of length V, and you do that for all V vertices. With adjacency lists you only read real neighbours: Θ(V + E).');
+Qz(2, 'A directed graph has a topological order if and only if …', 'it is acyclic (a DAG)', ['it is strongly connected', 'it is bipartite', 'every vertex has in-degree at least 1'], 'A cycle makes it impossible to put every vertex before its successors. A topological order can be read from DFS as the vertices in reverse order of finishing, or by Kahn’s algorithm (remove in-degree-0 vertices).');
+Qz(2, 'Edges 0→1, 1→2, 2→0, 2→3. How many strongly connected components?', '2', ['1', '3', '4'], '{0, 1, 2} reach each other along the cycle 0→1→2→0. Vertex 3 can be reached but cannot return, so {3} is a component of its own.');
+Qz(2, 'A 2-connected undirected graph with at least 3 vertices …', 'always contains a cycle', ['can be a tree', 'is always bipartite', 'has exactly one articulation point'], 'A tree with at least 3 vertices has a vertex of degree ≥ 2 whose removal disconnects it, so trees have articulation points and cannot be 2-connected. A connected graph that is not a tree contains a cycle.');
+Qz(2, 'An undirected graph is bipartite exactly when …', 'it has no cycle of odd length', ['it has no cycle at all', 'it is connected', 'every vertex has even degree'], 'Trees are bipartite (no cycles). Even cycles are fine, odd cycles are impossible to two-colour. A BFS/DFS two-colouring in Θ(V + E) detects an edge between two same-coloured vertices.');
+
+/* Week 3 */
+Qz(3, 'Why can Dijkstra’s algorithm fail with a negative edge weight?', 'a vertex that was already settled might later get a shorter distance through the negative edge', ['the priority queue cannot store negative numbers', 'the graph must then be undirected', 'relaxation only works for integer weights'], 'Dijkstra declares the smallest tentative distance final because every other route can only add non-negative length. A negative edge breaks that argument. Use Bellman–Ford for negative weights.');
+Qz(3, 'Dijkstra with a binary heap on adjacency lists runs in …', 'O((V + E) log V)', ['O(V + E)', 'O(V³)', 'O(E²)'], 'V extractions of the minimum plus up to E priority updates, each O(log V). With a plain array instead of a heap each extraction costs O(V), giving O(V²).');
+Qz(3, 'Floyd–Warshall computes … in …', 'all-pairs shortest paths in Θ(V³)', ['one-to-all shortest paths in Θ(V²)', 'a minimum spanning tree in Θ(E log V)', 'all-pairs shortest paths in Θ(V + E)'], 'Three nested loops over k, i, j: D[i][j] = min(D[i][j], D[i][k] + D[k][j]). It accepts negative edges as long as there is no negative cycle.');
+Qz(3, 'Bellman–Ford relaxes all edges V − 1 times. What does one extra round that still improves a distance show?', 'a negative cycle reachable from the source', ['the graph is disconnected', 'the source has no outgoing edge', 'the algorithm has a bug'], 'Without negative cycles shortest paths have at most V − 1 edges, so V − 1 rounds suffice. An improvement in round V means the walk can keep getting shorter forever.');
+Qz(3, 'What dominates the running time of Kruskal’s algorithm?', 'sorting the edges, O(E log E) = O(E log V)', ['the union-find operations', 'building the adjacency matrix', 'the priority queue of vertices'], 'Union-find costs almost O(1) per operation, so E finds and V − 1 unions are nearly linear. The sort costs O(E log E), and log E ≤ 2 log V.');
+Qz(3, 'The cut property says: for any split of the vertices into two groups …', 'the cheapest edge between the groups belongs to some minimum spanning tree', ['the most expensive edge between the groups is never in an MST', 'every edge between the groups is in the MST', 'the MST has no edge between the groups'], 'This is why greedy MST algorithms are correct. Kruskal and Prim both repeatedly add the cheapest edge that crosses a suitable cut.');
+Qz(3, 'In the DFS articulation-point test, a non-root vertex u is an articulation point if …', 'some DFS child w has low[w] ≥ num[u]', ['every child has low[w] < num[u]', 'u has only one child', 'num[u] = 1'], 'low[w] ≥ num[u] means the subtree of w has no back edge going above u, so removing u cuts the subtree off. The root is special: it is an articulation point only with at least two DFS children.');
+Qz(3, 'BFS finds shortest paths in the sense of …', 'the fewest edges (unweighted graphs)', ['the smallest total weight in any weighted graph', 'the longest simple path', 'the most vertices visited'], 'The queue hands out vertices in order of distance in edges. For weighted graphs with different weights you need Dijkstra (or Bellman–Ford).');
+Qz(3, 'For a very dense graph, Prim’s algorithm on an adjacency matrix with arrays runs in …', 'O(V²)', ['O(V log V)', 'O(E log E)', 'O(V³)'], 'Each of the V rounds scans arrays of length V to find the cheapest edge leaving the tree. Since E ≈ V² in a dense graph, this beats the heap version O(E log V).');
+
+/* Week 4 */
+Qz(4, 'The max-flow min-cut theorem states that …', 'the value of a maximum flow equals the capacity of a minimum s–t cut', ['the maximum flow equals the number of edges', 'the minimum cut is always the cheapest edge', 'a flow can exceed every cut'], 'No flow can exceed any cut, because everything must cross the cut. When no augmenting path is left, the vertices still reachable from s form a cut whose capacity equals the flow.');
+Qz(4, 'Edmonds–Karp (augmenting paths found with BFS) runs in …', 'O(V · E²)', ['O(V + E)', 'O(E log V)', 'O(V · E · maximum capacity)'], 'BFS costs O(E), and at most O(V · E) augmentations are needed because the shortest path length never decreases. The bound does not depend on the capacity values.');
+Qz(4, 'In a residual graph, an edge with flow 3 and capacity 5 gives …', 'a forward edge of capacity 2 and a backward edge of capacity 3', ['a forward edge of capacity 5 only', 'a backward edge of capacity 2 only', 'no residual edge'], 'Forward residual = capacity − flow = 2 (room to push more); backward residual = flow = 3 (the right to cancel). Pushing along a backward edge undoes earlier flow.');
+Qz(4, 'Dynamic programming differs from divide and conquer mainly because …', 'its subproblems overlap, so answers are stored and reused', ['it never uses recursion', 'it always runs in linear time', 'its subproblems are completely independent'], 'In divide and conquer the parts are disjoint (the two halves of a list). In DP the same subproblem is needed many times (F(n−2) by F(n−1) and F(n)), so a table or cache turns exponential time into polynomial time.');
+Qz(4, 'Coins 1, 3, 4 and sum 6. The greedy method (largest coin first) gives 3 coins. What is the true minimum?', '2 coins (3 + 3)', ['3 coins', '4 coins', '1 coin'], 'Greedy takes 4 + 1 + 1. Dynamic programming best[6] = 1 + min(best[5], best[3], best[2]) = 1 + min(2, 1, 2) = 2.');
+Qz(4, 'In bipartite matching, an augmenting path …', 'alternates between non-matching and matching edges and starts and ends at free vertices', ['uses only matching edges', 'starts and ends at matched vertices', 'is a cycle'], 'Flipping the path (matching edges out, non-matching edges in) increases the matching by exactly one. A matching is maximum when no augmenting path exists.');
+Qz(4, 'With f(1) = 0 and f(n) = 1 + min{ f(n−1), f(n/2) if 2 | n, f(n/3) if 3 | n }, f(10) equals …', '3', ['2', '4', '5'], 'f(9) = 2 (9 → 3 → 1), f(5) = 3, so f(10) = 1 + min(2, 3) = 3. The table f(1…12) is 0, 1, 1, 2, 3, 2, 3, 3, 2, 3, 4, 3.');
+Qz(4, 'The idea of backtracking is …', 'extend a partial solution step by step and undo the last choice when it reaches a dead end', ['solve every subproblem once and store it', 'always take the locally best choice and never undo it', 'split the input in two equal halves'], 'It is a depth-first search of the choice tree with pruning: when a branch cannot lead to a valid solution, you step back to the last junction and try the next alternative.');
+Qz(4, 'Randomised quicksort (random pivot) has …', 'expected time O(n log n) for every input', ['worst-case time O(n log n) for every run', 'time O(n) in the expected case', 'the same worst case as before, but only for sorted input'], 'The expectation is over the random choices, not over the inputs, so no particular input is bad on purpose. A single run can still be slow with very small probability.');
+
+/* Week 5 */
+Qz(5, 'KMP string matching for a text of length n and a pattern of length m takes …', 'Θ(n + m)', ['Θ(n · m)', 'Θ(n log m)', 'Θ(m²)'], 'Building the prefix function costs Θ(m) and the search Θ(n), because the text pointer never moves back and the pattern pointer falls back at most as often as it advanced.');
+Qz(5, 'The KMP prefix function of ababc is …', '[0, 0, 1, 2, 0]', ['[0, 0, 0, 0, 0]', '[0, 1, 2, 3, 0]', '[0, 0, 1, 2, 3]'], 'f[i] is the longest proper border of p[0..i]: "a" → 0, "ab" → 0, "aba" → 1 (a), "abab" → 2 (ab), "ababc" → 0.');
+Qz(5, 'In Aho–Corasick, the failure link of a trie node points to …', 'the node of the longest proper suffix of its string that is also a prefix of some key', ['the root, always', 'the parent node', 'the next key in the list'], 'After a mismatch the search follows failure links, so it can continue without going back in the text. Outputs are inherited along the links (she also reports he).');
+Qz(5, 'The suffix array of banana is …', '[5, 3, 1, 0, 4, 2]', ['[0, 1, 2, 3, 4, 5]', '[5, 3, 1, 4, 2, 0]', '[0, 2, 4, 1, 3, 5]'], 'Sorted suffixes: a (5), ana (3), anana (1), banana (0), na (4), nana (2).');
+Qz(5, 'The edit distance between flaw and lawn is …', '2', ['1', '3', '4'], 'Delete f (flaw → law) and insert n (law → lawn). No single edit works, so the distance is 2.');
+Qz(5, 'Searching a pattern of length m in a suffix array of a text of length n takes …', 'O(m log n) comparisons-time with binary search', ['O(n)', 'O(m + n)', 'O(log m)'], 'Suffixes starting with the same string are neighbours, so two binary searches find the interval of occurrences; each comparison looks at up to m characters.');
+Qz(5, 'Aho–Corasick searches many keys in time …', 'O(n + m + z) for text length n, total key length m and z reported matches', ['O(n · number of keys)', 'O(n²)', 'O(m log n)'], 'The trie and failure links are built in O(m) and the text is read once; z counts the matches that are reported.');
+Qz(5, 'Filling the edit-distance table for strings of lengths n and m costs …', 'Θ(n · m) time and space', ['Θ(n + m)', 'Θ(2ⁿ)', 'Θ(n log m)'], 'There are (n + 1)(m + 1) cells and each is computed from three neighbours in constant time. Keeping only two rows reduces the space to Θ(m).');
+
+/* Week 6 */
+Qz(6, 'Why is a B-tree a good search structure in mass storage?', 'one node fits one disk block and the tree is very shallow, so few block accesses are needed', ['it needs no sorting of keys', 'it stores each key in its own block', 'it avoids all disk accesses'], 'With hundreds of keys per node the height is only log_t n, so about 3 or 4 block reads find a key among billions. A balanced binary tree would need about 30.');
+Qz(6, 'In a B-tree of minimum degree t, every node except the root has between … keys.', 't − 1 and 2t − 1', ['t and 2t', '1 and 2t', '2 and t'], 'A node with k keys has k + 1 children. The minimum t − 1 keeps nodes at least half full; the maximum 2t − 1 is the overflow limit (the exam rule splits as soon as it is reached).');
+Qz(6, 'Is quicksort a good algorithm for sorting data in mass storage?', 'no: its steps jump around the file and it needs many passes over the data', ['yes: it is in place so it needs no disk accesses', 'yes: it needs the fewest passes of all sorts', 'no: it only works for sorted input'], 'Disk cost is the number of block transfers and sequential access is far cheaper than random access. External merge sort reads and writes in long runs and merges many runs per pass.');
+Qz(6, 'The file has been split into 100 sorted runs. Merging 10 runs at a time, how many merge passes are needed?', '2', ['1', '3', '10'], 'Pass 1: 100 runs → 10 runs. Pass 2: 10 runs → 1 run. In general ⌈log_k (number of runs)⌉ passes.');
+Qz(6, 'What can a B-tree index do that a hash index cannot?', 'answer range queries and return keys in sorted order', ['find a single key in O(1) disk accesses', 'handle collisions', 'avoid splitting nodes'], 'A hash function scatters neighbouring keys, so a range needs a full scan. A B-tree keeps keys sorted: find the start of the range, then read on.');
+Qz(6, 'Inserting a key into the leaf [5 8 11] of a B-tree with t = 2 (split as soon as a node has 3 keys). What happens?', 'the leaf is split and 8 moves up into the parent', ['11 moves up into the parent', 'the key is rejected', 'the leaf is merged with its sibling'], 'The leaf already holds 2t − 1 = 3 keys. The middle key 8 goes up, 5 and 11 form two separate nodes. If the parent overflows it splits too.');
+Qz(6, 'When does the height of a B-tree increase?', 'only when the root is split', ['whenever any leaf is split', 'whenever a key is inserted', 'when two nodes are merged'], 'Splitting the root creates a new root above it, so all leaves move down one level together. That keeps every leaf at the same depth.');
+
+var QZ_KEY = 'dsa2-quiz-v1';
+var QZ_HOSTS = [];
+/* host = where to draw; key = optional topic key: then only the questions of that topic are shown */
+function renderQuiz(host, key) {
+  if (!host) return;
+  var saved = {}, cur = 0, names = ['All subjects'].concat([1, 2, 3, 4, 5, 6].map(function (w) { return GROUPS[w]; }));
+  function load() { try { saved = JSON.parse(localStorage.getItem(QZ_KEY) || '{}'); } catch (e) { saved = {}; } }
+  function persist() { try { localStorage.setItem(QZ_KEY, JSON.stringify(saved)); } catch (e) { } }
+  function inScope(q) { return key ? q.topic === key : (!cur || q.w === cur); }
+  function scoreTxt() {
+    var done = 0, right = 0, tot = 0; QZ.forEach(function (q, i) { if (!inScope(q)) return; tot++; if (saved[i] !== undefined) { done++; if (saved[i] === q.a) right++; } });
+    return 'Answered ' + done + ' of ' + tot + ' · correct ' + right + (done ? ' (' + Math.round(right / done * 100) + ' %)' : '');
+  }
+  function draw() {
+    load();
+    var html = key ? '' : '<div class="tabs" role="group" aria-label="Filter by subject">' + names.map(function (n, i) { return '<button data-w="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
+    html += '<p class="small quizscore">' + scoreTxt() + ' <button type="button" data-reset="1" class="linkbtn">Clear my answers</button></p>';
+    QZ.forEach(function (q, i) {
+      if (!inScope(q)) return;
+      var a = saved[i], answered = a !== undefined;
+      html += '<div class="qz' + (answered ? (a === q.a ? ' ok' : ' no') : '') + '" data-i="' + i + '"><div class="qzh"><span class="pill">' + esc(topicNum(q.topic)) + '</span> <b>Question ' + (i + 1) + '</b></div><p>' + esc(q.q) + '</p><div class="qzo">';
+      q.o.forEach(function (o, k) { html += '<button type="button" data-k="' + k + '" class="' + (answered ? (k === q.a ? 'right' : (k === a ? 'wrong' : '')) : '') + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>'; });
+      html += '</div>' + (answered ? '<div class="qze"><b>' + (a === q.a ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.e) + '</div>' : '') + '</div>';
+    });
+    host.innerHTML = html;
+  }
+  function redrawAll() { QZ_HOSTS.forEach(function (f) { f(); }); if (typeof refreshProgress === 'function') refreshProgress(); }
+  host.onclick = function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-reset')) { load(); QZ.forEach(function (q, i) { if (inScope(q)) delete saved[i]; }); persist(); redrawAll(); return; }
+    if (b.hasAttribute('data-w')) { cur = +b.getAttribute('data-w'); draw(); return; }
+    if (b.hasAttribute('data-k')) { var qi = +b.closest('.qz').getAttribute('data-i'); load(); saved[qi] = +b.getAttribute('data-k'); persist(); redrawAll(); var el = host.querySelector('.qz[data-i="' + qi + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
+  };
+  QZ_HOSTS.push(draw);
+  draw();
+}
