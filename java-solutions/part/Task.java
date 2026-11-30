@@ -1,5 +1,6 @@
 import java.util.*;
 
+
 /**
  * DSA II exercise: DP from the exam: f(n,k) = f(n−k,k) + f(n,k+1)
  * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)
@@ -18,6 +19,7 @@ public class Task {
         return f[n][1];
     }
     // ===== YOUR CODE ENDS HERE =====
+
 
     static Object run(Object[] a) { return countPartitions((int) a[0]); }
 

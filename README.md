@@ -8,20 +8,18 @@ The whole lab is one static file, `index.html`. It needs no server, no installat
 
 ## What is inside
 
-The course is split into 23 topics in six subjects: Complexity (1.1 to 1.5), Recursion and graphs (2.1 to 2.4), Paths, trees and search (3.1 to 3.5), Matching, flow and design (4.1 to 4.3), Strings (5.1 to 5.4) and External memory (6.1 and 6.2). Each topic has its own tab in the sidebar, and each tab has up to six sub-tabs:
+The course is split into 23 topics in six subjects: Complexity (1.1 to 1.5), Recursion and graphs (2.1 to 2.4), Paths, trees and search (3.1 to 3.5), Matching, flow and design (4.1 to 4.3), Strings (5.1 to 5.4) and External memory (6.1 and 6.2). Every topic is one page that you scroll from top to bottom, with these sections in order:
 
-| Sub-tab | What you get |
+| Section | What you get |
 |---|---|
-| Theory | The idea explained in plain words, a diagram, and a three-line summary: the idea, the cost, and what the exam asks. |
+| Theory | The idea explained in plain words, with a diagram beside it on wide screens. |
 | Visual lab | A stepper that runs the algorithm one step at a time. Press Next, Back or Play; most labs let you change the input. |
-| Program | A short program that explains the topic. It runs in the page: edit it, press Run (or Ctrl + Enter) and read the output. The Java version sits next to it. |
-| Exercises | Functions you write yourself and test in the page against hidden tests, with hints, a "try your own input" box and a reference solution. |
-| Questions | Worked questions with full solutions, and real questions from past papers with model answers. |
+| Java programs | Real Java that runs in the page: edit it, press Run (or Ctrl + Enter) and read the output. Topics that use the course library (`fi.uef.cs.tra`) also have a version written with it. |
+| Exercises | Java methods you write yourself, compiled and tested in the page, with hints and a reference solution. |
+| Questions | Worked questions with full solutions, and real questions from past papers. |
 | Quiz | Multiple-choice questions that tell you at once whether you are right, and why. |
 
-Around the topics there are a **Cheat sheet** (every algorithm, its cost and its exam task on one page), a list of **all code exercises**, the complete **Quiz**, all **Past exam questions**, and two timed **Sample exams** (Paper A and Paper B, 60 points each, with a 2-hour timer and self-marking).
-
-In numbers: 23 topics, 23 diagrams, 20 step-by-step labs, 23 runnable programs, 66 code exercises with 865 tests, 50 quiz questions, 31 distinct past-paper questions and 2 sample exams. A dark theme is the default; a button in the sidebar switches to a light theme. Your progress (solved exercises, quiz answers and the code you typed) is saved in your own browser and stays on that device.
+The Java boxes are small code editors: syntax colours, auto-complete (including the course library: type `v.` to see the Vertex methods), automatic indentation and brackets, and live hints about typical mistakes. Around the topics there are a cheat sheet, a list of all code exercises, the complete quiz, all past exam questions and two timed sample exams. The layout scales with the width of the window, so text, diagrams and boxes grow together on large screens. A dark theme is the default and a button in the top bar switches to a light one. Your progress is saved in your own browser.
 
 ## Publish it on GitHub Pages (free)
 
@@ -32,34 +30,41 @@ GitHub Pages is GitHub's free hosting for static websites. In the repository ope
 
 After a minute or two the site is live at `https://YOUR-USER-NAME.github.io/REPOSITORY-NAME/`. To update it later, change the files and run `git add -A`, `git commit -m "update"` and `git push`.
 
-## The programs in the Program sub-tab
+## Real Java in the browser
 
-A browser cannot run Java, so every topic has two versions of the same program. The **JavaScript** version runs right in the page. The **Java** version is a single plain file with no library, stored in `java-demos/<id>/Demo.java`, where `<id>` is the topic code (`f11` is topic 1.1, `f62` is topic 6.2). On the page it is shown together with its output from a real run on a JDK. To run one yourself you need a JDK, the Java Development Kit, version 11 or newer:
+The page runs Java with CheerpJ, a Java virtual machine that runs in WebAssembly, and compiles your code with the Eclipse compiler (ECJ). The files for this live in `java-runtime/`:
+
+* `runner.jar` compiles and runs the code; its source is `java-runtime/src/Runner.java`.
+* `boot.jar` holds the core Java classes the compiler needs (the browser has no JDK module image).
+* `tra2017.jar` is the course library `fi.uef.cs.tra` (graphs, trees, lists, queues).
+* `ecj.jar` is downloaded from Maven Central by the workflow `.github/workflows/pages.yml` when the site is published, so it is not stored in the repository.
+
+The first run downloads the runtime (a few seconds); later runs are quick. A class must be called `Demo` in the program boxes, and the code uses Java 8 syntax. Opening `index.html` as a file works for reading, but running Java needs the published site (or any web server) because the browser loads the jars over HTTP.
+
+## The programs
+
+Every topic's program is a plain file in `java-demos/<id>/Demo.java`, where `<id>` is the topic code (`f11` is topic 1.1, `f62` is topic 6.2); topics with a library version also have `Tra.java`. To run one yourself you need a JDK (version 11 or newer):
 
 ```
-cd java-demos/f62
-java Demo.java
+cd java-demos/f23
+java -cp ../../java-runtime/tra2017.jar Tra.java
 ```
-
-If the console prints `?` instead of symbols such as Θ, run `java -Dfile.encoding=UTF-8 Demo.java`.
 
 ## The exercises
 
-There are 66 exercises, every one with a statement, an example, hints and a reference solution. You write a JavaScript function in the box and press **Run tests** (or Ctrl + Enter). The tests run in a Web Worker, which is a background thread of the browser, so an endless loop is stopped after 6 seconds instead of freezing the page. Nothing is uploaded anywhere.
+There are 66 exercises, each with a statement, an example, hints, a reference solution and hidden tests (865 in total). You write a Java method and press **Run tests** (or Ctrl + Enter); the page wraps your method in a test harness, compiles it and runs it. The graph exercises receive their graph as a course-library object (`DiGraph` or `Graph`, with `Vertex` and `Edge`), exactly as in the course.
 
-The first 19 exercises, which come from the course and its past exams, also exist as Java files, and their Java and JavaScript solutions were written independently and agree on all tests:
+Every exercise also exists as a file you can run on your own machine:
 
 * `java/<id>/Task.java` is the exercise with a `TODO` to fill in.
 * `java-solutions/<id>/Task.java` is the same file with the reference solution.
 
-Run one with a JDK 11 or newer, no libraries needed:
-
 ```
 cd java/reach
-java Task.java
+java -cp ../../java-runtime/tra2017.jar Task.java
 ```
 
-The other 47 exercises are JavaScript only.
+(Exercises that do not use the library run with plain `java Task.java`.)
 
 ## Changing the lab
 
@@ -72,19 +77,10 @@ node src/mkjava.js java-out    # run build.js first; regenerates the Java tasks 
 
 Where to edit what:
 
-* `src/shell.html` and `src/style.css` hold the page structure and the look.
-* `src/topics.js` builds the topic tabs, the sidebar, the start page and the cheat sheet; the one-line summaries of the topics are in its `GLANCE` table.
-* `src/exdata.js` (the first 19 exercises, with Java) and `src/exdata2.js` (the other 47, JavaScript only) define the exercises. The expected answers are computed from the JavaScript reference solution, so a new exercise only needs a statement, a reference solution and a way to generate inputs.
-* `src/jsdemos.js` holds the JavaScript programs and `src/jdemo/<id>/Demo.java` the Java ones.
+* `src/shell.html`, `src/style.css` and `src/design.css` hold the page structure and the look.
+* `src/topics.js` builds the topic pages, the sidebar, the start page and the cheat sheet; `src/design.css` is the layer that scales the layout with the screen.
+* `src/exdata.js` and `src/exdata2.js` define the exercises (statement, example, hints, tests); `src/exjava.js` and `src/exgraph.js` hold the Java reference solutions (the graph ones are written with the course library), and `src/javatask.js` wraps a method in its test harness.
+* `src/jdemo/<id>/Demo.java` and `Tra.java` are the Java programs; the build runs them with a JDK to store their output.
 * `src/quiz.js` holds the quiz, `src/content2.js` the past-paper questions, `src/content.js` the theory-side questions and `src/figs1.js` to `src/figs3.js` the diagrams.
 
-The files `src/ex_built.js`, `src/jdemos_built.js` and `src/jsdemos_built.js` are generated by the build; do not edit them.
-
-The course library `tra2017.jar` is not included. The Java files here use plain arrays and `java.util` only.
-
-
-## Real Java in the browser
-
-The **Program** tab of every topic holds a Java program you can edit and run on the page. It works like this: the page loads CheerpJ (a Java virtual machine written in WebAssembly) from the CheerpJ CDN, and a tiny helper program in `java-runtime/runner.jar` compiles your code with the Eclipse compiler (`ecj.jar`) and runs it. The compiler jar (`ecj.jar`) is downloaded by the GitHub Actions workflow each time the site is deployed, so it is not stored in the repository. `java-runtime/boot.jar` holds the Java core classes (taken from OpenJDK's `java.base`) that the compiler needs, because the browser's Java has no usable module image. The first run downloads about 10 MB of runtime; later runs are quick. The class must be called `Demo`. The course library `tra2017.jar` (package `fi.uef.cs.tra`) is on the class path as well, and the graph topics have a second program that uses it. The helper's source is in `java-runtime/src/Runner.java`.
-
-Real Java only runs on the published site (GitHub Pages) or any web server, not when you double-click `index.html`.
+The files `src/ex_built.js` and `src/jdemos_built.js` are generated by the build; do not edit them.

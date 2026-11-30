@@ -1,5 +1,6 @@
 import java.util.*;
 
+
 /**
  * DSA II exercise: DP from the exam: f(n) = 1 + min{ f(n−1), f(n/2), f(n/3) }
  * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)
@@ -18,6 +19,7 @@ public class Task {
         return f[n];
     }
     // ===== YOUR CODE ENDS HERE =====
+
 
     static Object run(Object[] a) { return stepsToOne((int) a[0]); }
 

@@ -1,0 +1,62 @@
+import java.util.*;
+
+
+/**
+ * DSA II exercise: Comparisons of binary search
+ * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)
+ * Edit only the code between the two marker comments.
+ */
+public class Task {
+    // ===== YOUR CODE STARTS HERE =====
+    static int binarySearchCost(int[] arr, int key) {
+        // TODO: write your solution here
+        throw new UnsupportedOperationException("TODO");
+    }
+    // ===== YOUR CODE ENDS HERE =====
+
+
+    static Object run(Object[] a) { return binarySearchCost((int[]) a[0], (int) a[1]); }
+
+    public static void main(String[] args) {
+        Object[][] tests = {
+            {new Object[]{new int[]{1, 3, 5, 7, 9, 11, 13}, 13}, 3},
+            {new Object[]{new int[]{1, 3, 5, 7, 9, 11, 13}, 4}, 3},
+            {new Object[]{new int[]{}, 5}, 0},
+            {new Object[]{new int[]{1, 2, 23, 40, 50, 52, 58}, 40}, 1},
+            {new Object[]{new int[]{11, 22, 24, 41}, 53}, 3},
+            {new Object[]{new int[]{4, 16, 21, 22, 27, 35, 42, 48, 50, 51, 52, 53, 55, 60}, 4}, 3},
+            {new Object[]{new int[]{21}, 20}, 1},
+            {new Object[]{new int[]{33, 54}, 54}, 2},
+            {new Object[]{new int[]{12, 13, 21, 25, 30, 34, 52}, 13}, 2},
+            {new Object[]{new int[]{2, 4, 5, 8, 13, 14, 15, 34, 41, 53, 58}, 44}, 3},
+            {new Object[]{new int[]{31, 36}, 31}, 1},
+            {new Object[]{new int[]{51, 54}, 8}, 1},
+            {new Object[]{new int[]{2, 10, 13, 20, 25, 26, 27, 28, 34, 44, 46, 49, 51}, 49}, 3}
+        };
+        int passed = 0;
+        for (int i = 0; i < tests.length; i++) {
+            Object[] input = (Object[]) tests[i][0];
+            Object expected = tests[i][1];
+            String problem = null;
+            try {
+                Object got = run(input);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
+                else problem = "expected " + show(expected) + " but got " + show(got);
+            } catch (UnsupportedOperationException e) {
+                System.out.println("Not implemented yet: replace the TODO in the method.");
+                return;
+            } catch (StackOverflowError e) {
+                problem = "StackOverflowError (recursion too deep or never stops)";
+            } catch (Throwable e) {
+                problem = "exception " + e;
+            }
+            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+        }
+        System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
+    }
+
+    static String show(Object o) {
+        String s = Arrays.deepToString(new Object[]{o});
+        return s.substring(1, s.length() - 1);
+    }
+}

@@ -1,5 +1,6 @@
 import java.util.*;
 
+
 /**
  * DSA II exercise: KMP prefix function
  * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)
@@ -12,6 +13,7 @@ public class Task {
         throw new UnsupportedOperationException("TODO");
     }
     // ===== YOUR CODE ENDS HERE =====
+
 
     static Object run(Object[] a) { return prefixFunction((String) a[0]); }
 

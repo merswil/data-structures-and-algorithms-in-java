@@ -114,7 +114,7 @@ function wireCodePanel(root, key) {
   });
   root.querySelectorAll('.javabox').forEach(function (box) {
     var vid = box.getAttribute('data-v'), vd = vid === 'tra' ? jv.tra : jv;
-    var jed = box.querySelector('.jed'), jr = box.querySelector('.jrun');
+    var jed = ED.enhance(box.querySelector('.jed')), jr = box.querySelector('.jrun');
     var js2 = null; try { js2 = localStorage.getItem('dsa2-java-' + key + (vid === 'tra' ? '-tra' : '')); } catch (e) { }
     if (js2) jed.value = js2;
     function jrun() {

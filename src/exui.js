@@ -46,7 +46,7 @@ function mountExercises(host, list, opts) {
       '<textarea class="exeditor excode" spellcheck="false" aria-label="Your Java solution">' + esc(code) + '</textarea>' +
       '<div class="exbtns"><button type="button" class="primary exrun">▶ Run tests</button><button type="button" class="exhint">Hint</button><button type="button" class="exsol">Show solution</button><button type="button" class="exreset">Reset code</button><button type="button" class="exjava">Download Task.java</button></div>' +
       '<div class="exhints"></div><pre class="exout jout" role="status" aria-live="polite"></pre><div class="exsolbox"></div></div>';
-    var ta = box.querySelector('.excode'), out = box.querySelector('.exout'), busy = false;
+    var ta = ED.enhance(box.querySelector('.excode')), out = box.querySelector('.exout'), busy = false;
     out.style.display = 'none';
     ta.oninput = function () { exSave(EX_CODE + 'j-' + ex.id, ta.value); };
     ta.onkeydown = function (ev) {
@@ -73,7 +73,7 @@ function mountExercises(host, list, opts) {
     box.querySelector('.exhint').onclick = function () { var n = hintN[ex.id] || 0; if (n < ex.hints.length) hintN[ex.id] = ++n; box.querySelector('.exhints').innerHTML = ex.hints.slice(0, n).map(function (h, i) { return '<div class="exhint"><b>Hint ' + (i + 1) + ' of ' + ex.hints.length + '.</b> ' + esc(h) + '</div>'; }).join(''); };
     box.querySelector('.exsol').onclick = function () {
       var sb = box.querySelector('.exsolbox'); if (sb.innerHTML) { sb.innerHTML = ''; return; }
-      sb.innerHTML = '<div class="exsol"><b>Reference solution (Java)</b><pre class="code">' + esc(ex.solJava) + '</pre><p>Cost: <b>' + esc(ex.cx) + '</b></p></div>';
+      sb.innerHTML = '<div class="exsol"><b>Reference solution (Java)</b><pre class="code">' + ED.highlight(ex.solJava) + '</pre><p>Cost: <b>' + esc(ex.cx) + '</b></p></div>';
     };
     box.querySelector('.exjava').onclick = function () { exDownload('Task.java', javaTask(ex, ta.value)); };
   }
