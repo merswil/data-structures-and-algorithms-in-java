@@ -166,12 +166,25 @@ var EXS = [
 var TOPIC_OF = { reach: 'f23', cyc: 'f23', topo: 'f23', comp: 'f23', bip: 'f34', bfs: 'f34', art: 'f35', dij: 'f31', close: 'f31', mst: 'f33', flow: 'f42', match: 'f41', coin: 'f43', steps: 'f43', part: 'f43', pref: 'f51', sa: 'f52', edit: 'f53', bt: 'f62' };
 EXS.forEach(function (e) { e.topic = TOPIC_OF[e.id]; if (!e.topic) throw new Error('no topic for ' + e.id); });
 EXS = EXS.concat(require('./exdata2.js')({ ri: ri, many: many, dirAdj: dirAdj, undAdj: undAdj, dagAdj: dagAdj, wEdges: wEdges, rstr: rstr }));
+var JSOL = require('./exjava.js'), GR = require('./exgraph.js');
+EXS.forEach(function (e) { if (JSOL[e.id]) { e.solJava = JSOL[e.id]; e.jsOnly = false; } if (e.id === 'bell' || e.id === 'floyd') e.javaNote = 'In Java an unreachable vertex (null in the JavaScript statement) is written Integer.MAX_VALUE.'; });
+EXS.forEach(function (e) {
+  var sp = GR.SPEC[e.id];
+  if (!sp) return;
+  e.tra = sp; e.solJava = GR.SOL[e.id]; e.jsOnly = false;
+  var note = 'Wherever the statement or the example describes the graph as adjacency lists (adj) or as edges [u, v, w], your method receives that same graph as a course-library object G (package fi.uef.cs.tra); the lists are only used to describe it. G is built in vertex order 0 … n−1: v.getIndex() is the vertex number (use it to index your own arrays), G.vertices() lists all vertices, v.neighbors() the vertices next to v, v.edges() or G.edges() the Edge objects (e.getStartPoint(), e.getEndPoint(), e.getWeight()), and v.setColor(…) / getColor() work with Graph.WHITE, GRAY and BLACK. Colours start undefined, so set them yourself first.';
+  if (sp.k === 'bip') note += ' Vertices 0 … L−1 are the left side and L … n−1 the right side (right vertex r is vertex L + r).';
+  if (sp.k === 'perf') note += ' Vertices 0 … n−1 are the left side and n … 2n−1 the right side (right vertex r is vertex n + r).';
+  if (sp.ret) note += ' Return a new graph; it is compared as sorted adjacency lists.';
+  if (e.javaNote) note += ' ' + e.javaNote;
+  e.javaNote = note;
+});
 EXS.forEach(function (e) { e.w = +e.topic.charAt(1); });
 var r = rng(20261127), out = [];
 EXS.forEach(function (ex) {
   var ref = new Function(ex.solJS + '\n;return ' + ex.name + ';')();
   var tests = ex.tests(r).map(function (a) { var e = ref.apply(null, JSON.parse(JSON.stringify(a))); return { a: a, e: e }; });
-  out.push({ id: ex.id, topic: ex.topic, jsOnly: !!ex.jsOnly, w: ex.w, lvl: ex.lvl, title: ex.title, name: ex.name, params: ex.params, ret: ex.ret, statement: ex.statement, example: ex.example, hints: ex.hints, solJS: ex.solJS, solJava: ex.solJava, cx: ex.cx, tests: tests });
+  out.push({ id: ex.id, topic: ex.topic, jsOnly: !!ex.jsOnly, w: ex.w, lvl: ex.lvl, title: ex.title, name: ex.name, params: ex.params, ret: ex.ret, statement: ex.statement, example: ex.example, hints: ex.hints, solJS: ex.solJS, solJava: ex.solJava, javaNote: ex.javaNote, tra: ex.tra, cx: ex.cx, tests: tests });
 });
 fs.writeFileSync('ex_built.js', 'var EX = ' + JSON.stringify(out) + ';\n');
 /* every exercise must have at least one test whose expected value differs from the others (guards against constant answers) */

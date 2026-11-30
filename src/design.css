@@ -305,3 +305,37 @@ h3.sec::before{display:block;content:"";width:4px;height:1.35em;border-radius:3p
 .panel:first-of-type>h3.sec,.thead+.panel>h3.sec{margin-top:26px}
 .panel[data-p=theory]>h3.sec{margin-top:26px}
 .panel{display:block}
+
+/* ==========================================================================
+   Scaling with the screen: everything is in rem, the root size grows with the width.
+   ========================================================================== */
+html{font-size:clamp(15px,calc(9px + .55vw),24px)}
+.shell{grid-template-columns:clamp(15rem,17vw,24rem) minmax(0,1fr)}
+main>section.page,main>section.page.on{max-width:min(100%,112rem)!important}
+main{padding-left:clamp(16px,3vw,6rem);padding-right:clamp(16px,3vw,6rem)}
+p,li{max-width:76ch}
+.lede{max-width:70ch}
+.fig,.exd,.qz,.exintro,.callout,.pbar{max-width:none!important}
+.fig{width:100%}
+.fig img{width:100%;height:auto;display:block}
+.fig svg,.figsvg,.gsvg,.plot{width:100%;height:auto;display:block}
+.exd{max-width:none!important}
+.lab,.runbox,.tw{max-width:none}
+.glance,.how{max-width:none}
+pre.code,.exeditor{font-size:clamp(.8rem,.74rem + .12vw,.95rem)}
+.subtabs{margin-left:calc(-1 * clamp(16px,3vw,6rem));margin-right:calc(-1 * clamp(16px,3vw,6rem));padding-left:clamp(16px,3vw,6rem);padding-right:clamp(16px,3vw,6rem)}
+
+/* wide screens: the theory text and its diagram sit side by side */
+@media (min-width:1500px){
+  .panel[data-p=theory]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(24px,3vw,64px);align-items:start}
+  .panel[data-p=theory]>*{grid-column:1}
+  .panel[data-p=theory]>h3,.panel[data-p=theory]>.callout,.panel[data-p=theory]>.tw,.panel[data-p=theory]>table{grid-column:1/-1}
+  .panel[data-p=theory]>div:not([class]){grid-column:2;grid-row:2 / span 30;margin-top:0;position:sticky;top:1rem}
+  .panel[data-p=theory]>div:not([class])>.fig{margin-top:0}
+  .panel[data-p=theory]>p,.panel[data-p=theory]>ul,.panel[data-p=theory]>ol{max-width:none}
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (min-width:1500px){.curriculum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:2200px){.curriculum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.part-card{height:fit-content}
+@media (max-width:860px){html{font-size:15px}.shell{grid-template-columns:1fr}}

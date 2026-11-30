@@ -2,31 +2,6 @@
 var EX_SOLVED = 'dsa2-ex-solved', EX_CODE = 'dsa2-ex-code-';
 function exLoad(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
 function exSave(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-function exStarter(ex) {
-  var doc = '// ' + ex.params.map(function (p) { return p.n + ': ' + p.t; }).join(',  ') + '   →   returns ' + ex.ret;
-  return doc + '\nfunction ' + ex.name + '(' + ex.params.map(function (p) { return p.n; }).join(', ') + ') {\n  // TODO: write your solution here\n  \n}\n';
-}
-var EX_WORKER_SRC = 'self.onmessage=function(ev){var d=ev.data,fn;try{fn=(new Function(d.code+"\\n;return typeof "+d.name+"===\'function\'?"+d.name+":null;"))();}catch(e){self.postMessage({fatal:"Your code could not be loaded: "+e.message});return;}if(!fn){self.postMessage({fatal:"No function named "+d.name+" was found. Keep the function name from the template."});return;}var res=[];for(var i=0;i<d.tests.length;i++){var t=d.tests[i],got,err=null;try{got=fn.apply(null,JSON.parse(JSON.stringify(t.a)));}catch(e){err=String(e&&e.message||e);}if(err)res.push({ok:false,err:err});else{var gs=JSON.stringify(got);res.push({ok:gs===JSON.stringify(t.e),got:gs===undefined?"undefined":gs});}}self.postMessage({res:res});};';
-
-function exRun(ex, code, done) {
-  var payload = { code: code, name: ex.name, tests: ex.tests }, finished = false, timer, worker = null;
-  function finish(r) { if (finished) return; finished = true; clearTimeout(timer); if (worker) { try { worker.terminate(); } catch (e) { } } done(r); }
-  function inPage() {
-    var blob = null;
-    try { var fn = (new Function(code + '\n;return typeof ' + ex.name + "==='function'?" + ex.name + ':null;'))(); } catch (e) { return finish({ fatal: 'Your code could not be loaded: ' + e.message }); }
-    if (!fn) return finish({ fatal: 'No function named ' + ex.name + ' was found. Keep the function name from the template.' });
-    var res = ex.tests.map(function (t) { try { var g = JSON.stringify(fn.apply(null, JSON.parse(JSON.stringify(t.a)))); return { ok: g === JSON.stringify(t.e), got: g === undefined ? 'undefined' : g }; } catch (e) { return { ok: false, err: String(e && e.message || e) }; } });
-    finish({ res: res });
-  }
-  try {
-    worker = new Worker(URL.createObjectURL(new Blob([EX_WORKER_SRC], { type: 'text/javascript' })));
-    worker.onmessage = function (ev) { finish(ev.data); };
-    worker.onerror = function () { worker = null; inPage(); };
-    timer = setTimeout(function () { finish({ fatal: 'Time limit (6 seconds) exceeded: an endless loop, or an algorithm that is too slow (for example recursion without a table).' }); }, 6000);
-    worker.postMessage(payload);
-  } catch (e) { worker = null; inPage(); }
-}
-
 function exShort(s) { s = String(s); return s.length > 160 ? s.slice(0, 157) + '…' : s; }
 function exDownload(name, text) {
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -45,7 +20,7 @@ function mountExercises(host, list, opts) {
   var solved = exSolved(), cur = 0, groupF = 0, hintN = {};
   function inList() { return list.filter(function (e) { return !groupF || e.w === groupF; }); }
   function frame() {
-    host.innerHTML = '<div class="exintro"><b>Write the function, then press Run tests</b> (or Ctrl + Enter). The code runs here in your browser against hidden tests; nothing is uploaded. Use <b>Try your own input</b> to see what your function returns for any input of your choice, next to the reference answer.</div>' +
+    host.innerHTML = '<div class="exintro"><b>Write the Java method, then press Run tests</b> (or Ctrl + Enter). Your code is compiled and run as real Java in your browser against the tests; nothing is uploaded. The first run downloads the Java runtime (a few seconds), later runs are quick.</div>' +
       '<p class="small exprog"></p><div class="tabs exgroups" role="group" aria-label="Filter by subject"></div><div class="exlist"></div><div class="exdetail"></div>';
     host.querySelector('.exgroups').style.display = opts.groups ? '' : 'none';
     host.querySelector('.exgroups').onclick = function (ev) { var w = ev.target.getAttribute && ev.target.getAttribute('data-w'); if (w === null || w === undefined) return; groupF = +w; cur = 0; drawList(); drawDetail(); };
@@ -63,60 +38,44 @@ function mountExercises(host, list, opts) {
     var vis = inList(), box = host.querySelector('.exdetail');
     if (!vis.length) { box.innerHTML = ''; return; }
     if (cur >= vis.length) cur = 0;
-    var ex = vis[cur], code = exLoad(EX_CODE + ex.id, exStarter(ex));
-    var sample = JSON.stringify(ex.tests[0].a);
+    var ex = vis[cur], code = exLoad(EX_CODE + 'j-' + ex.id, javaStarter(ex));
     box.innerHTML = '<div class="exd"><h3>' + esc(ex.title) + ' <span class="pill">' + esc(topicName(ex.topic)) + ' · ' + EX_LVL[ex.lvl] + '</span></h3>' + ex.statement +
-      '<pre class="code ex-example">' + esc(ex.example) + '</pre>' +
-      '<textarea class="exeditor excode" spellcheck="false" aria-label="Your JavaScript solution">' + esc(code) + '</textarea>' +
-      '<div class="exbtns"><button type="button" class="primary exrun">Run tests</button><button type="button" class="exhint">Hint</button><button type="button" class="exsol">Show solution</button><button type="button" class="exreset">Reset code</button>' +
-      (ex.jsOnly ? '' : '<button type="button" class="exjava">Download Java version (Task.java)</button><button type="button" class="exjavasrc">Show Java source</button>') + '</div>' +
-      '<div class="extry"><label>Try your own input <span class="small">(a JSON list of the ' + ex.params.length + ' argument' + (ex.params.length > 1 ? 's' : '') + ': ' + esc(ex.params.map(function (p) { return p.n; }).join(', ')) + ')</span></label><div class="extryrow"><input type="text" class="extryin" spellcheck="false" value="' + esc(sample) + '"><button type="button" class="extrybtn">Run on this input</button></div><div class="extryout" role="status"></div></div>' +
-      '<div class="exhints"></div><div class="exout" role="status" aria-live="polite"></div><div class="exsolbox"></div><div class="exjavabox"></div></div>';
-    var ta = box.querySelector('.excode'), out = box.querySelector('.exout');
-    ta.oninput = function () { exSave(EX_CODE + ex.id, ta.value); };
+      (ex.javaNote ? '<p class="small"><b>Java note.</b> ' + esc(ex.javaNote) + '</p>' : '') +
+      '<p class="small">' + (ex.tra ? 'Example (the graph is written as lists here to show its shape; in Java it arrives as G):' : 'Example:') + '</p><pre class="code ex-example">' + esc(ex.example) + '</pre>' +
+      '<p class="small">Write the Java method below. The test harness (the <code>main</code> method and the tests) is added around it automatically; you only edit the method. Java 8 syntax.</p>' +
+      '<textarea class="exeditor excode" spellcheck="false" aria-label="Your Java solution">' + esc(code) + '</textarea>' +
+      '<div class="exbtns"><button type="button" class="primary exrun">▶ Run tests</button><button type="button" class="exhint">Hint</button><button type="button" class="exsol">Show solution</button><button type="button" class="exreset">Reset code</button><button type="button" class="exjava">Download Task.java</button></div>' +
+      '<div class="exhints"></div><pre class="exout jout" role="status" aria-live="polite"></pre><div class="exsolbox"></div></div>';
+    var ta = box.querySelector('.excode'), out = box.querySelector('.exout'), busy = false;
+    out.style.display = 'none';
+    ta.oninput = function () { exSave(EX_CODE + 'j-' + ex.id, ta.value); };
     ta.onkeydown = function (ev) {
-      if (ev.key === 'Tab') { ev.preventDefault(); var s = ta.selectionStart; ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = s + 2; ta.oninput(); }
+      if (ev.key === 'Tab') { ev.preventDefault(); var s = ta.selectionStart; ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = s + 4; ta.oninput(); }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); run(); }
     };
+    function show(cls, text) { out.style.display = ''; out.className = 'exout jout ' + cls; out.textContent = text; }
     function run() {
-      out.className = 'exout'; out.textContent = 'Running ' + ex.tests.length + ' tests …';
-      exRun(ex, ta.value, function (r) {
-        if (r.fatal) { out.className = 'exout bad'; out.innerHTML = '<b>Problem:</b> ' + esc(r.fatal); return; }
-        var pass = r.res.filter(function (x) { return x.ok; }).length, fails = [];
-        r.res.forEach(function (x, i) { if (!x.ok && fails.length < 3) fails.push(i); });
-        var html = '<div class="exsum">' + pass + ' / ' + ex.tests.length + ' tests passed' + (pass === ex.tests.length ? ' <b>All correct.</b>' : '') + '</div>';
-        fails.forEach(function (i) { var t = ex.tests[i], x = r.res[i]; html += '<div class="exfail"><b>Test ' + (i + 1) + ' failed.</b><br>Input: <code>' + esc(exShort(ex.name + '(' + t.a.map(function (v) { return JSON.stringify(v); }).join(', ') + ')')) + '</code><br>Expected: <code>' + esc(exShort(JSON.stringify(t.e))) + '</code><br>' + (x.err ? 'Your code threw: <code>' + esc(x.err) + '</code>' : 'Your result: <code>' + esc(exShort(x.got)) + '</code>') + '</div>'; });
-        if (pass === ex.tests.length) { solved[ex.id] = 1; exSave(EX_SOLVED, JSON.stringify(solved)); html += '<p>Expected cost: <b>' + esc(ex.cx) + '</b>. Next, compare with the reference solution' + (ex.jsOnly ? '.' : ' and try the Java version.') + '</p>'; drawList(); }
-        out.className = 'exout ' + (pass === ex.tests.length ? 'good' : 'bad'); out.innerHTML = html;
-      });
+      if (busy) return; busy = true;
+      var src = javaTask(ex, ta.value).replace('public class Task', 'public class Demo');
+      show('', 'Starting …');
+      runJava(src, function (m) { show('', m); }).then(function (r) {
+        busy = false;
+        if (r.status === 'UNAVAILABLE') { show('bad', 'The Java runtime needs to be loaded from the internet (CheerpJ). Open the site online, not from a local file, and try again.'); return; }
+        if (r.status === 'COMPILE_ERROR') { show('bad', 'Compile error:\n' + r.text); return; }
+        if (r.status !== 'OK' && r.status !== 'RUNTIME_ERROR') { show('bad', r.text); return; }
+        var m = /(\d+) \/ (\d+) tests passed/.exec(r.text), all = m && m[1] === m[2];
+        if (all) { solved[ex.id] = 1; exSave(EX_SOLVED, JSON.stringify(solved)); drawList(); out = box.querySelector('.exout'); }
+        show(all ? 'good' : 'bad', r.text.trim() + (all ? '\n\nExpected cost: ' + ex.cx + '. Now compare with the reference solution.' : ''));
+      }, function (e) { busy = false; show('bad', String(e && e.message || e)); });
     }
     box.querySelector('.exrun').onclick = run;
-    box.querySelector('.exreset').onclick = function () { ta.value = exStarter(ex); ta.oninput(); out.textContent = ''; };
+    box.querySelector('.exreset').onclick = function () { ta.value = javaStarter(ex); ta.oninput(); out.style.display = 'none'; };
     box.querySelector('.exhint').onclick = function () { var n = hintN[ex.id] || 0; if (n < ex.hints.length) hintN[ex.id] = ++n; box.querySelector('.exhints').innerHTML = ex.hints.slice(0, n).map(function (h, i) { return '<div class="exhint"><b>Hint ' + (i + 1) + ' of ' + ex.hints.length + '.</b> ' + esc(h) + '</div>'; }).join(''); };
     box.querySelector('.exsol').onclick = function () {
       var sb = box.querySelector('.exsolbox'); if (sb.innerHTML) { sb.innerHTML = ''; return; }
-      sb.innerHTML = '<div class="exsol"><b>Reference solution (JavaScript)</b><pre class="code">' + esc(ex.solJS) + '</pre>' + (ex.solJava ? '<b>Reference solution (Java, goes inside Task.java)</b><pre class="code">' + esc(ex.solJava) + '</pre>' : '') + '<p>Cost: <b>' + esc(ex.cx) + '</b></p></div>';
+      sb.innerHTML = '<div class="exsol"><b>Reference solution (Java)</b><pre class="code">' + esc(ex.solJava) + '</pre><p>Cost: <b>' + esc(ex.cx) + '</b></p></div>';
     };
-    box.querySelector('.extrybtn').onclick = function () {
-      var o = box.querySelector('.extryout'), args;
-      try { args = JSON.parse(box.querySelector('.extryin').value); if (!Array.isArray(args)) throw new Error('write the arguments as a JSON list, e.g. [3, 5]'); } catch (e) { o.className = 'extryout bad'; o.textContent = 'Input problem: ' + e.message; return; }
-      var ref; try { ref = (new Function(ex.solJS + '\n;return ' + ex.name + ';'))(); ref = ref.apply(null, JSON.parse(JSON.stringify(args))); } catch (e) { o.className = 'extryout bad'; o.textContent = 'The reference solution rejected this input: ' + e.message; return; }
-      o.className = 'extryout'; o.textContent = 'Running …';
-      exRun({ name: ex.name, tests: [{ a: args, e: ref }] }, ta.value, function (r) {
-        if (r.fatal) { o.className = 'extryout bad'; o.textContent = r.fatal; return; }
-        var x = r.res[0];
-        o.className = 'extryout ' + (x.ok ? 'good' : 'bad');
-        o.innerHTML = 'Your function: <code>' + esc(x.err ? 'threw ' + x.err : exShort(x.got)) + '</code><br>Reference answer: <code>' + esc(exShort(JSON.stringify(ref))) + '</code> ' + (x.ok ? '<b>same</b>' : '<b>different</b>');
-      });
-    };
-    box.querySelector('.extryin').onkeydown = function (ev) { if (ev.key === 'Enter') box.querySelector('.extrybtn').click(); };
-    if (!ex.jsOnly) {
-      box.querySelector('.exjava').onclick = function () { exDownload('Task.java', javaTask(ex, javaStarter(ex))); };
-      box.querySelector('.exjavasrc').onclick = function () {
-        var jb = box.querySelector('.exjavabox'); if (jb.innerHTML) { jb.innerHTML = ''; return; }
-        jb.innerHTML = '<p class="small">If the download button does nothing in your viewer, copy this into a file named <code>Task.java</code> and run <code>java Task.java</code>.</p><textarea class="exeditor" readonly rows="14" aria-label="Task.java source">' + esc(javaTask(ex, javaStarter(ex))) + '</textarea>';
-      };
-    }
+    box.querySelector('.exjava').onclick = function () { exDownload('Task.java', javaTask(ex, ta.value)); };
   }
   frame();
 }

@@ -1,25 +1,115 @@
 /* builds the single-file Java task for an exercise; used in the page and by the packaging script */
 function jLit(v, t) {
+  if (v === null) return 'Integer.MAX_VALUE';
+  if (t === 'int[] or String') t = typeof v === 'string' ? 'String' : 'int[]';
+  if (t === 'int' && typeof v === 'boolean') return v ? '1' : '0';
+  if (t === 'String[]') return 'new String[]{' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + '}';
   if (t === 'int' || t === 'boolean') return String(v);
   if (t === 'String') return JSON.stringify(v);
-  if (t === 'int[]') return 'new int[]{' + v.join(', ') + '}';
-  if (t === 'int[][]') return v.length ? 'new int[][]{' + v.map(function (r) { return '{' + r.join(', ') + '}'; }).join(', ') + '}' : 'new int[0][]';
+  if (t === 'int[]') return 'new int[]{' + v.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}';
+  if (t === 'int[][]') return v.length ? 'new int[][]{' + v.map(function (r) { return '{' + r.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}'; }).join(', ') + '}' : 'new int[0][]';
   throw new Error('unsupported type ' + t);
 }
+function jRet(ex) { return ex.tra && ex.tra.ret ? ex.tra.ret : ex.ret === 'int[] or String' ? 'Object' : ex.ret; }
+/* graph exercises: the method receives a course-library graph (fi.uef.cs.tra) instead of arrays */
+function traParams(ex) {
+  var T = ex.tra, gt = T.g === 'D' ? 'DiGraph' : 'Graph', vs = T.vs || [], out = [{ t: gt, n: 'G', graph: true }];
+  if (T.k === 'bip') out.push({ t: 'int', n: 'L' });
+  if (T.k === 'perf') out.push({ t: 'int', n: 'n' });
+  ex.params.forEach(function (p) {
+    if (p.n === 'adj' || p.n === 'edges' || p.n === 'nRight' || (p.n === 'n' && T.k === 'edges')) return;
+    out.push({ t: vs.indexOf(p.n) >= 0 ? 'Vertex' : p.t, n: p.n, orig: p.t });
+  });
+  return out;
+}
+function traArgs(ex, t) {
+  var T = ex.tra, v = {}, P = traParams(ex), lit = [];
+  ex.params.forEach(function (p, i) { v[p.n] = t.a[i]; });
+  var d = T.g === 'D' ? 'di' : 'un', g;
+  if (T.k === 'adj') g = d + '(' + jLit(v.adj, 'int[][]') + ')';
+  else if (T.k === 'edges') g = d + 'E(' + (v.n !== undefined ? v.n : 1 + Math.max.apply(null, [].concat.apply([], v.edges.map(function (e) { return [e[0], e[1]]; })).concat(v.S || []))) + ', ' + jLit(v.edges, 'int[][]') + ')';
+  else if (T.k === 'bip') g = 'bip(' + v.adj.length + ', ' + v.nRight + ', ' + jLit(v.adj, 'int[][]') + ')';
+  else g = 'bip(' + v.adj.length + ', ' + v.adj.length + ', ' + jLit(v.adj, 'int[][]') + ')';
+  P.forEach(function (p) {
+    if (p.graph) lit.push(g);
+    else if (p.n === 'L' || p.n === 'n' && T.k === 'perf') lit.push(String(v.adj.length));
+    else lit.push(jLit(v[p.n], p.orig || p.t === 'Vertex' ? (p.orig || 'int') : p.t));
+  });
+  return lit;
+}
+var TRA_HELPERS = [
+  '    // ----- test harness: builds the graphs with the course library; vertex k gets label "k" and index k -----',
+  '    static Vertex[] mk(AbstractGraph g, int n) {',
+  '        Vertex[] vs = new Vertex[n];',
+  '        for (int i = 0; i < n; i++) { vs[i] = g.addVertex(String.valueOf(i)); vs[i].setIndex(i); }',
+  '        return vs;',
+  '    }',
+  '    static DiGraph di(int[][] adj) {',
+  '        DiGraph g = new DiGraph(); Vertex[] vs = mk(g, adj.length);',
+  '        for (int u = 0; u < adj.length; u++) for (int w : adj[u]) vs[u].addEdge(vs[w]);',
+  '        return g;',
+  '    }',
+  '    static Graph un(int[][] adj) {',
+  '        Graph g = new Graph(); Vertex[] vs = mk(g, adj.length);',
+  '        for (int u = 0; u < adj.length; u++) for (int w : adj[u]) if (u < w) vs[u].addEdge(vs[w]);',
+  '        return g;',
+  '    }',
+  '    static void edges(Vertex[] vs, int[][] edges) {',
+  '        for (int[] e : edges) { if (e.length > 2) vs[e[0]].addEdge(vs[e[1]], (float) e[2]); else vs[e[0]].addEdge(vs[e[1]]); }',
+  '    }',
+  '    static DiGraph diE(int n, int[][] edges) { DiGraph g = new DiGraph(); edges(mk(g, n), edges); return g; }',
+  '    static Graph unE(int n, int[][] edges) { Graph g = new Graph(); edges(mk(g, n), edges); return g; }',
+  '    static Graph bip(int left, int right, int[][] adj) {',
+  '        Graph g = new Graph(); Vertex[] vs = mk(g, left + right);',
+  '        for (int l = 0; l < adj.length; l++) for (int r : adj[l]) vs[l].addEdge(vs[left + r]);',
+  '        return g;',
+  '    }',
+  '    static Vertex vx(AbstractGraph g, int k) { for (Vertex v : g.vertices()) if (v.getIndex() == k) return v; return null; }',
+  '    /** a returned graph is compared as sorted adjacency lists */',
+  '    static Object norm(Object o) {',
+  '        if (!(o instanceof AbstractGraph)) return o;',
+  '        AbstractGraph g = (AbstractGraph) o; int[][] r = new int[g.size()][];',
+  '        for (Vertex v : g.vertices()) {',
+  '            List<Integer> l = new ArrayList<Integer>(); for (Vertex w : v.neighbors()) l.add(w.getIndex()); Collections.sort(l);',
+  '            r[v.getIndex()] = new int[l.size()]; for (int i = 0; i < r[v.getIndex()].length; i++) r[v.getIndex()][i] = l.get(i);',
+  '        }',
+  '        return r;',
+  '    }',
+  '    static String gstr(AbstractGraph g) {',
+  '        StringBuilder sb = new StringBuilder(g.isDiGraph() ? "DiGraph{" : "Graph{"); boolean first = true;',
+  '        for (Vertex v : g.vertices()) {',
+  '            if (!first) sb.append(", "); first = false; sb.append(v.getIndex()).append("->[");',
+  '            boolean f2 = true; for (Vertex w : v.neighbors()) { if (!f2) sb.append(","); f2 = false; sb.append(w.getIndex()); }',
+  '            sb.append("]");',
+  '        }',
+  '        return sb.append("}").toString();',
+  '    }',
+  '    static String showArgs(Object[] in) {',
+  '        StringBuilder sb = new StringBuilder();',
+  '        for (int i = 0; i < in.length; i++) {',
+  '            if (i > 0) sb.append(", ");',
+  '            sb.append(in[i] instanceof AbstractGraph ? gstr((AbstractGraph) in[i]) : in[i] instanceof Vertex ? "vertex " + ((Vertex) in[i]).getIndex() : show(in[i]));',
+  '        }',
+  '        return sb.toString();',
+  '    }'
+];
 function javaStarter(ex) {
   var dflt = { 'int': '0', 'boolean': 'false' };
-  return 'static ' + ex.ret + ' ' + ex.name + '(' + ex.params.map(function (p) { return p.t + ' ' + p.n; }).join(', ') + ') {\n    // TODO: write your solution here\n    throw new UnsupportedOperationException("TODO");\n}';
+  var ps = ex.tra ? traParams(ex) : ex.params;
+  return 'static ' + jRet(ex) + ' ' + ex.name + '(' + ps.map(function (p) { return p.t + ' ' + p.n; }).join(', ') + ') {\n    // TODO: write your solution here\n    throw new UnsupportedOperationException("TODO");\n}';
 }
 function javaTask(ex, code) {
-  var tests = ex.tests.map(function (t) { return '            {new Object[]{' + t.a.map(function (x, i) { return jLit(x, ex.params[i].t); }).join(', ') + '}, ' + jLit(t.e, ex.ret) + '}'; }).join(',\n');
-  var call = ex.name + '(' + ex.params.map(function (p, i) { return '(' + p.t + ') a[' + i + ']'; }).join(', ') + ')';
+  var tra = !!ex.tra, ps = tra ? traParams(ex) : ex.params;
+  var tests = ex.tests.map(function (t) { return '            {new Object[]{' + (tra ? traArgs(ex, t) : t.a.map(function (x, i) { return jLit(x, ex.params[i].t); })).join(', ') + '}, ' + jLit(t.e, ex.ret) + '}'; }).join(',\n');
+  var call = ex.name + '(' + ps.map(function (p, i) { return p.t === 'Vertex' ? 'vx((AbstractGraph) a[0], (Integer) a[' + i + '])' : '(' + p.t + ') a[' + i + ']'; }).join(', ') + ')';
   var body = code.split('\n').map(function (l) { return l ? '    ' + l : l; }).join('\n');
   return [
     'import java.util.*;',
+    tra ? 'import fi.uef.cs.tra.*;' : '',
     '',
     '/**',
     ' * DSA II exercise: ' + ex.title,
-    ' * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)',
+    tra ? ' * Run with:  java -cp tra2017.jar Task.java      (JDK 11 or newer; tra2017.jar is the course library)' : ' * Run with:  java Task.java      (JDK 11 or newer, no extra libraries needed)',
     ' * Edit only the code between the two marker comments.',
     ' */',
     'public class Task {',
@@ -27,6 +117,7 @@ function javaTask(ex, code) {
     body,
     '    // ===== YOUR CODE ENDS HERE =====',
     '',
+    tra ? TRA_HELPERS.join('\n') : '',
     '    static Object run(Object[] a) { return ' + call + '; }',
     '',
     '    public static void main(String[] args) {',
@@ -39,7 +130,7 @@ function javaTask(ex, code) {
     '            Object expected = tests[i][1];',
     '            String problem = null;',
     '            try {',
-    '                Object got = run(input);',
+    '                Object got = ' + (tra ? 'norm(run(input))' : 'run(input)') + ';',
     '                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;',
     '                else problem = "expected " + show(expected) + " but got " + show(got);',
     '            } catch (UnsupportedOperationException e) {',
@@ -50,7 +141,7 @@ function javaTask(ex, code) {
     '            } catch (Throwable e) {',
     '                problem = "exception " + e;',
     '            }',
-    '            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);',
+    '            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + ' + (tra ? 'showArgs(input)' : 'show(input)') + ' + ": " + problem);',
     '        }',
     '        System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));',
     '    }',
@@ -63,4 +154,4 @@ function javaTask(ex, code) {
     ''
   ].join('\n');
 }
-if (typeof module !== 'undefined') module.exports = { javaTask: javaTask, javaStarter: javaStarter };
+if (typeof module !== 'undefined') module.exports = { jRet: jRet, javaTask: javaTask, javaStarter: javaStarter };

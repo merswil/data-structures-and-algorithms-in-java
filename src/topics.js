@@ -299,3 +299,22 @@ function setTop() {
   document.querySelectorAll('#topnav a').forEach(function (a) { if (a.getAttribute('data-top') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 window.addEventListener('hashchange', setTop); setTop();
+
+/* Diagrams fill their box, and their text is kept at the same visible size as the page text:
+   the font size inside the SVG is divided by the scale the SVG is drawn at (clamped so labels still fit). */
+function fitSvgs(root) {
+  (root || document).querySelectorAll('svg.figsvg, svg.gsvg, svg.plot').forEach(function (s) {
+    var vb = (s.getAttribute('viewBox') || '').split(/[ ,]+/), w = parseFloat(vb[2]), cw = s.clientWidth;
+    if (!w || !cw) return;
+    var k = cw / w, rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var r = Math.max(0.62, Math.min(1.3, 0.85 * rootPx / k / 13));     // 13 = the designed font size in SVG units
+    var v = r.toFixed(3);
+    if (s.getAttribute('data-r') !== v) { s.setAttribute('data-r', v); s.style.setProperty('--fs', (13 * r).toFixed(2) + 'px'); s.style.setProperty('--fs2', (14 * r).toFixed(2) + 'px'); }
+  });
+}
+(function () {
+  var pend = false;
+  function soon() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; fitSvgs(); }); }
+  function go() { fitSvgs(); window.addEventListener('resize', soon); try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); } catch (e) { } window.addEventListener('hashchange', function () { setTimeout(soon, 50); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else setTimeout(go, 0);
+})();
