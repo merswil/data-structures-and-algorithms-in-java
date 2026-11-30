@@ -70,7 +70,7 @@ public class Runner {
             for (Path p : (Iterable<Path>) s.filter(x -> x.toString().endsWith(".class"))::iterator) {
                 String name = work.relativize(p).toString().replace('/', '.').replace('\\', '.'); name = name.substring(0, name.length() - 6);
                 if (name.indexOf('$') >= 0) continue;
-                try (URLClassLoader cl = new URLClassLoader(new URL[]{work.toUri().toURL()}, Runner.class.getClassLoader())) {
+                try (URLClassLoader cl = new URLClassLoader(new URL[]{work.toUri().toURL(), Paths.get(TRA).toUri().toURL()}, Runner.class.getClassLoader())) {
                     Method m = Class.forName(name, false, cl).getMethod("main", String[].class);
                     if (Modifier.isStatic(m.getModifiers())) return name;
                 } catch (Throwable t) { }
