@@ -700,6 +700,9 @@ pre.code .tk-c{font-style:italic}
 .ced-gut{position:absolute;left:0;top:0;bottom:0;width:calc(var(--gd,2) * 1ch + 1.4em);margin:0;padding:14px 0!important;overflow:hidden;text-align:right;color:var(--ink2);opacity:.75;background:var(--surf);border-right:1px solid var(--line);pointer-events:none;user-select:none;box-sizing:content-box!important}
 .ced-gut code{display:block;font:inherit;white-space:pre;padding-right:.7em;will-change:transform}
 
+/* long compiler messages scroll inside their box instead of spilling out of it */
+.jout,.exout.jout{overflow:auto;max-height:min(30rem,60vh);box-sizing:border-box}
+
 </style>
 </head>
 <body>
