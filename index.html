@@ -3511,18 +3511,29 @@ function jrtLoad() {
   JRT.p.catch(function () { JRT.p = null; });
   return JRT.p;
 }
+/* fetch with retries: GitHub Pages sometimes answers 5xx for a few seconds, right after a new version was published */
+function jrtGet(url, opts, tries) {
+  tries = tries || 4;
+  return fetch(url, opts).then(function (r) {
+    if (r.status >= 500 && tries > 1) return new Promise(function (ok) { setTimeout(ok, 1500 * (5 - tries) + 800); }).then(function () { return jrtGet(url, opts, tries - 1); });
+    return r;
+  }, function (e) {
+    if (tries > 1) return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return jrtGet(url, opts, tries - 1); });
+    throw e;
+  });
+}
 /* the four jar files must exist on the site; resolves to a list of problems (empty = fine) */
 function jrtCheckFiles() {
   var names = ['runner.jar', 'ecj.jar', 'tra2017.jar', 'boot.jar'];
   return Promise.all(names.map(function (f) {
-    return fetch(jrtBase() + 'java-runtime/' + f, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok ? '' : f + ' is missing on the site (HTTP ' + r.status + ')'; }, function () { return f + ' could not be fetched'; });
+    return jrtGet(jrtBase() + 'java-runtime/' + f, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok ? '' : f + (r.status >= 500 ? ' could not be loaded right now (HTTP ' + r.status + '): the site is probably still updating, wait a minute and press Run again' : ' is missing on the site (HTTP ' + r.status + ')'); }, function () { return f + ' could not be fetched'; });
   })).then(function (a) { return a.filter(Boolean); });
 }
 /* the core-classes jar (for the compiler) and the TRA library go into CheerpJ's memory file system, once per page */
 function jrtFetchJars() {
   if (JRT.jars) return JRT.jars;
   JRT.jars = Promise.all(['boot.jar', 'tra2017.jar'].map(function (f) {
-    return fetch(jrtBase() + 'java-runtime/' + f).then(function (r) { if (!r.ok) throw new Error(f + ' is missing on the site (HTTP ' + r.status + ')'); return r.arrayBuffer(); })
+    return jrtGet(jrtBase() + 'java-runtime/' + f).then(function (r) { if (!r.ok) throw new Error(f + (r.status >= 500 ? ' could not be loaded right now (HTTP ' + r.status + '): the site is probably still updating, wait a minute and press Run again' : ' is missing on the site (HTTP ' + r.status + ')')); return r.arrayBuffer(); })
       .then(function (b) { cheerpOSAddStringFile('/str/' + f, new Uint8Array(b)); });
   }));
   JRT.jars.catch(function () { JRT.jars = null; });
