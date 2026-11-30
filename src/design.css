@@ -372,3 +372,20 @@ pre.code .tk-c{font-style:italic}
 
 /* long compiler messages scroll inside their box instead of spilling out of it */
 .jout,.exout.jout{overflow:auto;max-height:min(30rem,60vh);box-sizing:border-box}
+/* ---- editor: IntelliJ-style extras ---- */
+.ced-cur{position:absolute;left:0;right:0;background:var(--accent-soft);opacity:.55;pointer-events:none}
+.tk-br{background:rgba(120,170,255,.28);outline:1px solid rgba(120,170,255,.75);border-radius:2px}
+.tk-brbad{background:rgba(239,83,80,.35);outline:1px solid #ef5350;border-radius:2px}
+.tk-occ{background:rgba(255,200,80,.18);border-radius:2px}
+.ced-gerr{background:#e5484d;color:#fff;border-radius:3px;padding:0 .25em;margin-right:-.25em}
+.ced-gcur{color:var(--ink);font-weight:700}
+.ced-status{display:flex;align-items:center;gap:.5rem;margin:.35rem 0 0;font-size:.78rem;color:var(--ink2);font-family:var(--f-mono)}
+.ced-sp{flex:1}
+.ced-btn{font:inherit;font-family:var(--f-body);background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.15rem .6rem;cursor:pointer}
+.ced-btn:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.ced-help{margin:.4rem 0 0;border:1px solid var(--line);border-radius:10px;background:var(--surf);padding:.5rem .8rem;font-size:.82rem}
+.ced-help table{border-collapse:collapse;width:100%}.ced-help td{padding:.2rem .5rem .2rem 0;vertical-align:top}
+.ced-help kbd{font-family:var(--f-mono);background:var(--code);border:1px solid var(--line);border-radius:5px;padding:.05rem .4rem;white-space:nowrap}
+.ced-hint:before{content:none}
+.ced-hint a.ced-goto{font-weight:700;color:var(--accent);text-decoration:none;margin-right:.3rem}
+.ced-fix{font:inherit;font-size:.78rem;margin-left:.5rem;background:var(--accent);color:#000;border:0;border-radius:6px;padding:.1rem .55rem;cursor:pointer}
