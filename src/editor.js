@@ -118,19 +118,30 @@ var ED = (function () {
     if (ta._ed) return ta;
     ta._ed = true;
     var wrap = document.createElement('div'); wrap.className = 'ced';
+    var gut = document.createElement('pre'); gut.className = 'ced-gut'; gut.setAttribute('aria-hidden', 'true');
+    var gcode = document.createElement('code'); gut.appendChild(gcode);
     var hl = document.createElement('pre'); hl.className = 'ced-hl'; hl.setAttribute('aria-hidden', 'true');
     var code = document.createElement('code'); hl.appendChild(code);
     var pop = document.createElement('div'); pop.className = 'ced-pop'; pop.style.display = 'none'; pop.setAttribute('role', 'listbox');
     var hint = document.createElement('div'); hint.className = 'ced-hints'; hint.setAttribute('aria-live', 'polite');
-    ta.parentNode.insertBefore(wrap, ta); wrap.appendChild(hl); wrap.appendChild(ta); wrap.appendChild(pop);
+    ta.parentNode.insertBefore(wrap, ta); wrap.appendChild(gut); wrap.appendChild(hl); wrap.appendChild(ta); wrap.appendChild(pop);
     wrap.parentNode.insertBefore(hint, wrap.nextSibling);
     ta.setAttribute('wrap', 'off'); ta.setAttribute('autocomplete', 'off'); ta.setAttribute('autocapitalize', 'off'); ta.spellcheck = false;
     var proto = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
     Object.defineProperty(ta, 'value', { get: function () { return proto.get.call(ta); }, set: function (v) { proto.set.call(ta, v); paint(); lintSoon(); } });
     var items = [], sel = 0, open = false, timer = null;
 
-    function paint() { code.innerHTML = highlight(ta.value) + '\n'; sync(); }
-    function sync() { code.style.transform = 'translate(' + (-ta.scrollLeft) + 'px,' + (-ta.scrollTop) + 'px)'; }
+    var lastN = 0;
+    function paint() {
+      var v = ta.value, n = v.split('\n').length;
+      code.innerHTML = highlight(v) + '\n';
+      if (n !== lastN) {                              // line numbers
+        lastN = n; var s = ''; for (var i = 1; i <= n; i++) s += i + '\n';
+        gcode.textContent = s; wrap.style.setProperty('--gd', String(Math.max(2, String(n).length)));
+      }
+      sync();
+    }
+    function sync() { code.style.transform = 'translate(' + (-ta.scrollLeft) + 'px,' + (-ta.scrollTop) + 'px)'; gcode.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)'; }
     function lintSoon() { clearTimeout(timer); timer = setTimeout(lint, 450); }
     function lint() {
       var h = hints(ta.value);

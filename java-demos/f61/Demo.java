@@ -7,8 +7,8 @@ public class Demo {
     public static void main(String[] args) {
         double seekMs = 9.0, transferMs = 0.04, ramNs = 100;
         int blocks = 100;
-        double scattered = blocks * (seekMs + transferMs);          // every block needs its own seek
-        double consecutive = seekMs + blocks * transferMs;          // one seek, then neighbours stream by
+        double scattered = blocks * (seekMs + transferMs);  // every block needs its own seek
+        double consecutive = seekMs + blocks * transferMs;  // one seek, then neighbours stream by
         System.out.printf("reading %d scattered blocks   : %.1f ms%n", blocks, scattered);
         System.out.printf("reading %d consecutive blocks: %.1f ms%n", blocks, consecutive);
         System.out.printf("consecutive reading is %.0f times faster%n", scattered / consecutive);

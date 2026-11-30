@@ -10,22 +10,31 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     static int unionFind(int n, int[][] pairs) {
         int[] parent = new int[n];
-        for (int i = 0; i < n; i++) parent[i] = i;
+        for (int i = 0; i < n; i++)
+            parent[i] = i;
         int groups = n;
         for (int[] p : pairs) {
             int ra = find(parent, p[0]), rb = find(parent, p[1]);
-            if (ra != rb) { parent[ra] = rb; groups--; }
+            if (ra != rb) {
+                parent[ra] = rb;
+                groups--;
+            }
         }
         return groups;
     }
     static int find(int[] parent, int x) {
-        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
         return x;
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return unionFind((int) a[0], (int[][]) a[1]); }
+    static Object run(Object[] a) {
+        return unionFind((int) a[0], (int[][]) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -50,8 +59,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -60,7 +72,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

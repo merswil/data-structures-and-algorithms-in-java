@@ -8,10 +8,12 @@ import java.util.*;
 public class Demo {
     static int[] prefixFunction(String p) {
         int[] f = new int[p.length()];
-        int k = 0;                                 // length of the current border
+        int k = 0;  // length of the current border
         for (int i = 1; i < p.length(); i++) {
-            while (k > 0 && p.charAt(i) != p.charAt(k)) k = f[k - 1];   // fall back to a shorter border
-            if (p.charAt(i) == p.charAt(k)) k++;
+            while (k > 0 && p.charAt(i) != p.charAt(k))
+                k = f[k - 1];  // fall back to a shorter border
+            if (p.charAt(i) == p.charAt(k))
+                k++;
             f[i] = k;
         }
         return f;
@@ -23,7 +25,7 @@ public class Demo {
         System.out.println("pattern " + pat + "  prefix function f = " + Arrays.toString(f));
         System.out.println("  (f[3] = 2: the prefix abab has the border ab, which is both its prefix and its suffix)");
 
-        int k = 0, comparisons = 0;                // k = how many pattern characters currently match
+        int k = 0, comparisons = 0;  // k = how many pattern characters currently match
         for (int i = 0; i < text.length(); i++) {
             while (k > 0 && text.charAt(i) != pat.charAt(k)) {
                 comparisons++;
@@ -31,7 +33,8 @@ public class Demo {
                 k = f[k - 1];
             }
             comparisons++;
-            if (text.charAt(i) == pat.charAt(k)) k++;
+            if (text.charAt(i) == pat.charAt(k))
+                k++;
             if (k == pat.length()) {
                 System.out.println("FOUND: pattern occurs at position " + (i - k + 1));
                 k = f[k - 1];

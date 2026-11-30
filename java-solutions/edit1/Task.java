@@ -9,17 +9,23 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     static boolean oneEditApart(String a, String b) {
-        if (Math.abs(a.length() - b.length()) > 1 || a.equals(b)) return false;
+        if (Math.abs(a.length() - b.length()) > 1 || a.equals(b))
+            return false;
         int i = 0;
-        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i)) i++;
-        if (a.length() == b.length()) return a.substring(i + 1).equals(b.substring(i + 1));
-        if (a.length() < b.length()) return a.substring(i).equals(b.substring(i + 1));
+        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i))
+            i++;
+        if (a.length() == b.length())
+            return a.substring(i + 1).equals(b.substring(i + 1));
+        if (a.length() < b.length())
+            return a.substring(i).equals(b.substring(i + 1));
         return a.substring(i + 1).equals(b.substring(i));
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return oneEditApart((String) a[0], (String) a[1]); }
+    static Object run(Object[] a) {
+        return oneEditApart((String) a[0], (String) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -45,8 +51,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -55,7 +64,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

@@ -7,32 +7,43 @@ import java.util.*;
 public class Demo {
     static final int N = 4;
     static final String NAMES = "ABCD";
-    static final int NONE = -1;                    // "no edge" marker in the matrix
+    static final int NONE = -1;  // "no edge" marker in the matrix
 
     public static void main(String[] args) {
-        int[][] edges = {{0, 1, 4}, {1, 2, 3}, {0, 2, 7}, {0, 3, 2}};   // {u, v, weight}
+        int[][] edges = {{0, 1, 4}, {1, 2, 3}, {0, 2, 7}, {0, 3, 2}};  // {u, v, weight}
 
         // 1) Adjacency LIST: for each vertex only its real neighbours. Memory Θ(V + E).
         List<List<int[]>> adj = new ArrayList<>();
-        for (int i = 0; i < N; i++) adj.add(new ArrayList<>());
-        for (int[] e : edges) { adj.get(e[0]).add(new int[]{e[1], e[2]}); adj.get(e[1]).add(new int[]{e[0], e[2]}); }
+        for (int i = 0; i < N; i++)
+            adj.add(new ArrayList<>());
+        for (int[] e : edges) {
+            adj.get(e[0]).add(new int[] {e[1], e[2]});
+            adj.get(e[1]).add(new int[] {e[0], e[2]});
+        }
 
         // 2) Adjacency MATRIX: a V x V table. Memory Θ(V²) whatever the number of edges.
         int[][] m = new int[N][N];
-        for (int[] row : m) Arrays.fill(row, NONE);
-        for (int i = 0; i < N; i++) m[i][i] = 0;
-        for (int[] e : edges) { m[e[0]][e[1]] = e[2]; m[e[1]][e[0]] = e[2]; }
+        for (int[] row : m)
+            Arrays.fill(row, NONE);
+        for (int i = 0; i < N; i++)
+            m[i][i] = 0;
+        for (int[] e : edges) {
+            m[e[0]][e[1]] = e[2];
+            m[e[1]][e[0]] = e[2];
+        }
 
         System.out.println("adjacency list (memory about V + 2E = " + (N + 2 * edges.length) + " entries):");
         for (int v = 0; v < N; v++) {
             StringBuilder sb = new StringBuilder(NAMES.charAt(v) + " ->");
-            for (int[] x : adj.get(v)) sb.append(' ').append(NAMES.charAt(x[0])).append('(').append(x[1]).append(')');
+            for (int[] x : adj.get(v))
+                sb.append(' ').append(NAMES.charAt(x[0])).append('(').append(x[1]).append(')');
             System.out.println("  " + sb);
         }
         System.out.println("adjacency matrix (memory V*V = " + N * N + " entries, '.' = no edge):");
         for (int v = 0; v < N; v++) {
             StringBuilder sb = new StringBuilder("  " + NAMES.charAt(v) + ":");
-            for (int w = 0; w < N; w++) sb.append(String.format("%3s", m[v][w] == NONE ? "." : String.valueOf(m[v][w])));
+            for (int w = 0; w < N; w++)
+                sb.append(String.format("%3s", m[v][w] == NONE ? "." : String.valueOf(m[v][w])));
             System.out.println(sb);
         }
 

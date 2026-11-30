@@ -348,7 +348,7 @@ pre.code,.exeditor{font-size:clamp(.8rem,.74rem + .12vw,.95rem)}
 :root[data-theme="light"]{--tk-k:#cf222e;--tk-t:#0550ae;--tk-t2:#cf222e;--tk-s:#116329;--tk-c:#6e7781;--tk-n:#953800;--tk-m:#8250df;--tk-d:#bc4c00;--tk-u:#0550ae;--tk-todo:#bc4c00}
 .ced{position:relative;background:var(--code);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .ced:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
-.ced>textarea,.ced-hl{font-family:var(--f-mono)!important;font-size:clamp(.8rem,.74rem + .12vw,.95rem)!important;line-height:1.62!important;padding:14px 16px!important;tab-size:4;letter-spacing:0;margin:0;box-sizing:border-box;white-space:pre!important}
+.ced>textarea,.ced-hl,.ced-gut{font-family:var(--f-mono)!important;font-size:clamp(.8rem,.74rem + .12vw,.95rem)!important;line-height:1.62!important;padding:14px 16px 14px calc(var(--gd,2) * 1ch + 2.1em)!important;tab-size:4;letter-spacing:0;margin:0;box-sizing:border-box;white-space:pre!important}
 .ced>textarea{position:relative;display:block;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;color:transparent!important;caret-color:var(--ink);overflow:auto;resize:vertical;border-radius:0}
 .ced>textarea::selection{background:var(--accent-soft);color:transparent}
 .ced-hl{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--ink);background:none!important;border:0!important}
@@ -366,3 +366,6 @@ pre.code .tk-c{font-style:italic}
 .ced-hints{margin:.5rem 0 0;display:grid;gap:.35rem}
 .ced-hint{border-left:3px solid var(--accent);background:var(--accent-soft);color:var(--ink);padding:.4rem .7rem;border-radius:0 8px 8px 0;font-size:.85rem;line-height:1.45;max-width:none}
 .ced-hint:before{content:"Hint · ";font-weight:700;color:var(--accent)}
+
+.ced-gut{position:absolute;left:0;top:0;bottom:0;width:calc(var(--gd,2) * 1ch + 1.4em);margin:0;padding:14px 0!important;overflow:hidden;text-align:right;color:var(--ink2);opacity:.75;background:var(--surf);border-right:1px solid var(--line);pointer-events:none;user-select:none;box-sizing:content-box!important}
+.ced-gut code{display:block;font:inherit;white-space:pre;padding-right:.7em;will-change:transform}

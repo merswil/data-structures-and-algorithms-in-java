@@ -10,20 +10,23 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     static int mazeSteps(String[] grid) {
         int R = grid.length, C = grid[0].length();
-        if (grid[0].charAt(0) == '#' || grid[R - 1].charAt(C - 1) == '#') return -1;
+        if (grid[0].charAt(0) == '#' || grid[R - 1].charAt(C - 1) == '#')
+            return -1;
         int[][] dist = new int[R][C];
-        for (int[] row : dist) Arrays.fill(row, -1);
+        for (int[] row : dist)
+            Arrays.fill(row, -1);
         dist[0][0] = 0;
         ArrayDeque<int[]> q = new ArrayDeque<>();
-        q.add(new int[]{0, 0});
+        q.add(new int[] {0, 0});
         int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};
         while (!q.isEmpty()) {
             int[] cur = q.remove();
             for (int d = 0; d < 4; d++) {
                 int nr = cur[0] + dr[d], nc = cur[1] + dc[d];
-                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr].charAt(nc) == '#' || dist[nr][nc] != -1) continue;
+                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr].charAt(nc) == '#' || dist[nr][nc] != -1)
+                    continue;
                 dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
-                q.add(new int[]{nr, nc});
+                q.add(new int[] {nr, nc});
             }
         }
         return dist[R - 1][C - 1];
@@ -31,7 +34,9 @@ public class Task {
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return mazeSteps((String[]) a[0]); }
+    static Object run(Object[] a) {
+        return mazeSteps((String[]) a[0]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -57,8 +62,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -67,7 +75,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

@@ -10,14 +10,18 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     static String dominantLevel(int a, int b, int k) {
         double q = Math.pow(b, k);
-        if (a < q) return "root";
-        if (a == q) return "all";
+        if (a < q)
+            return "root";
+        if (a == q)
+            return "all";
         return "leaves";
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return dominantLevel((int) a[0], (int) a[1], (int) a[2]); }
+    static Object run(Object[] a) {
+        return dominantLevel((int) a[0], (int) a[1], (int) a[2]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -43,8 +47,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -53,7 +60,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

@@ -15,7 +15,9 @@ public class Task {
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return btreeSplits((int) a[0], (int[]) a[1]); }
+    static Object run(Object[] a) {
+        return btreeSplits((int) a[0], (int[]) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -39,8 +41,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -49,7 +54,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

@@ -11,23 +11,33 @@ public class Task {
     static int countInversions(int[] arr) {
         return sort(arr.clone(), new int[arr.length], 0, arr.length);
     }
-    /** sorts a[lo..hi) and returns the number of inversions inside it */
+    /**
+     * sorts a[lo..hi) and returns the number of inversions inside it
+     */
     static int sort(int[] a, int[] tmp, int lo, int hi) {
-        if (hi - lo < 2) return 0;
+        if (hi - lo < 2)
+            return 0;
         int mid = (lo + hi) / 2;
         int inv = sort(a, tmp, lo, mid) + sort(a, tmp, mid, hi);
         int i = lo, j = mid, k = lo;
         while (i < mid || j < hi) {
-            if (j >= hi || (i < mid && a[i] <= a[j])) tmp[k++] = a[i++];
-            else { tmp[k++] = a[j++]; inv += mid - i; }
+            if (j >= hi || (i < mid && a[i] <= a[j]))
+                tmp[k++] = a[i++];
+            else {
+                tmp[k++] = a[j++];
+                inv += mid - i;
+            }
         }
-        for (k = lo; k < hi; k++) a[k] = tmp[k];
+        for (k = lo; k < hi; k++)
+            a[k] = tmp[k];
         return inv;
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return countInversions((int[]) a[0]); }
+    static Object run(Object[] a) {
+        return countInversions((int[]) a[0]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -52,8 +62,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -62,7 +75,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

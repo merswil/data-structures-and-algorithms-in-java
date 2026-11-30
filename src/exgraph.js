@@ -14,35 +14,43 @@ perf: {g:'U', k:'perf'}, disj: {g:'D', k:'edges', vs:['s','t']}
 };
 var SOL = {
 reach: `static int reachableCount(DiGraph G, Vertex start) {
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(DiGraph.WHITE);
     return visit(start);
 }
 static int visit(Vertex v) {
     v.setColor(DiGraph.GRAY);
     int count = 1;
     for (Vertex w : v.neighbors())
-        if (w.getColor() == DiGraph.WHITE) count += visit(w);
+        if (w.getColor() == DiGraph.WHITE)
+            count += visit(w);
     return count;
 }`,
 cyc: `static boolean hasCycle(DiGraph G) {
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
     for (Vertex v : G.vertices())
-        if (v.getColor() == DiGraph.WHITE && visit(v)) return true;
+        v.setColor(DiGraph.WHITE);
+    for (Vertex v : G.vertices())
+        if (v.getColor() == DiGraph.WHITE && visit(v))
+            return true;
     return false;
 }
 static boolean visit(Vertex v) {
-    v.setColor(DiGraph.GRAY);                       // on the recursion stack
+    v.setColor(DiGraph.GRAY);  // on the recursion stack
     for (Vertex w : v.neighbors()) {
-        if (w.getColor() == DiGraph.GRAY) return true;          // back edge: a cycle
-        if (w.getColor() == DiGraph.WHITE && visit(w)) return true;
+        if (w.getColor() == DiGraph.GRAY)
+            return true;  // back edge: a cycle
+        if (w.getColor() == DiGraph.WHITE && visit(w))
+            return true;
     }
-    v.setColor(DiGraph.BLACK);                      // finished
+    v.setColor(DiGraph.BLACK);  // finished
     return false;
 }`,
 bip: `static boolean isBipartite(Graph G) {
-    for (Vertex v : G.vertices()) v.setColor(Graph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(Graph.WHITE);
     for (Vertex s : G.vertices()) {
-        if (s.getColor() != Graph.WHITE) continue;
+        if (s.getColor() != Graph.WHITE)
+            continue;
         s.setColor(Graph.RED);
         ArrayDeque<Vertex> queue = new ArrayDeque<>();
         queue.add(s);
@@ -52,7 +60,8 @@ bip: `static boolean isBipartite(Graph G) {
                 if (w.getColor() == Graph.WHITE) {
                     w.setColor(v.getColor() == Graph.RED ? Graph.BLUE : Graph.RED);
                     queue.add(w);
-                } else if (w.getColor() == v.getColor()) return false;   // both ends in the same group
+                } else if (w.getColor() == v.getColor())
+                    return false;  // both ends in the same group
             }
         }
     }
@@ -77,42 +86,57 @@ bfs: `static int[] bfsDistances(DiGraph G, Vertex start) {
 topo: `static int[] topoOrder(DiGraph G) {
     int n = G.size();
     int[] indeg = new int[n];
-    for (Edge e : G.edges()) indeg[e.getEndPoint().getIndex()]++;
+    for (Edge e : G.edges())
+        indeg[e.getEndPoint().getIndex()]++;
     Vertex[] byIndex = new Vertex[n];
-    for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
-    TreeSet<Integer> ready = new TreeSet<>();               // smallest number first
-    for (int i = 0; i < n; i++) if (indeg[i] == 0) ready.add(i);
+    for (Vertex v : G.vertices())
+        byIndex[v.getIndex()] = v;
+    TreeSet<Integer> ready = new TreeSet<>();  // smallest number first
+    for (int i = 0; i < n; i++)
+        if (indeg[i] == 0)
+            ready.add(i);
     int[] order = new int[n];
     int k = 0;
     while (!ready.isEmpty()) {
         int u = ready.pollFirst();
         order[k++] = u;
         for (Vertex w : byIndex[u].neighbors())
-            if (--indeg[w.getIndex()] == 0) ready.add(w.getIndex());
+            if (--indeg[w.getIndex()] == 0)
+                ready.add(w.getIndex());
     }
-    return k == n ? order : new int[0];              // a cycle leaves vertices unprocessed
+    return k == n ? order : new int[0];  // a cycle leaves vertices unprocessed
 }`,
 comp: `static int countComponents(Graph G) {
-    for (Vertex v : G.vertices()) v.setColor(Graph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(Graph.WHITE);
     int count = 0;
     for (Vertex v : G.vertices())
-        if (v.getColor() == Graph.WHITE) { count++; visit(v); }
+        if (v.getColor() == Graph.WHITE) {
+            count++;
+            visit(v);
+        }
     return count;
 }
 static void visit(Vertex v) {
     v.setColor(Graph.BLACK);
-    for (Vertex w : v.neighbors()) if (w.getColor() == Graph.WHITE) visit(w);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == Graph.WHITE)
+            visit(w);
 }`,
 art: `static int[] articulationPoints(Graph G) {
     int n = G.size();
     int[] num = new int[n], low = new int[n], clock = new int[1];
     boolean[] isAp = new boolean[n];
     for (Vertex v : G.vertices())
-        if (num[v.getIndex()] == 0) dfs(v, null, num, low, clock, isAp);
+        if (num[v.getIndex()] == 0)
+            dfs(v, null, num, low, clock, isAp);
     List<Integer> out = new ArrayList<>();
-    for (int i = 0; i < n; i++) if (isAp[i]) out.add(i);
+    for (int i = 0; i < n; i++)
+        if (isAp[i])
+            out.add(i);
     int[] r = new int[out.size()];
-    for (int i = 0; i < r.length; i++) r[i] = out.get(i);
+    for (int i = 0; i < r.length; i++)
+        r[i] = out.get(i);
     return r;
 }
 static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, boolean[] isAp) {
@@ -120,15 +144,19 @@ static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, bool
     num[vi] = low[vi] = ++clock[0];
     for (Vertex w : v.neighbors()) {
         int wi = w.getIndex();
-        if (w == parent) continue;
+        if (w == parent)
+            continue;
         if (num[wi] == 0) {
             children++;
             dfs(w, v, num, low, clock, isAp);
             low[vi] = Math.min(low[vi], low[wi]);
-            if (parent != null && low[wi] >= num[vi]) isAp[vi] = true;
-        } else low[vi] = Math.min(low[vi], num[wi]);
+            if (parent != null && low[wi] >= num[vi])
+                isAp[vi] = true;
+        } else
+            low[vi] = Math.min(low[vi], num[wi]);
     }
-    if (parent == null && children > 1) isAp[vi] = true;
+    if (parent == null && children > 1)
+        isAp[vi] = true;
 }`,
 dij: `static int[] dijkstra(DiGraph G, Vertex src) {
     int n = G.size(), INF = Integer.MAX_VALUE;
@@ -136,19 +164,26 @@ dij: `static int[] dijkstra(DiGraph G, Vertex src) {
     Arrays.fill(dist, INF);
     boolean[] done = new boolean[n];
     Vertex[] byIndex = new Vertex[n];
-    for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
+    for (Vertex v : G.vertices())
+        byIndex[v.getIndex()] = v;
     dist[src.getIndex()] = 0;
     for (int round = 0; round < n; round++) {
         int u = -1;
-        for (int i = 0; i < n; i++) if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) u = i;
-        if (u == -1) break;
+        for (int i = 0; i < n; i++)
+            if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u]))
+                u = i;
+        if (u == -1)
+            break;
         done[u] = true;
         for (Edge e : byIndex[u].edges()) {
             int w = e.getEndPoint().getIndex(), cost = (int) e.getWeight();
-            if (dist[u] + cost < dist[w]) dist[w] = dist[u] + cost;
+            if (dist[u] + cost < dist[w])
+                dist[w] = dist[u] + cost;
         }
     }
-    for (int i = 0; i < n; i++) if (dist[i] == INF) dist[i] = -1;
+    for (int i = 0; i < n; i++)
+        if (dist[i] == INF)
+            dist[i] = -1;
     return dist;
 }`,
 close: `static int[] closeCircle(DiGraph G, Vertex v, int z) {
@@ -157,48 +192,68 @@ close: `static int[] closeCircle(DiGraph G, Vertex v, int z) {
     Arrays.fill(dist, INF);
     boolean[] done = new boolean[n];
     Vertex[] byIndex = new Vertex[n];
-    for (Vertex x : G.vertices()) byIndex[x.getIndex()] = x;
+    for (Vertex x : G.vertices())
+        byIndex[x.getIndex()] = x;
     dist[v.getIndex()] = 0;
     for (int round = 0; round < n; round++) {
         int u = -1;
-        for (int i = 0; i < n; i++) if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) u = i;
-        if (u == -1) break;
+        for (int i = 0; i < n; i++)
+            if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u]))
+                u = i;
+        if (u == -1)
+            break;
         done[u] = true;
         for (Edge e : byIndex[u].edges()) {
             int w = e.getEndPoint().getIndex(), cost = (int) e.getWeight();
-            if (dist[u] + cost < dist[w]) dist[w] = dist[u] + cost;
+            if (dist[u] + cost < dist[w])
+                dist[w] = dist[u] + cost;
         }
     }
     List<Integer> out = new ArrayList<>();
-    for (int i = 0; i < n; i++) if (dist[i] <= z) out.add(i);
+    for (int i = 0; i < n; i++)
+        if (dist[i] <= z)
+            out.add(i);
     int[] r = new int[out.size()];
-    for (int i = 0; i < r.length; i++) r[i] = out.get(i);
+    for (int i = 0; i < r.length; i++)
+        r[i] = out.get(i);
     return r;
 }`,
 mst: `static int mstWeight(Graph G) {
     int n = G.size();
     List<Edge> edges = new ArrayList<>();
-    for (Edge e : G.edges()) edges.add(e);
+    for (Edge e : G.edges())
+        edges.add(e);
     Collections.sort(edges, new Comparator<Edge>() {
-        public int compare(Edge a, Edge b) { return Float.compare(a.getWeight(), b.getWeight()); }
+        public int compare(Edge a, Edge b) {
+            return Float.compare(a.getWeight(), b.getWeight());
+        }
     });
     int[] parent = new int[n];
-    for (int i = 0; i < n; i++) parent[i] = i;
+    for (int i = 0; i < n; i++)
+        parent[i] = i;
     int total = 0, used = 0;
     for (Edge e : edges) {
         int a = find(parent, e.getStartPoint().getIndex()), b = find(parent, e.getEndPoint().getIndex());
-        if (a != b) { parent[a] = b; total += (int) e.getWeight(); used++; }
+        if (a != b) {
+            parent[a] = b;
+            total += (int) e.getWeight();
+            used++;
+        }
     }
     return used == n - 1 ? total : -1;
 }
 static int find(int[] parent, int x) {
-    while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    while (parent[x] != x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+    }
     return x;
 }`,
 flow: `static int maxFlow(DiGraph G, Vertex s, Vertex t) {
     int n = G.size();
     int[][] cap = new int[n][n];
-    for (Edge e : G.edges()) cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] += (int) e.getWeight();
+    for (Edge e : G.edges())
+        cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] += (int) e.getWeight();
     int src = s.getIndex(), snk = t.getIndex(), total = 0;
     while (true) {
         int[] pred = new int[n];
@@ -208,12 +263,21 @@ flow: `static int maxFlow(DiGraph G, Vertex s, Vertex t) {
         queue.add(src);
         while (!queue.isEmpty() && pred[snk] == -1) {
             int u = queue.remove();
-            for (int v = 0; v < n; v++) if (pred[v] == -1 && cap[u][v] > 0) { pred[v] = u; queue.add(v); }
+            for (int v = 0; v < n; v++)
+                if (pred[v] == -1 && cap[u][v] > 0) {
+                    pred[v] = u;
+                    queue.add(v);
+                }
         }
-        if (pred[snk] == -1) return total;
+        if (pred[snk] == -1)
+            return total;
         int push = Integer.MAX_VALUE;
-        for (int v = snk; v != src; v = pred[v]) push = Math.min(push, cap[pred[v]][v]);
-        for (int v = snk; v != src; v = pred[v]) { cap[pred[v]][v] -= push; cap[v][pred[v]] += push; }
+        for (int v = snk; v != src; v = pred[v])
+            push = Math.min(push, cap[pred[v]][v]);
+        for (int v = snk; v != src; v = pred[v]) {
+            cap[pred[v]][v] -= push;
+            cap[v][pred[v]] += push;
+        }
         total += push;
     }
 }`,
@@ -221,27 +285,34 @@ match: `static int maxMatching(Graph G, int L) {
     // vertices 0 .. L-1 are the left side, vertices L .. n-1 the right side
     int n = G.size();
     Vertex[] byIndex = new Vertex[n];
-    for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
-    int[] matchOf = new int[n];                  // matchOf[r] = left vertex matched to right vertex r
+    for (Vertex v : G.vertices())
+        byIndex[v.getIndex()] = v;
+    int[] matchOf = new int[n];  // matchOf[r] = left vertex matched to right vertex r
     Arrays.fill(matchOf, -1);
     int size = 0;
     for (int x = 0; x < L; x++)
-        if (augment(byIndex[x], new boolean[n], matchOf, byIndex)) size++;
+        if (augment(byIndex[x], new boolean[n], matchOf, byIndex))
+            size++;
     return size;
 }
 static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
     for (Vertex y : x.neighbors()) {
         int yi = y.getIndex();
-        if (seen[yi]) continue;
+        if (seen[yi])
+            continue;
         seen[yi] = true;
-        if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) { matchOf[yi] = x.getIndex(); return true; }
+        if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
+            matchOf[yi] = x.getIndex();
+            return true;
+        }
     }
     return false;
 }`,
 tomat: `static int[][] toMatrix(DiGraph G) {
     int n = G.size();
     int[][] m = new int[n][n];
-    for (Edge e : G.edges()) m[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
+    for (Edge e : G.edges())
+        m[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
     return m;
 }`,
 indeg: `static int[][] degrees(DiGraph G) {
@@ -251,96 +322,129 @@ indeg: `static int[][] degrees(DiGraph G) {
         outDeg[e.getStartPoint().getIndex()]++;
         inDeg[e.getEndPoint().getIndex()]++;
     }
-    return new int[][]{inDeg, outDeg};
+    return new int[][] {inDeg, outDeg};
 }`,
 istree: `static boolean isTree(Graph G) {
     int n = G.size(), edges = 0;
-    for (Edge e : G.edges()) edges++;
-    if (edges != n - 1) return false;
-    for (Vertex v : G.vertices()) v.setColor(Graph.WHITE);
+    for (Edge e : G.edges())
+        edges++;
+    if (edges != n - 1)
+        return false;
+    for (Vertex v : G.vertices())
+        v.setColor(Graph.WHITE);
     return visit(G.firstVertex()) == n;
 }
 static int visit(Vertex v) {
     v.setColor(Graph.BLACK);
     int count = 1;
-    for (Vertex w : v.neighbors()) if (w.getColor() == Graph.WHITE) count += visit(w);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == Graph.WHITE)
+            count += visit(w);
     return count;
 }`,
 dfspre: `static int[] dfsOrder(DiGraph G, Vertex start) {
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(DiGraph.WHITE);
     List<Integer> order = new ArrayList<>();
     visit(start, order);
     int[] r = new int[order.size()];
-    for (int i = 0; i < r.length; i++) r[i] = order.get(i);
+    for (int i = 0; i < r.length; i++)
+        r[i] = order.get(i);
     return r;
 }
 static void visit(Vertex v, List<Integer> order) {
     v.setColor(DiGraph.GRAY);
-    order.add(v.getIndex());                         // first visit: pre-order
-    for (Vertex w : v.neighbors()) if (w.getColor() == DiGraph.WHITE) visit(w, order);
+    order.add(v.getIndex());  // first visit: pre-order
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == DiGraph.WHITE)
+            visit(w, order);
     v.setColor(DiGraph.BLACK);
 }`,
 path: `static boolean hasPath(DiGraph G, Vertex s, Vertex t) {
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(DiGraph.WHITE);
     visit(s);
     return t.getColor() != DiGraph.WHITE;
 }
 static void visit(Vertex v) {
     v.setColor(DiGraph.BLACK);
-    for (Vertex w : v.neighbors()) if (w.getColor() == DiGraph.WHITE) visit(w);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == DiGraph.WHITE)
+            visit(w);
 }`,
 fin: `static int[] finishOrder(DiGraph G) {
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
+    for (Vertex v : G.vertices())
+        v.setColor(DiGraph.WHITE);
     List<Integer> out = new ArrayList<>();
-    for (Vertex v : G.vertices()) if (v.getColor() == DiGraph.WHITE) visit(v, out);
+    for (Vertex v : G.vertices())
+        if (v.getColor() == DiGraph.WHITE)
+            visit(v, out);
     int[] r = new int[out.size()];
-    for (int i = 0; i < r.length; i++) r[i] = out.get(i);
+    for (int i = 0; i < r.length; i++)
+        r[i] = out.get(i);
     return r;
 }
 static void visit(Vertex v, List<Integer> out) {
     v.setColor(DiGraph.GRAY);
-    for (Vertex w : v.neighbors()) if (w.getColor() == DiGraph.WHITE) visit(w, out);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == DiGraph.WHITE)
+            visit(w, out);
     v.setColor(DiGraph.BLACK);
-    out.add(v.getIndex());                           // finished: all neighbours done
+    out.add(v.getIndex());  // finished: all neighbours done
 }`,
 rev: `static DiGraph reverseGraph(DiGraph G) {
     DiGraph R = new DiGraph();
     Vertex[] copy = new Vertex[G.size()];
-    for (Vertex v : G.vertices()) {                  // same vertices, same numbering
+    for (Vertex v : G.vertices()) {  // same vertices, same numbering
         Vertex c = R.addVertex(v.getLabel());
         c.setIndex(v.getIndex());
         copy[v.getIndex()] = c;
     }
-    for (Edge e : G.edges())                         // every edge turned around
+    for (Edge e : G.edges())  // every edge turned around
         copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
     return R;
 }`,
 scc: `static int sccCount(DiGraph G) {
     int n = G.size();
-    for (Vertex v : G.vertices()) v.setColor(DiGraph.WHITE);
-    List<Vertex> order = new ArrayList<>();               // pass 1: finishing order
-    for (Vertex v : G.vertices()) if (v.getColor() == DiGraph.WHITE) finish(v, order);
-    DiGraph R = new DiGraph();                              // the reversed graph
+    for (Vertex v : G.vertices())
+        v.setColor(DiGraph.WHITE);
+    List<Vertex> order = new ArrayList<>();  // pass 1: finishing order
+    for (Vertex v : G.vertices())
+        if (v.getColor() == DiGraph.WHITE)
+            finish(v, order);
+    DiGraph R = new DiGraph();  // the reversed graph
     Vertex[] copy = new Vertex[n];
-    for (Vertex v : G.vertices()) { copy[v.getIndex()] = R.addVertex(v.getLabel()); copy[v.getIndex()].setIndex(v.getIndex()); }
-    for (Edge e : G.edges()) copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
-    for (Vertex v : R.vertices()) v.setColor(DiGraph.WHITE);
-    int count = 0;                                          // pass 2: decreasing finishing time
+    for (Vertex v : G.vertices()) {
+        copy[v.getIndex()] = R.addVertex(v.getLabel());
+        copy[v.getIndex()].setIndex(v.getIndex());
+    }
+    for (Edge e : G.edges())
+        copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
+    for (Vertex v : R.vertices())
+        v.setColor(DiGraph.WHITE);
+    int count = 0;  // pass 2: decreasing finishing time
     for (int i = order.size() - 1; i >= 0; i--) {
         Vertex v = copy[order.get(i).getIndex()];
-        if (v.getColor() == DiGraph.WHITE) { count++; mark(v); }
+        if (v.getColor() == DiGraph.WHITE) {
+            count++;
+            mark(v);
+        }
     }
     return count;
 }
 static void finish(Vertex v, List<Vertex> order) {
     v.setColor(DiGraph.GRAY);
-    for (Vertex w : v.neighbors()) if (w.getColor() == DiGraph.WHITE) finish(w, order);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == DiGraph.WHITE)
+            finish(w, order);
     v.setColor(DiGraph.BLACK);
     order.add(v);
 }
 static void mark(Vertex v) {
     v.setColor(DiGraph.BLACK);
-    for (Vertex w : v.neighbors()) if (w.getColor() == DiGraph.WHITE) mark(w);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == DiGraph.WHITE)
+            mark(w);
 }`,
 bell: `static Object bellmanFord(DiGraph G, Vertex src) {
     final int INF = Integer.MAX_VALUE;
@@ -351,13 +455,15 @@ bell: `static Object bellmanFord(DiGraph G, Vertex src) {
     for (int round = 0; round < n - 1; round++)
         for (Edge e : G.edges()) {
             int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-            if (dist[u] != INF && dist[u] + w < dist[v]) dist[v] = dist[u] + w;
+            if (dist[u] != INF && dist[u] + w < dist[v])
+                dist[v] = dist[u] + w;
         }
     for (Edge e : G.edges()) {
         int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-        if (dist[u] != INF && dist[u] + w < dist[v]) return "negative cycle";
+        if (dist[u] != INF && dist[u] + w < dist[v])
+            return "negative cycle";
     }
-    return dist;                     // unreachable vertices stay Integer.MAX_VALUE
+    return dist;  // unreachable vertices stay Integer.MAX_VALUE
 }`,
 within: `static int countWithin(DiGraph G, Vertex src, int limit) {
     int n = G.size();
@@ -367,46 +473,59 @@ within: `static int countWithin(DiGraph G, Vertex src, int limit) {
     for (int round = 0; round < n; round++)
         for (Edge e : G.edges()) {
             int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex();
-            if (dist[u] + (int) e.getWeight() < dist[v]) dist[v] = dist[u] + (int) e.getWeight();
+            if (dist[u] + (int) e.getWeight() < dist[v])
+                dist[v] = dist[u] + (int) e.getWeight();
         }
     int count = 0;
-    for (long d : dist) if (d <= limit) count++;
+    for (long d : dist)
+        if (d <= limit)
+            count++;
     return count;
 }`,
 floyd: `static int[][] floydWarshall(DiGraph G) {
     final int INF = Integer.MAX_VALUE;
     int n = G.size();
     int[][] D = new int[n][n];
-    for (int i = 0; i < n; i++) { Arrays.fill(D[i], INF); D[i][i] = 0; }
+    for (int i = 0; i < n; i++) {
+        Arrays.fill(D[i], INF);
+        D[i][i] = 0;
+    }
     for (Edge e : G.edges()) {
         int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-        if (w < D[u][v]) D[u][v] = w;
+        if (w < D[u][v])
+            D[u][v] = w;
     }
     for (int k = 0; k < n; k++)
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)
-                if (D[i][k] != INF && D[k][j] != INF && D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j];
-    return D;                        // unreachable pairs stay Integer.MAX_VALUE
+                if (D[i][k] != INF && D[k][j] != INF && D[i][k] + D[k][j] < D[i][j])
+                    D[i][j] = D[i][k] + D[k][j];
+    return D;  // unreachable pairs stay Integer.MAX_VALUE
 }`,
 clos: `static int[][] transitiveClosure(DiGraph G) {
     int n = G.size();
     int[][] R = new int[n][n];
-    for (int i = 0; i < n; i++) R[i][i] = 1;
-    for (Edge e : G.edges()) R[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
+    for (int i = 0; i < n; i++)
+        R[i][i] = 1;
+    for (Edge e : G.edges())
+        R[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
     for (int k = 0; k < n; k++)
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)
-                if (R[i][k] == 1 && R[k][j] == 1) R[i][j] = 1;
+                if (R[i][k] == 1 && R[k][j] == 1)
+                    R[i][j] = 1;
     return R;
 }`,
 cut: `static int lightestCrossing(Graph G, int[] S) {
     Set<Integer> inS = new HashSet<>();
-    for (int v : S) inS.add(v);
+    for (int v : S)
+        inS.add(v);
     int best = -1;
     for (Edge e : G.edges()) {
         boolean a = inS.contains(e.getStartPoint().getIndex()), b = inS.contains(e.getEndPoint().getIndex());
         int w = (int) e.getWeight();
-        if (a != b && (best == -1 || w < best)) best = w;
+        if (a != b && (best == -1 || w < best))
+            best = w;
     }
     return best;
 }`,
@@ -427,16 +546,22 @@ lvl: `static int[] levelSizes(DiGraph G, Vertex start) {
             }
     }
     int[] sizes = new int[maxD + 1];
-    for (int d : dist) if (d >= 0) sizes[d]++;
+    for (int d : dist)
+        if (d >= 0)
+            sizes[d]++;
     return sizes;
 }`,
 bridge: `static int[][] findBridges(Graph G) {
     int n = G.size();
     int[] num = new int[n], low = new int[n], clock = new int[1];
     List<int[]> out = new ArrayList<>();
-    for (Vertex v : G.vertices()) if (num[v.getIndex()] == 0) dfs(v, null, num, low, clock, out);
+    for (Vertex v : G.vertices())
+        if (num[v.getIndex()] == 0)
+            dfs(v, null, num, low, clock, out);
     Collections.sort(out, new Comparator<int[]>() {
-        public int compare(int[] a, int[] b) { return a[0] != b[0] ? a[0] - b[0] : a[1] - b[1]; }
+        public int compare(int[] a, int[] b) {
+            return a[0] != b[0] ? a[0] - b[0] : a[1] - b[1];
+        }
     });
     return out.toArray(new int[0][]);
 }
@@ -445,57 +570,74 @@ static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, List
     num[vi] = low[vi] = ++clock[0];
     for (Vertex w : v.neighbors()) {
         int wi = w.getIndex();
-        if (w == parent) continue;
+        if (w == parent)
+            continue;
         if (num[wi] == 0) {
             dfs(w, v, num, low, clock, out);
             low[vi] = Math.min(low[vi], low[wi]);
-            if (low[wi] > num[vi]) out.add(new int[]{Math.min(vi, wi), Math.max(vi, wi)});
-        } else low[vi] = Math.min(low[vi], num[wi]);
+            if (low[wi] > num[vi])
+                out.add(new int[] {Math.min(vi, wi), Math.max(vi, wi)});
+        } else
+            low[vi] = Math.min(low[vi], num[wi]);
     }
 }`,
 bicon: `static boolean isBiconnected(Graph G) {
     int n = G.size();
-    if (n < 3) return false;
+    if (n < 3)
+        return false;
     Vertex[] byIndex = new Vertex[n];
-    for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
-    for (int skip = -1; skip < n; skip++) {          // skip = -1: plain connectivity
-        for (Vertex v : G.vertices()) v.setColor(Graph.WHITE);
-        if (skip >= 0) byIndex[skip].setColor(Graph.BLACK);        // pretend this vertex is removed
+    for (Vertex v : G.vertices())
+        byIndex[v.getIndex()] = v;
+    for (int skip = -1; skip < n; skip++) {  // skip = -1: plain connectivity
+        for (Vertex v : G.vertices())
+            v.setColor(Graph.WHITE);
+        if (skip >= 0)
+            byIndex[skip].setColor(Graph.BLACK);  // pretend this vertex is removed
         Vertex start = byIndex[skip == 0 ? 1 : 0];
         int count = reach(start);
-        if (count != (skip == -1 ? n : n - 1)) return false;
+        if (count != (skip == -1 ? n : n - 1))
+            return false;
     }
     return true;
 }
 static int reach(Vertex v) {
     v.setColor(Graph.BLACK);
     int count = 1;
-    for (Vertex w : v.neighbors()) if (w.getColor() == Graph.WHITE) count += reach(w);
+    for (Vertex w : v.neighbors())
+        if (w.getColor() == Graph.WHITE)
+            count += reach(w);
     return count;
 }`,
 perf: `static boolean hasPerfectMatching(Graph G, int n) {
     // vertices 0 .. n-1 are the left side, n .. 2n-1 the right side
     Vertex[] byIndex = new Vertex[2 * n];
-    for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
+    for (Vertex v : G.vertices())
+        byIndex[v.getIndex()] = v;
     int[] matchOf = new int[2 * n];
     Arrays.fill(matchOf, -1);
     for (int x = 0; x < n; x++)
-        if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex)) return false;
+        if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex))
+            return false;
     return true;
 }
 static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
     for (Vertex y : x.neighbors()) {
         int yi = y.getIndex();
-        if (seen[yi]) continue;
+        if (seen[yi])
+            continue;
         seen[yi] = true;
-        if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) { matchOf[yi] = x.getIndex(); return true; }
+        if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
+            matchOf[yi] = x.getIndex();
+            return true;
+        }
     }
     return false;
 }`,
 disj: `static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
     int n = G.size();
-    int[][] cap = new int[n][n];                     // every edge has capacity 1 (parallel edges add up)
-    for (Edge e : G.edges()) cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()]++;
+    int[][] cap = new int[n][n];  // every edge has capacity 1 (parallel edges add up)
+    for (Edge e : G.edges())
+        cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()]++;
     int src = s.getIndex(), snk = t.getIndex(), flow = 0;
     while (true) {
         int[] pred = new int[n];
@@ -505,10 +647,18 @@ disj: `static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
         queue.add(src);
         while (!queue.isEmpty() && pred[snk] == -1) {
             int u = queue.remove();
-            for (int v = 0; v < n; v++) if (pred[v] == -1 && cap[u][v] > 0) { pred[v] = u; queue.add(v); }
+            for (int v = 0; v < n; v++)
+                if (pred[v] == -1 && cap[u][v] > 0) {
+                    pred[v] = u;
+                    queue.add(v);
+                }
         }
-        if (pred[snk] == -1) return flow;
-        for (int v = snk; v != src; v = pred[v]) { cap[pred[v]][v]--; cap[v][pred[v]]++; }
+        if (pred[snk] == -1)
+            return flow;
+        for (int v = snk; v != src; v = pred[v]) {
+            cap[pred[v]][v]--;
+            cap[v][pred[v]]++;
+        }
         flow++;
     }
 }`

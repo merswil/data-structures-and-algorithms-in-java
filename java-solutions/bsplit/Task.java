@@ -16,22 +16,32 @@ public class Task {
             List<Integer> pathIdx = new ArrayList<>();
             Node x = root;
             while (!x.kids.isEmpty()) {
-                int i = 0; while (i < x.keys.size() && key > x.keys.get(i)) i++;
-                pathNodes.add(x); pathIdx.add(i); x = x.kids.get(i);
+                int i = 0;
+                while (i < x.keys.size() && key > x.keys.get(i))
+                    i++;
+                pathNodes.add(x);
+                pathIdx.add(i);
+                x = x.kids.get(i);
             }
-            int i = 0; while (i < x.keys.size() && key > x.keys.get(i)) i++;
+            int i = 0;
+            while (i < x.keys.size() && key > x.keys.get(i))
+                i++;
             x.keys.add(i, key);
             while (x.keys.size() >= 2 * t - 1) {
                 splits++;
                 int mid = t - 1, up = x.keys.get(mid);
                 Node right = new Node();
                 right.keys.addAll(x.keys.subList(mid + 1, x.keys.size()));
-                if (!x.kids.isEmpty()) right.kids.addAll(x.kids.subList(mid + 1, x.kids.size()));
+                if (!x.kids.isEmpty())
+                    right.kids.addAll(x.kids.subList(mid + 1, x.kids.size()));
                 x.keys = new ArrayList<>(x.keys.subList(0, mid));
-                if (!x.kids.isEmpty()) x.kids = new ArrayList<>(x.kids.subList(0, mid + 1));
+                if (!x.kids.isEmpty())
+                    x.kids = new ArrayList<>(x.kids.subList(0, mid + 1));
                 if (pathNodes.isEmpty()) {
                     Node nr = new Node();
-                    nr.keys.add(up); nr.kids.add(x); nr.kids.add(right);
+                    nr.keys.add(up);
+                    nr.kids.add(x);
+                    nr.kids.add(right);
                     root = nr;
                     break;
                 }
@@ -51,7 +61,9 @@ public class Task {
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return btreeSplits((int) a[0], (int[]) a[1]); }
+    static Object run(Object[] a) {
+        return btreeSplits((int) a[0], (int[]) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -75,8 +87,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -85,7 +100,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

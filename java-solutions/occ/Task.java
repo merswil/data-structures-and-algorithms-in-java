@@ -11,15 +11,30 @@ public class Task {
     static int countOccurrences(final String s, String p) {
         int n = s.length();
         Integer[] sa = new Integer[n];
-        for (int i = 0; i < n; i++) sa[i] = i;
+        for (int i = 0; i < n; i++)
+            sa[i] = i;
         Arrays.sort(sa, new Comparator<Integer>() {
-            public int compare(Integer i, Integer j) { return s.substring(i).compareTo(s.substring(j)); }
+            public int compare(Integer i, Integer j) {
+                return s.substring(i).compareTo(s.substring(j));
+            }
         });
         int lo = 0, hi = n;
-        while (lo < hi) { int m = (lo + hi) / 2; if (head(s, sa[m], p.length()).compareTo(p) < 0) lo = m + 1; else hi = m; }
+        while (lo < hi) {
+            int m = (lo + hi) / 2;
+            if (head(s, sa[m], p.length()).compareTo(p) < 0)
+                lo = m + 1;
+            else
+                hi = m;
+        }
         int from = lo;
         hi = n;
-        while (lo < hi) { int m = (lo + hi) / 2; if (head(s, sa[m], p.length()).compareTo(p) <= 0) lo = m + 1; else hi = m; }
+        while (lo < hi) {
+            int m = (lo + hi) / 2;
+            if (head(s, sa[m], p.length()).compareTo(p) <= 0)
+                lo = m + 1;
+            else
+                hi = m;
+        }
         return lo - from;
     }
     static String head(String s, int start, int len) {
@@ -28,7 +43,9 @@ public class Task {
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return countOccurrences((String) a[0], (String) a[1]); }
+    static Object run(Object[] a) {
+        return countOccurrences((String) a[0], (String) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -53,8 +70,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -63,7 +83,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

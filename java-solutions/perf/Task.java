@@ -11,19 +11,25 @@ public class Task {
     static boolean hasPerfectMatching(Graph G, int n) {
         // vertices 0 .. n-1 are the left side, n .. 2n-1 the right side
         Vertex[] byIndex = new Vertex[2 * n];
-        for (Vertex v : G.vertices()) byIndex[v.getIndex()] = v;
+        for (Vertex v : G.vertices())
+            byIndex[v.getIndex()] = v;
         int[] matchOf = new int[2 * n];
         Arrays.fill(matchOf, -1);
         for (int x = 0; x < n; x++)
-            if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex)) return false;
+            if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex))
+                return false;
         return true;
     }
     static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
         for (Vertex y : x.neighbors()) {
             int yi = y.getIndex();
-            if (seen[yi]) continue;
+            if (seen[yi])
+                continue;
             seen[yi] = true;
-            if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) { matchOf[yi] = x.getIndex(); return true; }
+            if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
+                matchOf[yi] = x.getIndex();
+                return true;
+            }
         }
         return false;
     }
@@ -32,45 +38,95 @@ public class Task {
     // ----- test harness: builds the graphs with the course library; vertex k gets label "k" and index k -----
     static Vertex[] mk(AbstractGraph g, int n) {
         Vertex[] vs = new Vertex[n];
-        for (int i = 0; i < n; i++) { vs[i] = g.addVertex(String.valueOf(i)); vs[i].setIndex(i); }
+        for (int i = 0; i < n; i++) {
+            vs[i] = g.addVertex(String.valueOf(i));
+            vs[i].setIndex(i);
+        }
         return vs;
     }
     static DiGraph di(int[][] adj) {
-        DiGraph g = new DiGraph(); Vertex[] vs = mk(g, adj.length);
-        for (int u = 0; u < adj.length; u++) for (int w : adj[u]) vs[u].addEdge(vs[w]);
+        DiGraph g = new DiGraph();
+        Vertex[] vs = mk(g, adj.length);
+        for (int u = 0; u < adj.length; u++)
+            for (int w : adj[u])
+                vs[u].addEdge(vs[w]);
         return g;
     }
     static Graph un(int[][] adj) {
-        Graph g = new Graph(); Vertex[] vs = mk(g, adj.length);
-        for (int u = 0; u < adj.length; u++) for (int w : adj[u]) if (u < w) vs[u].addEdge(vs[w]);
+        Graph g = new Graph();
+        Vertex[] vs = mk(g, adj.length);
+        for (int u = 0; u < adj.length; u++)
+            for (int w : adj[u])
+                if (u < w)
+                    vs[u].addEdge(vs[w]);
         return g;
     }
     static void edges(Vertex[] vs, int[][] edges) {
-        for (int[] e : edges) { if (e.length > 2) vs[e[0]].addEdge(vs[e[1]], (float) e[2]); else vs[e[0]].addEdge(vs[e[1]]); }
+        for (int[] e : edges) {
+            if (e.length > 2)
+                vs[e[0]].addEdge(vs[e[1]], (float) e[2]);
+            else
+                vs[e[0]].addEdge(vs[e[1]]);
+        }
     }
-    static DiGraph diE(int n, int[][] edges) { DiGraph g = new DiGraph(); edges(mk(g, n), edges); return g; }
-    static Graph unE(int n, int[][] edges) { Graph g = new Graph(); edges(mk(g, n), edges); return g; }
-    static Graph bip(int left, int right, int[][] adj) {
-        Graph g = new Graph(); Vertex[] vs = mk(g, left + right);
-        for (int l = 0; l < adj.length; l++) for (int r : adj[l]) vs[l].addEdge(vs[left + r]);
+    static DiGraph diE(int n, int[][] edges) {
+        DiGraph g = new DiGraph();
+        edges(mk(g, n), edges);
         return g;
     }
-    static Vertex vx(AbstractGraph g, int k) { for (Vertex v : g.vertices()) if (v.getIndex() == k) return v; return null; }
-    /** a returned graph is compared as sorted adjacency lists */
+    static Graph unE(int n, int[][] edges) {
+        Graph g = new Graph();
+        edges(mk(g, n), edges);
+        return g;
+    }
+    static Graph bip(int left, int right, int[][] adj) {
+        Graph g = new Graph();
+        Vertex[] vs = mk(g, left + right);
+        for (int l = 0; l < adj.length; l++)
+            for (int r : adj[l])
+                vs[l].addEdge(vs[left + r]);
+        return g;
+    }
+    static Vertex vx(AbstractGraph g, int k) {
+        for (Vertex v : g.vertices())
+            if (v.getIndex() == k)
+                return v;
+        return null;
+    }
+    /**
+     * a returned graph is compared as sorted adjacency lists
+     */
     static Object norm(Object o) {
-        if (!(o instanceof AbstractGraph)) return o;
-        AbstractGraph g = (AbstractGraph) o; int[][] r = new int[g.size()][];
+        if (!(o instanceof AbstractGraph))
+            return o;
+        AbstractGraph g = (AbstractGraph) o;
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>(); for (Vertex w : v.neighbors()) l.add(w.getIndex()); Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()]; for (int i = 0; i < r[v.getIndex()].length; i++) r[v.getIndex()][i] = l.get(i);
+            List<Integer> l = new ArrayList<Integer>();
+            for (Vertex w : v.neighbors())
+                l.add(w.getIndex());
+            Collections.sort(l);
+            r[v.getIndex()] = new int[l.size()];
+            for (int i = 0; i < r[v.getIndex()].length; i++)
+                r[v.getIndex()][i] = l.get(i);
         }
         return r;
     }
     static String gstr(AbstractGraph g) {
-        StringBuilder sb = new StringBuilder(g.isDiGraph() ? "DiGraph{" : "Graph{"); boolean first = true;
+        StringBuilder sb = new StringBuilder(g.isDiGraph() ? "DiGraph{" : "Graph{");
+        boolean first = true;
         for (Vertex v : g.vertices()) {
-            if (!first) sb.append(", "); first = false; sb.append(v.getIndex()).append("->[");
-            boolean f2 = true; for (Vertex w : v.neighbors()) { if (!f2) sb.append(","); f2 = false; sb.append(w.getIndex()); }
+            if (!first)
+                sb.append(", ");
+            first = false;
+            sb.append(v.getIndex()).append("->[");
+            boolean f2 = true;
+            for (Vertex w : v.neighbors()) {
+                if (!f2)
+                    sb.append(",");
+                f2 = false;
+                sb.append(w.getIndex());
+            }
             sb.append("]");
         }
         return sb.append("}").toString();
@@ -78,12 +134,16 @@ public class Task {
     static String showArgs(Object[] in) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < in.length; i++) {
-            if (i > 0) sb.append(", ");
-            sb.append(in[i] instanceof AbstractGraph ? gstr((AbstractGraph) in[i]) : in[i] instanceof Vertex ? "vertex " + ((Vertex) in[i]).getIndex() : show(in[i]));
+            if (i > 0)
+                sb.append(", ");
+            sb.append(in[i] instanceof AbstractGraph ? gstr((AbstractGraph) in[i]) : in[i] instanceof Vertex ? "vertex " + ((Vertex) in[i]).getIndex()
+                                                                                                             : show(in[i]));
         }
         return sb.toString();
     }
-    static Object run(Object[] a) { return hasPerfectMatching((Graph) a[0], (int) a[1]); }
+    static Object run(Object[] a) {
+        return hasPerfectMatching((Graph) a[0], (int) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -109,8 +169,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = norm(run(input));
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -119,7 +182,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + showArgs(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + showArgs(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

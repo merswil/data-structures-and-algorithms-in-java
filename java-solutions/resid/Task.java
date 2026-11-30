@@ -14,14 +14,17 @@ public class Task {
         for (int u = 0; u < n; u++)
             for (int v = 0; v < n; v++) {
                 int r = cap[u][v] - flow[u][v] + flow[v][u];
-                if (u != v && r > 0) out.add(new int[]{u, v, r});
+                if (u != v && r > 0)
+                    out.add(new int[] {u, v, r});
             }
         return out.toArray(new int[0][]);
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return residualEdges((int[][]) a[0], (int[][]) a[1]); }
+    static Object run(Object[] a) {
+        return residualEdges((int[][]) a[0], (int[][]) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -44,8 +47,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -54,7 +60,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

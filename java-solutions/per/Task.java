@@ -11,8 +11,10 @@ public class Task {
     static int smallestPeriod(String s) {
         int[] f = new int[s.length()];
         for (int i = 1, k = 0; i < s.length(); i++) {
-            while (k > 0 && s.charAt(i) != s.charAt(k)) k = f[k - 1];
-            if (s.charAt(i) == s.charAt(k)) k++;
+            while (k > 0 && s.charAt(i) != s.charAt(k))
+                k = f[k - 1];
+            if (s.charAt(i) == s.charAt(k))
+                k++;
             f[i] = k;
         }
         return s.length() - f[s.length() - 1];
@@ -20,7 +22,9 @@ public class Task {
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return smallestPeriod((String) a[0]); }
+    static Object run(Object[] a) {
+        return smallestPeriod((String) a[0]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -45,8 +49,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -55,7 +62,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

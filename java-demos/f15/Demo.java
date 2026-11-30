@@ -3,15 +3,16 @@
  * We count the comparisons made before the search stops.
  */
 public class Demo {
-    static int comparisons;                       // how many times we compared the key with a cell
+    static int comparisons;  // how many times we compared the key with a cell
 
     static int find(int[] a, int key) {
         comparisons = 0;
         for (int i = 0; i < a.length; i++) {
             comparisons++;
-            if (a[i] == key) return i;            // found: stop early
+            if (a[i] == key)
+                return i;  // found: stop early
         }
-        return -1;                                // not found: all n cells were compared
+        return -1;  // not found: all n cells were compared
     }
 
     public static void main(String[] args) {

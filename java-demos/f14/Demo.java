@@ -4,16 +4,42 @@
  * If T(n) = c·n^k then T(2n)/T(n) = 2^k, so k = log2( T(2n)/T(n) ).
  */
 public class Demo {
-    static long linear(int n)    { long c = 0; for (int i = 0; i < n; i++) c++; return c; }
-    static long nLogN(int n)     { long c = 0; for (int i = 1; i < n; i *= 2) for (int j = 0; j < n; j++) c++; return c; }
-    static long quadratic(int n) { long c = 0; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) c++; return c; }
-    static long cubic(int n)     { long c = 0; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) for (int k = 0; k < n; k++) c++; return c; }
+    static long linear(int n) {
+        long c = 0;
+        for (int i = 0; i < n; i++)
+            c++;
+        return c;
+    }
+    static long nLogN(int n) {
+        long c = 0;
+        for (int i = 1; i < n; i *= 2)
+            for (int j = 0; j < n; j++)
+                c++;
+        return c;
+    }
+    static long quadratic(int n) {
+        long c = 0;
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                c++;
+        return c;
+    }
+    static long cubic(int n) {
+        long c = 0;
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                for (int k = 0; k < n; k++)
+                    c++;
+        return c;
+    }
 
-    interface Alg { long steps(int n); }
+    interface Alg {
+        long steps(int n);
+    }
 
     static void test(String name, Alg a, int n) {
         double ratio = (double) a.steps(2 * n) / a.steps(n);
-        double k = Math.log(ratio) / Math.log(2);              // the exponent estimate
+        double k = Math.log(ratio) / Math.log(2);  // the exponent estimate
         System.out.printf("%-12s T(n)=%10d  T(2n)=%11d  ratio=%6.3f  k=%5.2f%n", name, a.steps(n), a.steps(2 * n), ratio, k);
     }
 

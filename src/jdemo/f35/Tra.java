@@ -13,32 +13,40 @@ public class Demo {
 
     static void dfs(Vertex v, Vertex parent) {
         v.setColor(Graph.GRAY);
-        disc.put(v, ++time); low.put(v, time);
+        disc.put(v, ++time);
+        low.put(v, time);
         int children = 0;
         for (Vertex w : v.neighbors()) {
-            if (w == parent) continue;
+            if (w == parent)
+                continue;
             if (w.getColor() == Graph.WHITE) {
                 children++;
                 dfs(w, v);
                 low.put(v, Math.min(low.get(v), low.get(w)));
-                if (parent != null && low.get(w) >= disc.get(v)) cut.add(v.getLabel());
+                if (parent != null && low.get(w) >= disc.get(v))
+                    cut.add(v.getLabel());
             } else {
-                low.put(v, Math.min(low.get(v), disc.get(w)));    // back edge
+                low.put(v, Math.min(low.get(v), disc.get(w)));  // back edge
             }
         }
-        if (parent == null && children >= 2) cut.add(v.getLabel());
+        if (parent == null && children >= 2)
+            cut.add(v.getLabel());
         v.setColor(Graph.BLACK);
     }
 
     public static void main(String[] args) {
         Graph G = new Graph();
         Vertex[] v = new Vertex[6];
-        for (int i = 0; i < 6; i++) v[i] = G.addVertex("v" + i);
+        for (int i = 0; i < 6; i++)
+            v[i] = G.addVertex("v" + i);
         int[][] e = {{0, 1}, {1, 2}, {2, 0}, {1, 3}, {3, 4}, {4, 5}, {5, 3}};
-        for (int[] x : e) v[x[0]].addEdge(v[x[1]]);
-        for (Vertex u : G.vertices()) u.setColor(Graph.WHITE);
+        for (int[] x : e)
+            v[x[0]].addEdge(v[x[1]]);
+        for (Vertex u : G.vertices())
+            u.setColor(Graph.WHITE);
         dfs(v[0], null);
-        for (Vertex u : G.vertices()) System.out.println(u.getLabel() + ": disc " + disc.get(u) + ", low " + low.get(u));
+        for (Vertex u : G.vertices())
+            System.out.println(u.getLabel() + ": disc " + disc.get(u) + ", low " + low.get(u));
         System.out.println("articulation points: " + cut);
     }
 }

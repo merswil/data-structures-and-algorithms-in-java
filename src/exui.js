@@ -57,11 +57,13 @@ function mountExercises(host, list, opts) {
     function run() {
       if (busy) return; busy = true;
       var src = javaTask(ex, ta.value).replace('public class Task', 'public class Demo');
+      var skip = src.split('// ===== YOUR CODE STARTS HERE =====')[0].split('\n').length, mine = ta.value.split('\n').length;
+      function mapLines(t) { return t.replace(/\(at line (\d+)\)/g, function (m, n) { n = +n - skip; return n >= 1 && n <= mine ? '(at line ' + n + ' of your code)' : m; }); }
       show('', 'Starting …');
       runJava(src, function (m) { show('', m); }).then(function (r) {
         busy = false;
         if (r.status === 'UNAVAILABLE') { show('bad', 'The Java runtime needs to be loaded from the internet (CheerpJ). Open the site online, not from a local file, and try again.'); return; }
-        if (r.status === 'COMPILE_ERROR') { show('bad', 'Compile error:\n' + r.text); return; }
+        if (r.status === 'COMPILE_ERROR') { show('bad', 'Compile error:\n' + mapLines(r.text)); return; }
         if (r.status !== 'OK' && r.status !== 'RUNTIME_ERROR') { show('bad', r.text); return; }
         var m = /(\d+) \/ (\d+) tests passed/.exec(r.text), all = m && m[1] === m[2];
         if (all) { solved[ex.id] = 1; exSave(EX_SOLVED, JSON.stringify(solved)); drawList(); out = box.querySelector('.exout'); }

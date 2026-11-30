@@ -10,19 +10,22 @@ public class Demo {
     public static void main(String[] args) {
         DiGraph G = new DiGraph();
         Vertex s = G.addVertex("s"), a = G.addVertex("a"), b = G.addVertex("b"), t = G.addVertex("t");
-        s.addEdge(a, 4f); s.addEdge(b, 1f); b.addEdge(a, 2f);
-        a.addEdge(t, 1f); b.addEdge(t, 5f);
+        s.addEdge(a, 4f);
+        s.addEdge(b, 1f);
+        b.addEdge(a, 2f);
+        a.addEdge(t, 1f);
+        b.addEdge(t, 5f);
 
         AdjustablePriorityQueue<Vertex> pq = new AdjustablePriorityQueue<>();
         Map<Vertex, BTreeNode<Vertex>> node = new HashMap<>();
         Map<Vertex, Vertex> pred = new HashMap<>();
         for (Vertex v : G.vertices()) {
-            v.setWeight(v == s ? 0f : 1e9f);            // 1e9 plays the role of infinity
+            v.setWeight(v == s ? 0f : 1e9f);  // 1e9 plays the role of infinity
             node.put(v, pq.offer(v));
         }
 
         while (!pq.isEmpty()) {
-            Vertex u = pq.poll();                        // the closest unsettled vertex: dist[u] is final
+            Vertex u = pq.poll();  // the closest unsettled vertex: dist[u] is final
             System.out.println("settle " + u.getLabel() + " with distance " + u.getWeight());
             for (Edge e : u.edges()) {
                 Vertex w = e.getEndPoint();
@@ -31,7 +34,7 @@ public class Demo {
                     System.out.println("  relax " + u.getLabel() + "->" + w.getLabel() + ": " + candidate + " < " + w.getWeight());
                     w.setWeight(candidate);
                     pred.put(w, u);
-                    pq.improvePriority(node.get(w));      // tell the queue that w got a better priority
+                    pq.improvePriority(node.get(w));  // tell the queue that w got a better priority
                 }
             }
         }

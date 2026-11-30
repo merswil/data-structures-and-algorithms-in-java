@@ -12,24 +12,34 @@ public class Task {
         int m = pat.length();
         int[] f = new int[m];
         for (int i = 1, k = 0; i < m; i++) {
-            while (k > 0 && pat.charAt(i) != pat.charAt(k)) k = f[k - 1];
-            if (pat.charAt(i) == pat.charAt(k)) k++;
+            while (k > 0 && pat.charAt(i) != pat.charAt(k))
+                k = f[k - 1];
+            if (pat.charAt(i) == pat.charAt(k))
+                k++;
             f[i] = k;
         }
         List<Integer> out = new ArrayList<>();
         for (int i = 0, k = 0; i < text.length(); i++) {
-            while (k > 0 && text.charAt(i) != pat.charAt(k)) k = f[k - 1];
-            if (text.charAt(i) == pat.charAt(k)) k++;
-            if (k == m) { out.add(i - k + 1); k = f[k - 1]; }
+            while (k > 0 && text.charAt(i) != pat.charAt(k))
+                k = f[k - 1];
+            if (text.charAt(i) == pat.charAt(k))
+                k++;
+            if (k == m) {
+                out.add(i - k + 1);
+                k = f[k - 1];
+            }
         }
         int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++) r[i] = out.get(i);
+        for (int i = 0; i < r.length; i++)
+            r[i] = out.get(i);
         return r;
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
-    static Object run(Object[] a) { return kmpSearch((String) a[0], (String) a[1]); }
+    static Object run(Object[] a) {
+        return kmpSearch((String) a[0], (String) a[1]);
+    }
 
     public static void main(String[] args) {
         Object[][] tests = {
@@ -55,8 +65,11 @@ public class Task {
             String problem = null;
             try {
                 Object got = run(input);
-                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) passed++;
-                else problem = "expected " + show(expected) + " but got " + show(got);
+                if (Arrays.deepEquals(new Object[]{expected}, new Object[]{got})) {
+                    passed++;
+                } else {
+                    problem = "expected " + show(expected) + " but got " + show(got);
+                }
             } catch (UnsupportedOperationException e) {
                 System.out.println("Not implemented yet: replace the TODO in the method.");
                 return;
@@ -65,7 +78,9 @@ public class Task {
             } catch (Throwable e) {
                 problem = "exception " + e;
             }
-            if (problem != null) System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            if (problem != null) {
+                System.out.println("FAIL test " + (i + 1) + ": input " + show(input) + ": " + problem);
+            }
         }
         System.out.println(passed + " / " + tests.length + " tests passed" + (passed == tests.length ? "  -> all correct!" : ""));
     }

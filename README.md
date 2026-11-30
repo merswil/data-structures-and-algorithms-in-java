@@ -19,7 +19,7 @@ The course is split into 23 topics in six subjects: Complexity (1.1 to 1.5), Rec
 | Questions | Worked questions with full solutions, and real questions from past papers. |
 | Quiz | Multiple-choice questions that tell you at once whether you are right, and why. |
 
-The Java boxes are small code editors: syntax colours, auto-complete (including the course library: type `v.` to see the Vertex methods), automatic indentation and brackets, and live hints about typical mistakes. Around the topics there are a cheat sheet, a list of all code exercises, the complete quiz, all past exam questions and two timed sample exams. The layout scales with the width of the window, so text, diagrams and boxes grow together on large screens. A dark theme is the default and a button in the top bar switches to a light one. Your progress is saved in your own browser.
+The Java boxes are small code editors: syntax colours, auto-complete (including the course library: type `v.` to see the Vertex methods), line numbers, automatic indentation and brackets, and live hints about typical mistakes. Around the topics there are a cheat sheet, a list of all code exercises, the complete quiz, all past exam questions and two timed sample exams. The layout scales with the width of the window, so text, diagrams and boxes grow together on large screens. A dark theme is the default and a button in the top bar switches to a light one. Your progress is saved in your own browser.
 
 ## Publish it on GitHub Pages (free)
 

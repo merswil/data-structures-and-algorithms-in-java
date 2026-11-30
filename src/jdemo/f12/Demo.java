@@ -6,7 +6,9 @@ import java.math.BigInteger;
  * on a computer that does one billion (10^9) basic steps per second.
  */
 public class Demo {
-    /** Shorten a huge number to scientific notation such as 1.125e15. */
+    /**
+     * Shorten a huge number to scientific notation such as 1.125e15.
+     */
     static String sci(BigInteger x) {
         String s = x.toString();
         return s.length() <= 9 ? s : s.charAt(0) + "." + s.substring(1, 4) + "e" + (s.length() - 1);
@@ -14,10 +16,11 @@ public class Demo {
 
     public static void main(String[] args) {
         System.out.printf("%4s %7s %6s %8s %8s %9s %11s %11s%n", "n", "log2 n", "n", "n log n", "n^2", "n^3", "2^n", "n!");
-        for (int n : new int[]{10, 20, 50, 100}) {
-            BigInteger pow2 = BigInteger.ONE.shiftLeft(n);           // 2^n
-            BigInteger fact = BigInteger.ONE;                         // n!
-            for (int i = 2; i <= n; i++) fact = fact.multiply(BigInteger.valueOf(i));
+        for (int n : new int[] {10, 20, 50, 100}) {
+            BigInteger pow2 = BigInteger.ONE.shiftLeft(n);  // 2^n
+            BigInteger fact = BigInteger.ONE;  // n!
+            for (int i = 2; i <= n; i++)
+                fact = fact.multiply(BigInteger.valueOf(i));
             double lg = Math.log(n) / Math.log(2);
             System.out.printf("%4d %7.1f %6d %8.0f %8d %9d %11s %11s%n", n, lg, n, n * lg, (long) n * n, (long) n * n * n, sci(pow2), sci(fact));
         }
