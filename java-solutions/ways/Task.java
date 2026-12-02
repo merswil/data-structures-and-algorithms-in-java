@@ -8,12 +8,17 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Number of ways to pay a sum.  Cost: Θ(n · sum)
     static int coinWays(int[] coins, int sum) {
+        // ways[s] = number of ways to make the sum s
         int[] ways = new int[sum + 1];
         ways[0] = 1;
-        for (int c : coins)
-            for (int s = c; s <= sum; s++)
+        // coins in the outer loop: each combination is counted once
+        for (int c : coins) {
+            for (int s = c; s <= sum; s++) {
                 ways[s] += ways[s - c];
+            }
+        }
         return ways[sum];
     }
     // ===== YOUR CODE ENDS HERE =====

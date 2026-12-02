@@ -8,24 +8,33 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count the strongly connected components.  Cost: Θ(V + E)
     static int sccCount(DiGraph G) {
         int n = G.size();
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
+        // pass 1: DFS on G, remember the order in which vertices finish
         List<Vertex> order = new ArrayList<>();  // pass 1: finishing order
-        for (Vertex v : G.vertices())
-            if (v.getColor() == DiGraph.WHITE)
+        for (Vertex v : G.vertices()) {
+            if (v.getColor() == DiGraph.WHITE) {
                 finish(v, order);
+            }
+        }
+        // the reversed graph
         DiGraph R = new DiGraph();  // the reversed graph
         Vertex[] copy = new Vertex[n];
         for (Vertex v : G.vertices()) {
             copy[v.getIndex()] = R.addVertex(v.getLabel());
             copy[v.getIndex()].setIndex(v.getIndex());
         }
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
-        for (Vertex v : R.vertices())
+        }
+        for (Vertex v : R.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
+        // pass 2: DFS on the reversed graph, latest finished first; each new search finds one component
         int count = 0;  // pass 2: decreasing finishing time
         for (int i = order.size() - 1; i >= 0; i--) {
             Vertex v = copy[order.get(i).getIndex()];
@@ -38,17 +47,21 @@ public class Task {
     }
     static void finish(Vertex v, List<Vertex> order) {
         v.setColor(DiGraph.GRAY);
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
                 finish(w, order);
+            }
+        }
         v.setColor(DiGraph.BLACK);
         order.add(v);
     }
     static void mark(Vertex v) {
         v.setColor(DiGraph.BLACK);
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
                 mark(w);
+            }
+        }
     }
     // ===== YOUR CODE ENDS HERE =====
 

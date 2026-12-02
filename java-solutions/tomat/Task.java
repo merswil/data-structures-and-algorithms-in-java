@@ -8,11 +8,14 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Adjacency list to adjacency matrix.  Cost: Θ(V²)
     static int[][] toMatrix(DiGraph G) {
         int n = G.size();
+        // m[u][v] = 1 when there is an edge from u to v
         int[][] m = new int[n][n];
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             m[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
+        }
         return m;
     }
     // ===== YOUR CODE ENDS HERE =====

@@ -8,26 +8,45 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Is the graph bipartite.  Cost: Θ(V + E)
     static boolean isBipartite(Graph G) {
-        for (Vertex v : G.vertices())
+        // One queue for the whole method: it is empty again after every search
+        LinkedQueue<Vertex> queue = new LinkedQueue<Vertex>();
+        // Base colouring: WHITE means "not visited yet"
+        for (Vertex v : G.vertices()) {
             v.setColor(Graph.WHITE);
+        }
+        // The graph may be in several separate pieces (components),
+        // so start a new search from every vertex that is still unvisited
         for (Vertex s : G.vertices()) {
-            if (s.getColor() != Graph.WHITE)
-                continue;
-            s.setColor(Graph.RED);
-            ArrayDeque<Vertex> queue = new ArrayDeque<>();
-            queue.add(s);
-            while (!queue.isEmpty()) {
-                Vertex v = queue.remove();
-                for (Vertex w : v.neighbors()) {
-                    if (w.getColor() == Graph.WHITE) {
-                        w.setColor(v.getColor() == Graph.RED ? Graph.BLUE : Graph.RED);
-                        queue.add(w);
-                    } else if (w.getColor() == v.getColor())
-                        return false;  // both ends in the same group
+            if (s.getColor() == Graph.WHITE) {
+                // Give the start vertex the first group (RED = V1) and queue it
+                s.setColor(Graph.RED);
+                queue.add(s);
+                // Breadth-first search of this component
+                while (!queue.isEmpty()) {
+                    Vertex v = queue.remove();  // take the first vertex in the queue
+                    for (Vertex w : v.neighbors()) {  // look at every edge of v
+                        if (w.getColor() == Graph.WHITE) {
+                            // Unvisited neighbour: put it in the opposite group.
+                            // Colour it BEFORE queueing so it cannot be added twice.
+                            if (v.getColor() == Graph.RED) {
+                                w.setColor(Graph.BLUE);  // BLUE = V2
+                            } else {
+                                w.setColor(Graph.RED);
+                            }
+                            queue.add(w);
+                        } else if (w.getColor() == v.getColor()) {
+                            // Already visited and in the SAME group as v:
+                            // an edge inside one group, so the graph is not bipartite
+                            return false;
+                        }
+                        // Already visited and in the other group: this edge is fine
+                    }
                 }
             }
         }
+        // No edge ever had the same colour at both ends
         return true;
     }
     // ===== YOUR CODE ENDS HERE =====

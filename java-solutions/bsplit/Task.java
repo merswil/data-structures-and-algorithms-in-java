@@ -8,35 +8,43 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count the splits during B-tree insertions.  Cost: O(log_t n) per insertion
     static int btreeSplits(int t, int[] keys) {
         Node root = new Node();
         int splits = 0;
+        // insert the keys one by one
         for (int key : keys) {
             List<Node> pathNodes = new ArrayList<>();
             List<Integer> pathIdx = new ArrayList<>();
             Node x = root;
             while (!x.kids.isEmpty()) {
                 int i = 0;
-                while (i < x.keys.size() && key > x.keys.get(i))
+                while (i < x.keys.size() && key > x.keys.get(i)) {
                     i++;
+                }
                 pathNodes.add(x);
                 pathIdx.add(i);
                 x = x.kids.get(i);
             }
             int i = 0;
-            while (i < x.keys.size() && key > x.keys.get(i))
+            while (i < x.keys.size() && key > x.keys.get(i)) {
                 i++;
+            }
             x.keys.add(i, key);
             while (x.keys.size() >= 2 * t - 1) {
+                // a node with 2t - 1 keys splits
                 splits++;
-                int mid = t - 1, up = x.keys.get(mid);
+                int mid = t - 1;
+                int up = x.keys.get(mid);
                 Node right = new Node();
                 right.keys.addAll(x.keys.subList(mid + 1, x.keys.size()));
-                if (!x.kids.isEmpty())
+                if (!x.kids.isEmpty()) {
                     right.kids.addAll(x.kids.subList(mid + 1, x.kids.size()));
+                }
                 x.keys = new ArrayList<>(x.keys.subList(0, mid));
-                if (!x.kids.isEmpty())
+                if (!x.kids.isEmpty()) {
                     x.kids = new ArrayList<>(x.kids.subList(0, mid + 1));
+                }
                 if (pathNodes.isEmpty()) {
                     Node nr = new Node();
                     nr.keys.add(up);
@@ -54,6 +62,7 @@ public class Task {
         }
         return splits;
     }
+    // a B-tree node: sorted keys and children (no children in a leaf)
     static class Node {
         List<Integer> keys = new ArrayList<>();
         List<Node> kids = new ArrayList<>();

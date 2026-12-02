@@ -8,15 +8,20 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Smallest period of a string.  Cost: Θ(n)
     static int smallestPeriod(String s) {
         int[] f = new int[s.length()];
-        for (int i = 1, k = 0; i < s.length(); i++) {
-            while (k > 0 && s.charAt(i) != s.charAt(k))
+        int k = 0;
+        for (int i = 1; i < s.length(); i++) {
+            while (k > 0 && s.charAt(i) != s.charAt(k)) {
                 k = f[k - 1];
-            if (s.charAt(i) == s.charAt(k))
+            }
+            if (s.charAt(i) == s.charAt(k)) {
                 k++;
+            }
             f[i] = k;
         }
+        // the smallest period = length minus the longest border
         return s.length() - f[s.length() - 1];
     }
     // ===== YOUR CODE ENDS HERE =====

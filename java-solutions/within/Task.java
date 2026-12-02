@@ -8,21 +8,29 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Vertices within distance L.  Cost: Θ(V · E) this way, Θ((V + E) log V) with Dijkstra
     static int countWithin(DiGraph G, Vertex src, int limit) {
         int n = G.size();
         long[] dist = new long[n];
         Arrays.fill(dist, Long.MAX_VALUE / 4);
         dist[src.getIndex()] = 0;
-        for (int round = 0; round < n; round++)
+        // relax every edge n times
+        for (int round = 0; round < n; round++) {
             for (Edge e : G.edges()) {
-                int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex();
-                if (dist[u] + (int) e.getWeight() < dist[v])
+                int u = e.getStartPoint().getIndex();
+                int v = e.getEndPoint().getIndex();
+                if (dist[u] + (int) e.getWeight() < dist[v]) {
                     dist[v] = dist[u] + (int) e.getWeight();
+                }
             }
+        }
+        // count the vertices within the limit
         int count = 0;
-        for (long d : dist)
-            if (d <= limit)
+        for (long d : dist) {
+            if (d <= limit) {
                 count++;
+            }
+        }
         return count;
     }
     // ===== YOUR CODE ENDS HERE =====

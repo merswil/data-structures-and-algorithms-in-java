@@ -8,35 +8,50 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Maximum flow (Edmonds–Karp).  Cost: O(V · E²)
     static int maxFlow(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
+        // cap[u][v] = remaining capacity from u to v (the residual graph)
         int[][] cap = new int[n][n];
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] += (int) e.getWeight();
-        int src = s.getIndex(), snk = t.getIndex(), total = 0;
+        }
+        int src = s.getIndex();
+        int snk = t.getIndex();
+        int total = 0;
+        // Edmonds-Karp: repeat while an augmenting path exists
         while (true) {
+            // BFS from the source; pred[v] = the vertex we came from
             int[] pred = new int[n];
             Arrays.fill(pred, -1);
             pred[src] = src;
-            ArrayDeque<Integer> queue = new ArrayDeque<>();
+            // queue of vertices waiting to be processed
+            LinkedQueue<Integer> queue = new LinkedQueue<>();
             queue.add(src);
             while (!queue.isEmpty() && pred[snk] == -1) {
                 int u = queue.remove();
-                for (int v = 0; v < n; v++)
+                for (int v = 0; v < n; v++) {
                     if (pred[v] == -1 && cap[u][v] > 0) {
                         pred[v] = u;
                         queue.add(v);
                     }
+                }
             }
-            if (pred[snk] == -1)
+            // no path left to the sink: the flow is maximum
+            if (pred[snk] == -1) {
                 return total;
+            }
+            // the bottleneck: the smallest capacity along the path
             int push = Integer.MAX_VALUE;
-            for (int v = snk; v != src; v = pred[v])
-                push = Math.min(push, cap[pred[v]][v]);
             for (int v = snk; v != src; v = pred[v]) {
+                push = Math.min(push, cap[pred[v]][v]);
+            }
+            for (int v = snk; v != src; v = pred[v]) {
+                // use up capacity forwards, give it back backwards
                 cap[pred[v]][v] -= push;
                 cap[v][pred[v]] += push;
             }
+            // the path carries push more units
             total += push;
         }
     }

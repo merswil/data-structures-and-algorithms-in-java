@@ -8,32 +8,40 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count occurrences with a suffix array.  Cost: O(m log n) for the search
     static int countOccurrences(final String s, String p) {
         int n = s.length();
+        // suffix array: suffixes in alphabetical order
         Integer[] sa = new Integer[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             sa[i] = i;
+        }
         Arrays.sort(sa, new Comparator<Integer>() {
             public int compare(Integer i, Integer j) {
                 return s.substring(i).compareTo(s.substring(j));
             }
         });
-        int lo = 0, hi = n;
+        // binary search for the first suffix that starts with p
+        int lo = 0;
+        int hi = n;
         while (lo < hi) {
             int m = (lo + hi) / 2;
-            if (head(s, sa[m], p.length()).compareTo(p) < 0)
+            if (head(s, sa[m], p.length()).compareTo(p) < 0) {
                 lo = m + 1;
-            else
+            } else {
                 hi = m;
+            }
         }
+        // binary search for the end of the suffixes that start with p
         int from = lo;
         hi = n;
         while (lo < hi) {
             int m = (lo + hi) / 2;
-            if (head(s, sa[m], p.length()).compareTo(p) <= 0)
+            if (head(s, sa[m], p.length()).compareTo(p) <= 0) {
                 lo = m + 1;
-            else
+            } else {
                 hi = m;
+            }
         }
         return lo - from;
     }

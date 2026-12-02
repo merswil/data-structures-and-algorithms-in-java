@@ -8,15 +8,26 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Fewest coins (dynamic programming).  Cost: Θ(sum · k) for k coin values
     static int coinChange(int[] coins, int sum) {
         int INF = Integer.MAX_VALUE;
+        // best[s] = fewest coins that make the sum s
         int[] best = new int[sum + 1];
         Arrays.fill(best, INF);
+        // the sum 0 needs no coins
         best[0] = 0;
-        for (int s = 1; s <= sum; s++)
-            for (int c : coins)
-                if (c <= s && best[s - c] != INF && best[s - c] + 1 < best[s]) best[s] = best[s - c] + 1;
-        return best[sum] == INF ? -1 : best[sum];
+        for (int s = 1; s <= sum; s++) {
+            for (int c : coins) {
+                // use coin c on top of the best way to make s - c
+                if (c <= s && best[s - c] != INF && best[s - c] + 1 < best[s]) {
+                    best[s] = best[s - c] + 1;
+                }
+            }
+        }
+        if (best[sum] == INF) {
+            return -1;  // the sum cannot be made
+        }
+        return best[sum];
     }
     // ===== YOUR CODE ENDS HERE =====
 

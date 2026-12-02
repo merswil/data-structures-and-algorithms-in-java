@@ -8,32 +8,42 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Edge-disjoint paths.  Cost: O(flow · (V + E))
     static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
+        // every edge has capacity 1 (parallel edges add up)
         int[][] cap = new int[n][n];  // every edge has capacity 1 (parallel edges add up)
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()]++;
-        int src = s.getIndex(), snk = t.getIndex(), flow = 0;
+        }
+        int src = s.getIndex();
+        int snk = t.getIndex();
+        int flow = 0;
+        // max flow with augmenting paths found by BFS
         while (true) {
             int[] pred = new int[n];
             Arrays.fill(pred, -1);
             pred[src] = src;
-            ArrayDeque<Integer> queue = new ArrayDeque<>();
+            LinkedQueue<Integer> queue = new LinkedQueue<>();
             queue.add(src);
             while (!queue.isEmpty() && pred[snk] == -1) {
                 int u = queue.remove();
-                for (int v = 0; v < n; v++)
+                for (int v = 0; v < n; v++) {
                     if (pred[v] == -1 && cap[u][v] > 0) {
                         pred[v] = u;
                         queue.add(v);
                     }
+                }
             }
-            if (pred[snk] == -1)
+            // no path left: every extra path would share an edge
+            if (pred[snk] == -1) {
                 return flow;
+            }
             for (int v = snk; v != src; v = pred[v]) {
                 cap[pred[v]][v]--;
                 cap[v][pred[v]]++;
             }
+            // one more edge-disjoint path
             flow++;
         }
     }

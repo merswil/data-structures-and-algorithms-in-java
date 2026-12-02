@@ -8,15 +8,29 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Edit distance.  Cost: Θ(n · m) time and space
     static int editDistance(String a, String b) {
+        // d[i][j] = edit distance between the first i characters of a and the first j of b
         int[][] d = new int[a.length() + 1][b.length() + 1];
-        for (int i = 0; i <= a.length(); i++) d[i][0] = i;
-        for (int j = 0; j <= b.length(); j++) d[0][j] = j;
-        for (int i = 1; i <= a.length(); i++)
+        for (int i = 0; i <= a.length(); i++) {
+            // turning i characters into nothing: i deletions
+            d[i][0] = i;
+        }
+        for (int j = 0; j <= b.length(); j++) {
+            // nothing into j characters: j insertions
+            d[0][j] = j;
+        }
+        for (int i = 1; i <= a.length(); i++) {
             for (int j = 1; j <= b.length(); j++) {
-                int same = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                // replacing costs 1, unless the characters already match
+                int same = 1;
+                if (a.charAt(i - 1) == b.charAt(j - 1)) {
+                    same = 0;
+                }
+                // delete, insert or replace, whichever is cheapest
                 d[i][j] = Math.min(Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + same);
             }
+        }
         return d[a.length()][b.length()];
     }
     // ===== YOUR CODE ENDS HERE =====

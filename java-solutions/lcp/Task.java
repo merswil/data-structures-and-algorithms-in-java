@@ -8,23 +8,31 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // LCP array of a suffix array.  Cost: O(n² log n) this way
     static int[] lcpArray(final String s) {
         int n = s.length();
-        if (n == 0)
+        if (n == 0) {
             return new int[0];
+        }
+        // suffix array: suffixes in alphabetical order
         Integer[] sa = new Integer[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             sa[i] = i;
+        }
         Arrays.sort(sa, new Comparator<Integer>() {
             public int compare(Integer i, Integer j) {
                 return s.substring(i).compareTo(s.substring(j));
             }
         });
+        // lcp[k] = common prefix length of suffixes sa[k - 1] and sa[k]
         int[] lcp = new int[n];
         for (int k = 1; k < n; k++) {
-            int a = sa[k - 1], b = sa[k], len = 0;
-            while (a + len < n && b + len < n && s.charAt(a + len) == s.charAt(b + len))
+            int a = sa[k - 1];
+            int b = sa[k];
+            int len = 0;
+            while (a + len < n && b + len < n && s.charAt(a + len) == s.charAt(b + len)) {
                 len++;
+            }
             lcp[k] = len;
         }
         return lcp;

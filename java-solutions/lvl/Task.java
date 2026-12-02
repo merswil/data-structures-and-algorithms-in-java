@@ -8,26 +8,32 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // How many vertices on each BFS level.  Cost: Θ(V + E)
     static int[] levelSizes(DiGraph G, Vertex start) {
         int[] dist = new int[G.size()];
         Arrays.fill(dist, -1);
         dist[start.getIndex()] = 0;
-        ArrayDeque<Vertex> queue = new ArrayDeque<>();
+        LinkedQueue<Vertex> queue = new LinkedQueue<>();
         queue.add(start);
+        // deepest level seen so far
         int maxD = 0;
         while (!queue.isEmpty()) {
             Vertex v = queue.remove();
-            for (Vertex w : v.neighbors())
+            for (Vertex w : v.neighbors()) {
                 if (dist[w.getIndex()] == -1) {
                     dist[w.getIndex()] = dist[v.getIndex()] + 1;
                     maxD = Math.max(maxD, dist[w.getIndex()]);
                     queue.add(w);
                 }
+            }
         }
+        // sizes[d] = number of vertices at distance d
         int[] sizes = new int[maxD + 1];
-        for (int d : dist)
-            if (d >= 0)
+        for (int d : dist) {
+            if (d >= 0) {
                 sizes[d]++;
+            }
+        }
         return sizes;
     }
     // ===== YOUR CODE ENDS HERE =====

@@ -8,13 +8,18 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Union–find: components after unions.  Cost: almost Θ(E) (near-constant per operation)
     static int unionFind(int n, int[][] pairs) {
         int[] parent = new int[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             parent[i] = i;
+        }
+        // every vertex starts alone
         int groups = n;
         for (int[] p : pairs) {
-            int ra = find(parent, p[0]), rb = find(parent, p[1]);
+            int ra = find(parent, p[0]);
+            int rb = find(parent, p[1]);
+            // different groups: merge them
             if (ra != rb) {
                 parent[ra] = rb;
                 groups--;

@@ -8,11 +8,16 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Where does 2ⁿ overtake c·n³.  Cost: Θ(1)
     static int firstCrossover(int c) {
         int last = 0;
-        for (int n = 1; n <= 200; n++)
-            if (Math.pow(2, n) <= (double) c * n * n * n)
+        // try every n and remember the last one where 2^n is still not larger
+        for (int n = 1; n <= 200; n++) {
+            if (Math.pow(2, n) <= (double) c * n * n * n) {
                 last = n;
+            }
+        }
+        // the first n after that is the crossover
         return last + 1;
     }
     // ===== YOUR CODE ENDS HERE =====

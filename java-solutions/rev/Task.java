@@ -8,16 +8,20 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Reverse a directed graph.  Cost: Θ(V + E)
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
         Vertex[] copy = new Vertex[G.size()];
         for (Vertex v : G.vertices()) {  // same vertices, same numbering
+            // same vertices, same numbering
             Vertex c = R.addVertex(v.getLabel());
             c.setIndex(v.getIndex());
             copy[v.getIndex()] = c;
         }
-        for (Edge e : G.edges())  // every edge turned around
+        for (Edge e : G.edges()) {  // every edge turned around
+            // every edge turned around
             copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
+        }
         return R;
     }
     // ===== YOUR CODE ENDS HERE =====

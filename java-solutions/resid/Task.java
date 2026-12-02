@@ -8,15 +8,20 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Residual capacities.  Cost: Θ(V²)
     static int[][] residualEdges(int[][] cap, int[][] flow) {
         int n = cap.length;
         List<int[]> out = new ArrayList<>();
-        for (int u = 0; u < n; u++)
+        for (int u = 0; u < n; u++) {
             for (int v = 0; v < n; v++) {
+                // forward capacity left plus the flow that can be cancelled
                 int r = cap[u][v] - flow[u][v] + flow[v][u];
-                if (u != v && r > 0)
+                // keep only edges with something left
+                if (u != v && r > 0) {
                     out.add(new int[] {u, v, r});
+                }
             }
+        }
         return out.toArray(new int[0][]);
     }
     // ===== YOUR CODE ENDS HERE =====

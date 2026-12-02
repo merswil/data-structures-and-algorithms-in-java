@@ -8,34 +8,50 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Find the bridges.  Cost: Θ(V + E)
     static int[][] findBridges(Graph G) {
         int n = G.size();
-        int[] num = new int[n], low = new int[n], clock = new int[1];
+        // num = order of discovery, low = earliest vertex reachable from the subtree without the parent edge
+        int[] num = new int[n];
+        int[] low = new int[n];
+        int[] clock = new int[1];
         List<int[]> out = new ArrayList<>();
-        for (Vertex v : G.vertices())
-            if (num[v.getIndex()] == 0)
+        for (Vertex v : G.vertices()) {
+            if (num[v.getIndex()] == 0) {
                 dfs(v, null, num, low, clock, out);
+            }
+        }
         Collections.sort(out, new Comparator<int[]>() {
             public int compare(int[] a, int[] b) {
-                return a[0] != b[0] ? a[0] - b[0] : a[1] - b[1];
+                if (a[0] != b[0]) {
+                    return a[0] - b[0];
+                }
+                return a[1] - b[1];
             }
         });
         return out.toArray(new int[0][]);
     }
     static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, List<int[]> out) {
         int vi = v.getIndex();
-        num[vi] = low[vi] = ++clock[0];
+        clock[0]++;
+        num[vi] = clock[0];
+        low[vi] = clock[0];
         for (Vertex w : v.neighbors()) {
             int wi = w.getIndex();
-            if (w == parent)
+            // do not walk back along the edge we came from
+            if (w == parent) {
                 continue;
+            }
             if (num[wi] == 0) {
                 dfs(w, v, num, low, clock, out);
                 low[vi] = Math.min(low[vi], low[wi]);
-                if (low[wi] > num[vi])
+                // nothing below w reaches v or higher up: removing the edge v-w disconnects the graph
+                if (low[wi] > num[vi]) {
                     out.add(new int[] {Math.min(vi, wi), Math.max(vi, wi)});
-            } else
+                }
+            } else {
                 low[vi] = Math.min(low[vi], num[wi]);
+            }
         }
     }
     // ===== YOUR CODE ENDS HERE =====

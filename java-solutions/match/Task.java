@@ -8,26 +8,36 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Maximum bipartite matching.  Cost: O(V · E)
     static int maxMatching(Graph G, int L) {
         // vertices 0 .. L-1 are the left side, vertices L .. n-1 the right side
         int n = G.size();
         Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             byIndex[v.getIndex()] = v;
+        }
+        // matchOf[r] = left vertex matched to right vertex r, -1 = free
         int[] matchOf = new int[n];  // matchOf[r] = left vertex matched to right vertex r
         Arrays.fill(matchOf, -1);
         int size = 0;
-        for (int x = 0; x < L; x++)
-            if (augment(byIndex[x], new boolean[n], matchOf, byIndex))
+        for (int x = 0; x < L; x++) {
+            // try to find an augmenting path starting from the free left vertex x
+            if (augment(byIndex[x], new boolean[n], matchOf, byIndex)) {
                 size++;
+            }
+        }
         return size;
     }
+    // DFS for an augmenting path from x
     static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
         for (Vertex y : x.neighbors()) {
             int yi = y.getIndex();
-            if (seen[yi])
+            // each right vertex is tried once per search
+            if (seen[yi]) {
                 continue;
+            }
             seen[yi] = true;
+            // y is free, or its partner can move to another vertex: flip the path
             if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
                 matchOf[yi] = x.getIndex();
                 return true;

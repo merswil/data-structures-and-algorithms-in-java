@@ -8,23 +8,33 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Shortest way through a maze.  Cost: Θ(R · C)
     static int mazeSteps(String[] grid) {
-        int R = grid.length, C = grid[0].length();
-        if (grid[0].charAt(0) == '#' || grid[R - 1].charAt(C - 1) == '#')
+        int R = grid.length;
+        int C = grid[0].length();
+        if (grid[0].charAt(0) == '#' || grid[R - 1].charAt(C - 1) == '#') {
             return -1;
+        }
+        // dist = steps from the start, -1 = not reached yet
         int[][] dist = new int[R][C];
-        for (int[] row : dist)
+        for (int[] row : dist) {
             Arrays.fill(row, -1);
+        }
         dist[0][0] = 0;
         ArrayDeque<int[]> q = new ArrayDeque<>();
         q.add(new int[] {0, 0});
-        int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};
+        // the four directions: down, up, right, left
+        int[] dr = {1, -1, 0, 0};
+        int[] dc = {0, 0, 1, -1};
         while (!q.isEmpty()) {
             int[] cur = q.remove();
             for (int d = 0; d < 4; d++) {
-                int nr = cur[0] + dr[d], nc = cur[1] + dc[d];
-                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr].charAt(nc) == '#' || dist[nr][nc] != -1)
+                int nr = cur[0] + dr[d];
+                int nc = cur[1] + dc[d];
+                // outside the grid, a wall, or already reached: skip
+                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr].charAt(nc) == '#' || dist[nr][nc] != -1) {
                     continue;
+                }
                 dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
                 q.add(new int[] {nr, nc});
             }

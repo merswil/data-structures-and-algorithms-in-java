@@ -8,17 +8,23 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Is there a path from s to t.  Cost: Θ(V + E)
     static boolean hasPath(DiGraph G, Vertex s, Vertex t) {
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
+        // mark everything reachable from s
         visit(s);
+        // t was reached if it is no longer WHITE
         return t.getColor() != DiGraph.WHITE;
     }
     static void visit(Vertex v) {
         v.setColor(DiGraph.BLACK);
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
                 visit(w);
+            }
+        }
     }
     // ===== YOUR CODE ENDS HERE =====
 

@@ -8,24 +8,32 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Finishing order of a full DFS.  Cost: Θ(V + E)
     static int[] finishOrder(DiGraph G) {
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
         List<Integer> out = new ArrayList<>();
-        for (Vertex v : G.vertices())
-            if (v.getColor() == DiGraph.WHITE)
+        for (Vertex v : G.vertices()) {
+            if (v.getColor() == DiGraph.WHITE) {
                 visit(v, out);
+            }
+        }
         int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++)
+        for (int i = 0; i < r.length; i++) {
             r[i] = out.get(i);
+        }
         return r;
     }
     static void visit(Vertex v, List<Integer> out) {
         v.setColor(DiGraph.GRAY);
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
                 visit(w, out);
+            }
+        }
         v.setColor(DiGraph.BLACK);
+        // finished: all neighbours are done
         out.add(v.getIndex());  // finished: all neighbours done
     }
     // ===== YOUR CODE ENDS HERE =====

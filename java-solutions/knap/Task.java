@@ -8,11 +8,16 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // 0/1 knapsack.  Cost: Θ(n · cap)
     static int knapsack(int[] weights, int[] values, int cap) {
+        // best[c] = most value with capacity c
         int[] best = new int[cap + 1];
-        for (int i = 0; i < weights.length; i++)
-            for (int c = cap; c >= weights[i]; c--)
+        for (int i = 0; i < weights.length; i++) {
+            // go downwards so each item is used at most once
+            for (int c = cap; c >= weights[i]; c--) {
                 best[c] = Math.max(best[c], best[c - weights[i]] + values[i]);
+            }
+        }
         return best[cap];
     }
     // ===== YOUR CODE ENDS HERE =====

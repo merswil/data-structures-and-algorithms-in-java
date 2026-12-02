@@ -8,36 +8,53 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // The "close circle" (past exam, 10 p).  Cost: O((V + E) log V) with a heap
     static int[] closeCircle(DiGraph G, Vertex v, int z) {
-        int n = G.size(), INF = Integer.MAX_VALUE;
+        int n = G.size();
+        // INF = not reached yet
+        int INF = Integer.MAX_VALUE;
         int[] dist = new int[n];
         Arrays.fill(dist, INF);
+        // done[i]: dist[i] is final
         boolean[] done = new boolean[n];
         Vertex[] byIndex = new Vertex[n];
-        for (Vertex x : G.vertices())
+        for (Vertex x : G.vertices()) {
             byIndex[x.getIndex()] = x;
+        }
         dist[v.getIndex()] = 0;
+        // Dijkstra: each round makes the closest unfinished vertex final
         for (int round = 0; round < n; round++) {
+            // find the unfinished vertex with the smallest distance
             int u = -1;
-            for (int i = 0; i < n; i++)
-                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u]))
+            for (int i = 0; i < n; i++) {
+                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
                     u = i;
-            if (u == -1)
+                }
+            }
+            if (u == -1) {
                 break;
+            }
             done[u] = true;
+            // relax: can we reach the neighbour cheaper through u?
             for (Edge e : byIndex[u].edges()) {
-                int w = e.getEndPoint().getIndex(), cost = (int) e.getWeight();
-                if (dist[u] + cost < dist[w])
+                int w = e.getEndPoint().getIndex();
+                int cost = (int) e.getWeight();
+                if (dist[u] + cost < dist[w]) {
                     dist[w] = dist[u] + cost;
+                }
             }
         }
+        // collect the vertices within distance z
         List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < n; i++)
-            if (dist[i] <= z)
+        for (int i = 0; i < n; i++) {
+            if (dist[i] <= z) {
                 out.add(i);
+            }
+        }
         int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++)
+        for (int i = 0; i < r.length; i++) {
             r[i] = out.get(i);
+        }
         return r;
     }
     // ===== YOUR CODE ENDS HERE =====

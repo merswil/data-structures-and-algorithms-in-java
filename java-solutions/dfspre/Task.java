@@ -8,22 +8,28 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // DFS visiting order.  Cost: Θ(V + E)
     static int[] dfsOrder(DiGraph G, Vertex start) {
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
         List<Integer> order = new ArrayList<>();
         visit(start, order);
         int[] r = new int[order.size()];
-        for (int i = 0; i < r.length; i++)
+        for (int i = 0; i < r.length; i++) {
             r[i] = order.get(i);
+        }
         return r;
     }
     static void visit(Vertex v, List<Integer> order) {
         v.setColor(DiGraph.GRAY);
+        // first visit: pre-order
         order.add(v.getIndex());  // first visit: pre-order
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
                 visit(w, order);
+            }
+        }
         v.setColor(DiGraph.BLACK);
     }
     // ===== YOUR CODE ENDS HERE =====

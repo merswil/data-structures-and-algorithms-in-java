@@ -8,32 +8,48 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Dijkstra: shortest distances.  Cost: Θ(V² + E) as written; O((V + E) log V) with a heap
     static int[] dijkstra(DiGraph G, Vertex src) {
-        int n = G.size(), INF = Integer.MAX_VALUE;
+        int n = G.size();
+        // INF = not reached yet
+        int INF = Integer.MAX_VALUE;
         int[] dist = new int[n];
         Arrays.fill(dist, INF);
+        // done[i]: dist[i] is final
         boolean[] done = new boolean[n];
         Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             byIndex[v.getIndex()] = v;
+        }
         dist[src.getIndex()] = 0;
+        // each round makes the closest unfinished vertex final
         for (int round = 0; round < n; round++) {
+            // find the unfinished vertex with the smallest distance
             int u = -1;
-            for (int i = 0; i < n; i++)
-                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u]))
+            for (int i = 0; i < n; i++) {
+                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
                     u = i;
-            if (u == -1)
+                }
+            }
+            // the rest cannot be reached
+            if (u == -1) {
                 break;
+            }
             done[u] = true;
+            // relax: can we reach the neighbour cheaper through u?
             for (Edge e : byIndex[u].edges()) {
-                int w = e.getEndPoint().getIndex(), cost = (int) e.getWeight();
-                if (dist[u] + cost < dist[w])
+                int w = e.getEndPoint().getIndex();
+                int cost = (int) e.getWeight();
+                if (dist[u] + cost < dist[w]) {
                     dist[w] = dist[u] + cost;
+                }
             }
         }
-        for (int i = 0; i < n; i++)
-            if (dist[i] == INF)
+        for (int i = 0; i < n; i++) {
+            if (dist[i] == INF) {
                 dist[i] = -1;
+            }
+        }
         return dist;
     }
     // ===== YOUR CODE ENDS HERE =====

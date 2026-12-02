@@ -8,9 +8,12 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // In-degrees and out-degrees.  Cost: Θ(V + E)
     static int[][] degrees(DiGraph G) {
         int n = G.size();
-        int[] inDeg = new int[n], outDeg = new int[n];
+        // inDeg[v] = edges coming in, outDeg[v] = edges going out
+        int[] inDeg = new int[n];
+        int[] outDeg = new int[n];
         for (Edge e : G.edges()) {
             outDeg[e.getStartPoint().getIndex()]++;
             inDeg[e.getEndPoint().getIndex()]++;

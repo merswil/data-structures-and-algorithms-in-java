@@ -8,17 +8,28 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count the iterations of three loop nests.  Cost: simulation Θ(n²); closed forms Θ(1)
     static int[] loopCounts(int n) {
-        int a = 0, b = 0, c = 0;
-        for (int i = 1; i <= n; i *= 2)
-            for (int j = 0; j < n; j++)
+        int a = 0;
+        int b = 0;
+        int c = 0;
+        // outer loop doubles i: about log n rounds, each with n steps
+        for (int i = 1; i <= n; i *= 2) {
+            for (int j = 0; j < n; j++) {
                 a++;
-        for (int i = n; i >= 1; i = i / 2)
-            for (int j = 1; j <= i; j++)
+            }
+        }
+        // inner loop runs i times: n + n/2 + n/4 + ... is about 2n
+        for (int i = n; i >= 1; i = i / 2) {
+            for (int j = 1; j <= i; j++) {
                 b++;
-        for (int i = 0; i < n; i++)
-            for (int j = i + 1; j < n; j++)
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
                 c++;
+            }
+        }
         return new int[] {a, b, c};
     }
     // ===== YOUR CODE ENDS HERE =====

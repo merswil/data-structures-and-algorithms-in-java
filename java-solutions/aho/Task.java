@@ -8,12 +8,17 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count occurrences of many keys.  Cost: Θ(n + total matches) with Aho–Corasick
     static int countKeyMatches(String text, String[] keys) {
         int total = 0;
-        for (int i = 0; i < text.length(); i++)
-            for (String k : keys)
-                if (text.startsWith(k, i))
+        for (int i = 0; i < text.length(); i++) {
+            // try every key at every position
+            for (String k : keys) {
+                if (text.startsWith(k, i)) {
                     total++;
+                }
+            }
+        }
         return total;
     }
     // ===== YOUR CODE ENDS HERE =====

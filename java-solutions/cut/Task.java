@@ -8,16 +8,22 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Cheapest edge across a cut.  Cost: Θ(E)
     static int lightestCrossing(Graph G, int[] S) {
         Set<Integer> inS = new HashSet<>();
-        for (int v : S)
+        for (int v : S) {
             inS.add(v);
+        }
         int best = -1;
         for (Edge e : G.edges()) {
-            boolean a = inS.contains(e.getStartPoint().getIndex()), b = inS.contains(e.getEndPoint().getIndex());
+            // is each end of the edge inside S?
+            boolean a = inS.contains(e.getStartPoint().getIndex());
+            boolean b = inS.contains(e.getEndPoint().getIndex());
             int w = (int) e.getWeight();
-            if (a != b && (best == -1 || w < best))
+            // the edge crosses the cut; keep the lightest
+            if (a != b && (best == -1 || w < best)) {
                 best = w;
+            }
         }
         return best;
     }

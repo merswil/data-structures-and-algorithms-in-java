@@ -8,6 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Floyd–Warshall table.  Cost: Θ(V³)
     static int[][] floydWarshall(DiGraph G) {
         final int INF = Integer.MAX_VALUE;
         int n = G.size();
@@ -17,15 +18,22 @@ public class Task {
             D[i][i] = 0;
         }
         for (Edge e : G.edges()) {
-            int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-            if (w < D[u][v])
+            int u = e.getStartPoint().getIndex();
+            int v = e.getEndPoint().getIndex();
+            int w = (int) e.getWeight();
+            if (w < D[u][v]) {
                 D[u][v] = w;
+            }
         }
-        for (int k = 0; k < n; k++)
-            for (int i = 0; i < n; i++)
-                for (int j = 0; j < n; j++)
-                    if (D[i][k] != INF && D[k][j] != INF && D[i][k] + D[k][j] < D[i][j])
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (D[i][k] != INF && D[k][j] != INF && D[i][k] + D[k][j] < D[i][j]) {
                         D[i][j] = D[i][k] + D[k][j];
+                    }
+                }
+            }
+        }
         return D;  // unreachable pairs stay Integer.MAX_VALUE
     }
     // ===== YOUR CODE ENDS HERE =====

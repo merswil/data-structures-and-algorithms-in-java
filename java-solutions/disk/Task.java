@@ -8,10 +8,18 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Disk time for a set of blocks.  Cost: Θ(1)
     static int diskTime(int blocks, int consecutive) {
-        if (blocks == 0)
+        // nothing to read
+        if (blocks == 0) {
             return 0;
-        return consecutive != 0 ? 9000 + blocks * 40 : blocks * (9000 + 40);
+        }
+        // one seek (9000), then 40 per block
+        if (consecutive != 0) {
+            return 9000 + blocks * 40;
+        }
+        // every block needs its own seek
+        return blocks * (9000 + 40);
     }
     // ===== YOUR CODE ENDS HERE =====
 

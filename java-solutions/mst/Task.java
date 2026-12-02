@@ -8,30 +8,44 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Kruskal: weight of a minimum spanning tree.  Cost: O(E log E) = O(E log V), the sort dominates
     static int mstWeight(Graph G) {
         int n = G.size();
         List<Edge> edges = new ArrayList<>();
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             edges.add(e);
+        }
+        // Kruskal: look at the edges from the lightest to the heaviest
         Collections.sort(edges, new Comparator<Edge>() {
             public int compare(Edge a, Edge b) {
                 return Float.compare(a.getWeight(), b.getWeight());
             }
         });
+        // union-find: parent[x] leads to the representative of the component of x
         int[] parent = new int[n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             parent[i] = i;
-        int total = 0, used = 0;
+        }
+        int total = 0;
+        int used = 0;
         for (Edge e : edges) {
-            int a = find(parent, e.getStartPoint().getIndex()), b = find(parent, e.getEndPoint().getIndex());
+            // component representatives of the two ends
+            int a = find(parent, e.getStartPoint().getIndex());
+            int b = find(parent, e.getEndPoint().getIndex());
+            // different components: the edge joins them, so take it
             if (a != b) {
                 parent[a] = b;
                 total += (int) e.getWeight();
                 used++;
             }
         }
-        return used == n - 1 ? total : -1;
+        // a spanning tree has n - 1 edges; fewer means the graph is not connected
+        if (used == n - 1) {
+            return total;
+        }
+        return -1;
     }
+    // follows parents to the representative; the shortcut keeps the paths short
     static int find(int[] parent, int x) {
         while (parent[x] != x) {
             parent[x] = parent[parent[x]];

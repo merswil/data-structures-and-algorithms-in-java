@@ -8,28 +8,40 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count inversions (divide and conquer).  Cost: Θ(n log n)
     static int countInversions(int[] arr) {
         return sort(arr.clone(), new int[arr.length], 0, arr.length);
     }
+    // merge sort that also counts inversions
     /**
      * sorts a[lo..hi) and returns the number of inversions inside it
      */
     static int sort(int[] a, int[] tmp, int lo, int hi) {
-        if (hi - lo < 2)
+        if (hi - lo < 2) {
             return 0;
+        }
+        // sort both halves
         int mid = (lo + hi) / 2;
         int inv = sort(a, tmp, lo, mid) + sort(a, tmp, mid, hi);
-        int i = lo, j = mid, k = lo;
+        int i = lo;
+        int j = mid;
+        int k = lo;
         while (i < mid || j < hi) {
-            if (j >= hi || (i < mid && a[i] <= a[j]))
-                tmp[k++] = a[i++];
-            else {
-                tmp[k++] = a[j++];
+            if (j >= hi || (i < mid && a[i] <= a[j])) {
+                tmp[k] = a[i];
+                k++;
+                i++;
+            } else {
+                tmp[k] = a[j];
+                k++;
+                j++;
+                // everything left in the left half is larger than a[j]: that many inversions
                 inv += mid - i;
             }
         }
-        for (k = lo; k < hi; k++)
+        for (k = lo; k < hi; k++) {
             a[k] = tmp[k];
+        }
         return inv;
     }
     // ===== YOUR CODE ENDS HERE =====

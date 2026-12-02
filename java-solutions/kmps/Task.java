@@ -8,30 +8,40 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // KMP search.  Cost: Θ(n + m)
     static int[] kmpSearch(String text, String pat) {
         int m = pat.length();
+        // prefix function of the pattern
         int[] f = new int[m];
-        for (int i = 1, k = 0; i < m; i++) {
-            while (k > 0 && pat.charAt(i) != pat.charAt(k))
+        int k = 0;
+        for (int i = 1; i < m; i++) {
+            while (k > 0 && pat.charAt(i) != pat.charAt(k)) {
                 k = f[k - 1];
-            if (pat.charAt(i) == pat.charAt(k))
+            }
+            if (pat.charAt(i) == pat.charAt(k)) {
                 k++;
+            }
             f[i] = k;
         }
         List<Integer> out = new ArrayList<>();
-        for (int i = 0, k = 0; i < text.length(); i++) {
-            while (k > 0 && text.charAt(i) != pat.charAt(k))
+        k = 0;
+        for (int i = 0; i < text.length(); i++) {
+            while (k > 0 && text.charAt(i) != pat.charAt(k)) {
                 k = f[k - 1];
-            if (text.charAt(i) == pat.charAt(k))
+            }
+            if (text.charAt(i) == pat.charAt(k)) {
                 k++;
+            }
             if (k == m) {
+                // a full match ends at i
                 out.add(i - k + 1);
                 k = f[k - 1];
             }
         }
         int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++)
+        for (int i = 0; i < r.length; i++) {
             r[i] = out.get(i);
+        }
         return r;
     }
     // ===== YOUR CODE ENDS HERE =====

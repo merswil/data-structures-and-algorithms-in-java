@@ -8,23 +8,30 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Perfect matching.  Cost: O(V · E)
     static boolean hasPerfectMatching(Graph G, int n) {
         // vertices 0 .. n-1 are the left side, n .. 2n-1 the right side
         Vertex[] byIndex = new Vertex[2 * n];
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             byIndex[v.getIndex()] = v;
+        }
+        // matchOf[r] = left vertex matched to right vertex r, -1 = free
         int[] matchOf = new int[2 * n];
         Arrays.fill(matchOf, -1);
-        for (int x = 0; x < n; x++)
-            if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex))
+        for (int x = 0; x < n; x++) {
+            // a left vertex that cannot be matched: no perfect matching
+            if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex)) {
                 return false;
+            }
+        }
         return true;
     }
     static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
         for (Vertex y : x.neighbors()) {
             int yi = y.getIndex();
-            if (seen[yi])
+            if (seen[yi]) {
                 continue;
+            }
             seen[yi] = true;
             if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
                 matchOf[yi] = x.getIndex();

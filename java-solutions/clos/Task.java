@@ -8,18 +8,26 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Transitive closure (Warshall).  Cost: Θ(V³)
     static int[][] transitiveClosure(DiGraph G) {
         int n = G.size();
         int[][] R = new int[n][n];
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             R[i][i] = 1;
-        for (Edge e : G.edges())
+        }
+        for (Edge e : G.edges()) {
             R[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
-        for (int k = 0; k < n; k++)
-            for (int i = 0; i < n; i++)
-                for (int j = 0; j < n; j++)
-                    if (R[i][k] == 1 && R[k][j] == 1)
+        }
+        // Warshall: allow k as an intermediate vertex, one k at a time
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (R[i][k] == 1 && R[k][j] == 1) {
                         R[i][j] = 1;
+                    }
+                }
+            }
+        }
         return R;
     }
     // ===== YOUR CODE ENDS HERE =====

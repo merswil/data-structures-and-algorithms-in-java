@@ -8,12 +8,15 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // How many calls does naive Fibonacci make.  Cost: Θ(n) (the answer itself grows exponentially)
     static int fibCalls(int n) {
+        // c[i] = number of calls fib(i) makes, itself included
         int[] c = new int[Math.max(2, n + 1)];
         c[0] = 1;
         c[1] = 1;
-        for (int i = 2; i <= n; i++)
+        for (int i = 2; i <= n; i++) {
             c[i] = 1 + c[i - 1] + c[i - 2];
+        }
         return c[n];
     }
     // ===== YOUR CODE ENDS HERE =====

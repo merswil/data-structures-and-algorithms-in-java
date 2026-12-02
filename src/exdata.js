@@ -179,6 +179,8 @@ EXS.forEach(function (e) {
   if (e.javaNote) note += ' ' + e.javaNote;
   e.javaNote = note;
 });
+var SIMPLE = require('./exsimple.js');
+EXS.forEach(function (e) { if (SIMPLE[e.id]) e.solJava = SIMPLE[e.id]; });
 EXS.forEach(function (e) { e.w = +e.topic.charAt(1); });
 var r = rng(20261127), out = [];
 EXS.forEach(function (ex) {

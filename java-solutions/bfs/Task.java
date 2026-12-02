@@ -8,19 +8,25 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // BFS distances.  Cost: Θ(V + E)
     static int[] bfsDistances(DiGraph G, Vertex start) {
+        // dist[v] = number of edges from start to v, -1 = not reached yet
         int[] dist = new int[G.size()];
         Arrays.fill(dist, -1);
         dist[start.getIndex()] = 0;
-        ArrayDeque<Vertex> queue = new ArrayDeque<>();
+        // queue of vertices waiting to be processed
+        LinkedQueue<Vertex> queue = new LinkedQueue<>();
         queue.add(start);
         while (!queue.isEmpty()) {
+            // take the first vertex in the queue
             Vertex v = queue.remove();
-            for (Vertex w : v.neighbors())
+            for (Vertex w : v.neighbors()) {
+                // w is new: one step further than v
                 if (dist[w.getIndex()] == -1) {
                     dist[w.getIndex()] = dist[v.getIndex()] + 1;
                     queue.add(w);
                 }
+            }
         }
         return dist;
     }

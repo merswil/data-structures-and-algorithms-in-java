@@ -8,22 +8,31 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Bellman–Ford with negative edges.  Cost: Θ(V · E)
     static Object bellmanFord(DiGraph G, Vertex src) {
         final int INF = Integer.MAX_VALUE;
         int n = G.size();
         int[] dist = new int[n];
         Arrays.fill(dist, INF);
         dist[src.getIndex()] = 0;
-        for (int round = 0; round < n - 1; round++)
+        // n - 1 rounds: relax every edge each round
+        for (int round = 0; round < n - 1; round++) {
             for (Edge e : G.edges()) {
-                int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-                if (dist[u] != INF && dist[u] + w < dist[v])
+                int u = e.getStartPoint().getIndex();
+                int v = e.getEndPoint().getIndex();
+                int w = (int) e.getWeight();
+                if (dist[u] != INF && dist[u] + w < dist[v]) {
                     dist[v] = dist[u] + w;
+                }
             }
+        }
         for (Edge e : G.edges()) {
-            int u = e.getStartPoint().getIndex(), v = e.getEndPoint().getIndex(), w = (int) e.getWeight();
-            if (dist[u] != INF && dist[u] + w < dist[v])
+            int u = e.getStartPoint().getIndex();
+            int v = e.getEndPoint().getIndex();
+            int w = (int) e.getWeight();
+            if (dist[u] != INF && dist[u] + w < dist[v]) {
                 return "negative cycle";
+            }
         }
         return dist;  // unreachable vertices stay Integer.MAX_VALUE
     }

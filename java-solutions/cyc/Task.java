@@ -8,21 +8,29 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Detect a cycle in a directed graph.  Cost: Θ(V + E)
     static boolean hasCycle(DiGraph G) {
-        for (Vertex v : G.vertices())
+        // base colouring: WHITE means "not visited yet"
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
-        for (Vertex v : G.vertices())
-            if (v.getColor() == DiGraph.WHITE && visit(v))
+        }
+        for (Vertex v : G.vertices()) {
+            // search from every vertex not yet visited (the graph may be in pieces)
+            if (v.getColor() == DiGraph.WHITE && visit(v)) {
                 return true;
+            }
+        }
         return false;
     }
     static boolean visit(Vertex v) {
         v.setColor(DiGraph.GRAY);  // on the recursion stack
         for (Vertex w : v.neighbors()) {
-            if (w.getColor() == DiGraph.GRAY)
+            if (w.getColor() == DiGraph.GRAY) {
                 return true;  // back edge: a cycle
-            if (w.getColor() == DiGraph.WHITE && visit(w))
+            }
+            if (w.getColor() == DiGraph.WHITE && visit(w)) {
                 return true;
+            }
         }
         v.setColor(DiGraph.BLACK);  // finished
         return false;

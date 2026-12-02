@@ -8,41 +8,65 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // B-tree height after insertions.  Cost: O(log_t n) per insertion
     static class Node {
         ArrayList<Integer> keys = new ArrayList<>();
         ArrayList<Node> kids = new ArrayList<>();
     }
     static int btreeHeight(int t, int[] keys) {
         Node root = new Node();
-        for (int key : keys) root = insert(root, key, t);
+        for (int key : keys) {
+            root = insert(root, key, t);
+        }
         int h = 1;
-        for (Node x = root; !x.kids.isEmpty(); x = x.kids.get(0)) h++;
+        for (Node x = root; !x.kids.isEmpty(); x = x.kids.get(0)) {
+            h++;
+        }
         return h;
     }
     static Node insert(Node root, int key, int t) {
+        // remember the way down and the child number taken at each node
         ArrayList<Node> path = new ArrayList<>();
         ArrayList<Integer> idx = new ArrayList<>();
         Node x = root;
         while (!x.kids.isEmpty()) {
             int i = 0;
-            while (i < x.keys.size() && key > x.keys.get(i)) i++;
-            path.add(x); idx.add(i); x = x.kids.get(i);
+            while (i < x.keys.size() && key > x.keys.get(i)) {
+                i++;
+            }
+            path.add(x);
+            idx.add(i);
+            x = x.kids.get(i);
         }
         int i = 0;
-        while (i < x.keys.size() && key > x.keys.get(i)) i++;
+        while (i < x.keys.size() && key > x.keys.get(i)) {
+            i++;
+        }
+        // the key goes into the leaf
         x.keys.add(i, key);
-        while (x.keys.size() >= 2 * t - 1) {     // exam rule: split at 2t-1 keys
-            int mid = t - 1, up = x.keys.get(mid);
+        // exam rule: a node with 2t - 1 keys splits
+        while (x.keys.size() >= 2 * t - 1) {  // exam rule: split at 2t-1 keys
+            int mid = t - 1;
+            // the middle key moves up to the parent
+            int up = x.keys.get(mid);
             Node right = new Node();
             right.keys.addAll(x.keys.subList(mid + 1, x.keys.size()));
-            if (!x.kids.isEmpty()) right.kids.addAll(x.kids.subList(mid + 1, x.kids.size()));
+            if (!x.kids.isEmpty()) {
+                right.kids.addAll(x.kids.subList(mid + 1, x.kids.size()));
+            }
             x.keys.subList(mid, x.keys.size()).clear();
-            if (!x.kids.isEmpty()) x.kids.subList(mid + 1, x.kids.size()).clear();
+            if (!x.kids.isEmpty()) {
+                x.kids.subList(mid + 1, x.kids.size()).clear();
+            }
+            // the root split: the tree grows one level taller
             if (path.isEmpty()) {
                 Node nr = new Node();
-                nr.keys.add(up); nr.kids.add(x); nr.kids.add(right);
+                nr.keys.add(up);
+                nr.kids.add(x);
+                nr.kids.add(right);
                 return nr;
             }
+            // insert the middle key into the parent, which may split next
             Node parent = path.remove(path.size() - 1);
             int pi = idx.remove(idx.size() - 1);
             parent.keys.add(pi, up);

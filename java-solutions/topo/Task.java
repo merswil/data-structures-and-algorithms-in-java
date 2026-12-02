@@ -8,28 +8,46 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Topological order (smallest first).  Cost: Θ(V² + E) as written, Θ((V + E) log V) with a heap
     static int[] topoOrder(DiGraph G) {
         int n = G.size();
+        // indeg[i] = number of edges coming into vertex i
         int[] indeg = new int[n];
-        for (Edge e : G.edges())
+        for (Edge e : G.edges()) {
             indeg[e.getEndPoint().getIndex()]++;
+        }
+        // find a vertex by its number
         Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             byIndex[v.getIndex()] = v;
+        }
+        // vertices with no unprocessed incoming edge, smallest number first
         TreeSet<Integer> ready = new TreeSet<>();  // smallest number first
-        for (int i = 0; i < n; i++)
-            if (indeg[i] == 0)
+        for (int i = 0; i < n; i++) {
+            if (indeg[i] == 0) {
                 ready.add(i);
+            }
+        }
         int[] order = new int[n];
         int k = 0;
         while (!ready.isEmpty()) {
+            // take the smallest ready vertex and place it next in the order
             int u = ready.pollFirst();
-            order[k++] = u;
-            for (Vertex w : byIndex[u].neighbors())
-                if (--indeg[w.getIndex()] == 0)
+            order[k] = u;
+            k++;
+            // removing u removes its outgoing edges, so its neighbours may become ready
+            for (Vertex w : byIndex[u].neighbors()) {
+                indeg[w.getIndex()]--;
+                if (indeg[w.getIndex()] == 0) {
                     ready.add(w.getIndex());
+                }
+            }
         }
-        return k == n ? order : new int[0];  // a cycle leaves vertices unprocessed
+        // if some vertices never became ready, there is a cycle
+        if (k == n) {
+            return order;
+        }
+        return new int[0];  // a cycle leaves vertices unprocessed
     }
     // ===== YOUR CODE ENDS HERE =====
 

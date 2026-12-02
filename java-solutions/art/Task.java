@@ -8,40 +8,64 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Articulation points.  Cost: Θ(V + E)
     static int[] articulationPoints(Graph G) {
         int n = G.size();
-        int[] num = new int[n], low = new int[n], clock = new int[1];
+        // num = order of discovery (0 = not found yet), low = the earliest discovery number reachable from the subtree without using the parent edge
+        int[] num = new int[n];
+        int[] low = new int[n];
+        int[] clock = new int[1];
         boolean[] isAp = new boolean[n];
-        for (Vertex v : G.vertices())
-            if (num[v.getIndex()] == 0)
+        // search from every unvisited vertex
+        for (Vertex v : G.vertices()) {
+            if (num[v.getIndex()] == 0) {
                 dfs(v, null, num, low, clock, isAp);
+            }
+        }
         List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < n; i++)
-            if (isAp[i])
+        for (int i = 0; i < n; i++) {
+            if (isAp[i]) {
                 out.add(i);
+            }
+        }
         int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++)
+        for (int i = 0; i < r.length; i++) {
             r[i] = out.get(i);
+        }
         return r;
     }
     static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, boolean[] isAp) {
-        int vi = v.getIndex(), children = 0;
-        num[vi] = low[vi] = ++clock[0];
+        // vi = index of v
+        int vi = v.getIndex();
+        int children = 0;
+        clock[0]++;
+        num[vi] = clock[0];
+        low[vi] = clock[0];
         for (Vertex w : v.neighbors()) {
             int wi = w.getIndex();
-            if (w == parent)
+            // do not walk back along the edge we came from
+            if (w == parent) {
                 continue;
+            }
+            // w is new: it becomes a child of v in the search tree
             if (num[wi] == 0) {
                 children++;
                 dfs(w, v, num, low, clock, isAp);
+                // a child that can reach higher up lowers low[v]
                 low[vi] = Math.min(low[vi], low[wi]);
-                if (parent != null && low[wi] >= num[vi])
+                // the subtree of w cannot get around v: v is an articulation point
+                if (parent != null && low[wi] >= num[vi]) {
                     isAp[vi] = true;
-            } else
+                }
+            } else {
+                // back edge to an already found vertex
                 low[vi] = Math.min(low[vi], num[wi]);
+            }
         }
-        if (parent == null && children > 1)
+        // the root is an articulation point only with two or more children
+        if (parent == null && children > 1) {
             isAp[vi] = true;
+        }
     }
     // ===== YOUR CODE ENDS HERE =====
 

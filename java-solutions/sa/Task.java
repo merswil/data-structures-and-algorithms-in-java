@@ -8,12 +8,19 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Suffix array.  Cost: O(n² log n) this way; O(n log n) with smarter sorting
     static int[] suffixArray(String s) {
+        // indexes of all suffixes
         Integer[] idx = new Integer[s.length()];
-        for (int i = 0; i < idx.length; i++) idx[i] = i;
+        for (int i = 0; i < idx.length; i++) {
+            idx[i] = i;
+        }
+        // order the suffixes alphabetically
         Arrays.sort(idx, (i, j) -> s.substring(i).compareTo(s.substring(j)));
         int[] sa = new int[idx.length];
-        for (int i = 0; i < sa.length; i++) sa[i] = idx[i];
+        for (int i = 0; i < sa.length; i++) {
+            sa[i] = idx[i];
+        }
         return sa;
     }
     // ===== YOUR CODE ENDS HERE =====

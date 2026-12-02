@@ -8,11 +8,14 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Total work from the level sums.  Cost: Θ(h)
     static int treeTotal(int a, int b, int h) {
+        // n = b^h
         double n = Math.pow(b, h);
         double total = 0;
-        for (int i = 0; i < h; i++)
+        for (int i = 0; i < h; i++) {
             total += Math.pow(a, i) * (n / Math.pow(b, i));
+        }
         return (int) Math.round(total + Math.pow(a, h));
     }
     // ===== YOUR CODE ENDS HERE =====

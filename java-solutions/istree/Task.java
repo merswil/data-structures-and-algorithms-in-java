@@ -8,22 +8,31 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Is the undirected graph a tree.  Cost: Θ(V + E)
     static boolean isTree(Graph G) {
-        int n = G.size(), edges = 0;
-        for (Edge e : G.edges())
+        int n = G.size();
+        int edges = 0;
+        for (Edge e : G.edges()) {
             edges++;
-        if (edges != n - 1)
+        }
+        // a tree has exactly n - 1 edges
+        if (edges != n - 1) {
             return false;
-        for (Vertex v : G.vertices())
+        }
+        for (Vertex v : G.vertices()) {
             v.setColor(Graph.WHITE);
+        }
+        // and it must be connected: one search reaches every vertex
         return visit(G.firstVertex()) == n;
     }
     static int visit(Vertex v) {
         v.setColor(Graph.BLACK);
         int count = 1;
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == Graph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == Graph.WHITE) {
                 count += visit(w);
+            }
+        }
         return count;
     }
     // ===== YOUR CODE ENDS HERE =====

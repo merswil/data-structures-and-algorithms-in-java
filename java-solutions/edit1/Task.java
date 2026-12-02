@@ -8,16 +8,25 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Are two strings one edit apart.  Cost: Θ(n)
     static boolean oneEditApart(String a, String b) {
-        if (Math.abs(a.length() - b.length()) > 1 || a.equals(b))
+        // lengths differing by 2 or more, or equal strings: not exactly one edit
+        if (Math.abs(a.length() - b.length()) > 1 || a.equals(b)) {
             return false;
+        }
+        // find the first position where they differ
         int i = 0;
-        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i))
+        while (i < a.length() && i < b.length() && a.charAt(i) == b.charAt(i)) {
             i++;
-        if (a.length() == b.length())
+        }
+        // same length: one replacement
+        if (a.length() == b.length()) {
             return a.substring(i + 1).equals(b.substring(i + 1));
-        if (a.length() < b.length())
+        }
+        // b is longer: one insertion
+        if (a.length() < b.length()) {
             return a.substring(i).equals(b.substring(i + 1));
+        }
         return a.substring(i + 1).equals(b.substring(i));
     }
     // ===== YOUR CODE ENDS HERE =====

@@ -8,17 +8,26 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count reachable vertices (DFS).  Cost: Θ(V + E)
     static int reachableCount(DiGraph G, Vertex start) {
-        for (Vertex v : G.vertices())
+        // base colouring: WHITE means "not visited yet"
+        for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
+        }
+        // count start and everything reachable from it
         return visit(start);
     }
     static int visit(Vertex v) {
+        // visited: colour it first, so a cycle cannot bring us back here
         v.setColor(DiGraph.GRAY);
+        // this vertex itself
         int count = 1;
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == DiGraph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == DiGraph.WHITE) {
+                // add everything reached through w
                 count += visit(w);
+            }
+        }
         return count;
     }
     // ===== YOUR CODE ENDS HERE =====

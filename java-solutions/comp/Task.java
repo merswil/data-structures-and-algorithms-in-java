@@ -8,22 +8,30 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Count connected components.  Cost: Θ(V + E)
     static int countComponents(Graph G) {
-        for (Vertex v : G.vertices())
+        // base colouring: WHITE means "not visited yet"
+        for (Vertex v : G.vertices()) {
             v.setColor(Graph.WHITE);
+        }
         int count = 0;
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             if (v.getColor() == Graph.WHITE) {
+                // a new unvisited vertex starts a new component
                 count++;
                 visit(v);
             }
+        }
         return count;
     }
     static void visit(Vertex v) {
+        // visited
         v.setColor(Graph.BLACK);
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == Graph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == Graph.WHITE) {
                 visit(w);
+            }
+        }
     }
     // ===== YOUR CODE ENDS HERE =====
 

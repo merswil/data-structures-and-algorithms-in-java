@@ -8,17 +8,23 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Comparisons of binary search.  Cost: Θ(log n)
     static int binarySearchCost(int[] arr, int key) {
-        int lo = 0, hi = arr.length - 1, rounds = 0;
+        int lo = 0;
+        int hi = arr.length - 1;
+        int rounds = 0;
         while (lo <= hi) {
             rounds++;
+            // look at the middle; each round halves the range
             int mid = (lo + hi) / 2;
-            if (arr[mid] == key)
+            if (arr[mid] == key) {
                 return rounds;
-            if (arr[mid] < key)
+            }
+            if (arr[mid] < key) {
                 lo = mid + 1;
-            else
+            } else {
                 hi = mid - 1;
+            }
         }
         return rounds;
     }

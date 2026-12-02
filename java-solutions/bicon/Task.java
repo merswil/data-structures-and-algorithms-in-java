@@ -8,31 +8,49 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
+    // Is the graph 2-connected.  Cost: Θ(V · (V + E))
     static boolean isBiconnected(Graph G) {
         int n = G.size();
-        if (n < 3)
+        if (n < 3) {
             return false;
+        }
         Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices())
+        for (Vertex v : G.vertices()) {
             byIndex[v.getIndex()] = v;
+        }
+        // remove each vertex in turn (skip = -1: remove none)
         for (int skip = -1; skip < n; skip++) {  // skip = -1: plain connectivity
-            for (Vertex v : G.vertices())
+            for (Vertex v : G.vertices()) {
                 v.setColor(Graph.WHITE);
-            if (skip >= 0)
+            }
+            if (skip >= 0) {
                 byIndex[skip].setColor(Graph.BLACK);  // pretend this vertex is removed
-            Vertex start = byIndex[skip == 0 ? 1 : 0];
+            }
+            int first = 0;
+            if (skip == 0) {
+                first = 1;
+            }
+            Vertex start = byIndex[first];
             int count = reach(start);
-            if (count != (skip == -1 ? n : n - 1))
+            // all remaining vertices must be reached
+            int expected = n - 1;
+            if (skip == -1) {
+                expected = n;
+            }
+            if (count != expected) {
                 return false;
+            }
         }
         return true;
     }
     static int reach(Vertex v) {
         v.setColor(Graph.BLACK);
         int count = 1;
-        for (Vertex w : v.neighbors())
-            if (w.getColor() == Graph.WHITE)
+        for (Vertex w : v.neighbors()) {
+            if (w.getColor() == Graph.WHITE) {
                 count += reach(w);
+            }
+        }
         return count;
     }
     // ===== YOUR CODE ENDS HERE =====
