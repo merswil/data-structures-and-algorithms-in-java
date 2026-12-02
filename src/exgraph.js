@@ -10,7 +10,9 @@ tomat: {g:'D', k:'adj'}, indeg: {g:'D', k:'adj'}, istree: {g:'U', k:'adj'}, dfsp
 path: {g:'D', k:'adj', vs:['s','t']}, fin: {g:'D', k:'adj'}, rev: {g:'D', k:'adj', ret:'DiGraph'}, scc: {g:'D', k:'adj'},
 bell: {g:'D', k:'edges', vs:['src']}, within: {g:'D', k:'edges', vs:['src']}, floyd: {g:'D', k:'edges'}, clos: {g:'D', k:'adj'},
 cut: {g:'U', k:'edges'}, lvl: {g:'D', k:'adj', vs:['start']}, bridge: {g:'U', k:'adj'}, bicon: {g:'U', k:'adj'},
-perf: {g:'U', k:'perf'}, disj: {g:'D', k:'edges', vs:['s','t']}
+perf: {g:'U', k:'perf'}, disj: {g:'D', k:'edges', vs:['s','t']},
+conn: {g:'U', k:'adj'}, npaths: {g:'D', k:'adj', vs:['s','t']}, sconn: {g:'D', k:'adj'}, sdist: {g:'D', k:'edges', vs:['s','t']},
+ccirc: {g:'D', k:'edges', vs:['v']}, isart: {g:'U', k:'adj', vs:['v']}
 };
 var SOL = {
 reach: `static int reachableCount(DiGraph G, Vertex start) {
@@ -660,6 +662,198 @@ disj: `static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
             cap[v][pred[v]]++;
         }
         flow++;
+    }
+}`,
+conn: `// Is the undirected graph connected?  Cost: Θ(V + E)
+static boolean isConnected(Graph G) {
+    // Base colouring: WHITE means "not visited yet"
+    for (Vertex v : G.vertices()) {
+        v.setColor(Graph.WHITE);
+    }
+    // One search from the first vertex: connected exactly when it reaches all n vertices
+    return visit(G.firstVertex()) == G.size();
+}
+static int visit(Vertex v) {
+    v.setColor(Graph.BLACK);  // visited
+    int count = 1;  // this vertex itself
+    for (Vertex w : v.neighbors()) {
+        if (w.getColor() == Graph.WHITE) {
+            count += visit(w);  // add everything reached through w
+        }
+    }
+    return count;
+}`,
+npaths: `// Count the paths in a DAG.  Cost: Θ(V + E) with memoization
+static int countPaths(DiGraph G, Vertex s, Vertex t) {
+    // ways[i] = number of paths from vertex i to t, -1 = not computed yet
+    int[] ways = new int[G.size()];
+    Arrays.fill(ways, -1);
+    return count(s, t, ways);
+}
+static int count(Vertex v, Vertex t, int[] ways) {
+    if (v.getIndex() == t.getIndex()) {
+        return 1;  // the path with no edges
+    }
+    int i = v.getIndex();
+    if (ways[i] != -1) {
+        return ways[i];  // already computed: do not repeat the work
+    }
+    // Every path starts with an edge to some neighbour w, then continues from w
+    int total = 0;
+    for (Vertex w : v.neighbors()) {
+        total += count(w, t, ways);
+    }
+    ways[i] = total;
+    return total;
+}`,
+sconn: `// Is the directed graph strongly connected?  Cost: Θ(V + E)
+static boolean isStronglyConnected(DiGraph G) {
+    int n = G.size();
+    // Idea: if the first vertex reaches everybody, and everybody reaches the first vertex,
+    // then any two vertices are connected through it.
+    // Step 1: can the first vertex reach every vertex of G?
+    for (Vertex v : G.vertices()) {
+        v.setColor(DiGraph.WHITE);
+    }
+    int first = G.firstVertex().getIndex();
+    if (visit(G.firstVertex()) != n) {
+        return false;
+    }
+    // Step 2: build the reversed graph R (every edge turned around)
+    DiGraph R = new DiGraph();
+    Vertex[] copy = new Vertex[n];
+    for (Vertex v : G.vertices()) {
+        copy[v.getIndex()] = R.addVertex(v.getLabel());
+        copy[v.getIndex()].setIndex(v.getIndex());
+    }
+    for (Edge e : G.edges()) {
+        copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
+    }
+    // Step 3: "everybody reaches the first vertex in G" = "the first vertex reaches everybody in R"
+    for (Vertex v : R.vertices()) {
+        v.setColor(DiGraph.WHITE);
+    }
+    return visit(copy[first]) == n;
+}
+static int visit(Vertex v) {
+    v.setColor(DiGraph.BLACK);  // visited
+    int count = 1;  // this vertex itself
+    for (Vertex w : v.neighbors()) {
+        if (w.getColor() == DiGraph.WHITE) {
+            count += visit(w);
+        }
+    }
+    return count;
+}`,
+sdist: `// Shortest path between two vertices (Dijkstra).  Cost: Θ(V² + E), Θ((V + E) log V) with a priority queue
+static int shortestDistance(DiGraph G, Vertex s, Vertex t) {
+    int n = G.size();
+    int INF = Integer.MAX_VALUE;  // INF = not reached yet
+    int[] dist = new int[n];
+    Arrays.fill(dist, INF);
+    boolean[] done = new boolean[n];  // done[i]: dist[i] is final
+    Vertex[] byIndex = new Vertex[n];
+    for (Vertex v : G.vertices()) {
+        byIndex[v.getIndex()] = v;
+    }
+    dist[s.getIndex()] = 0;
+    for (int round = 0; round < n; round++) {
+        // Find the unfinished vertex with the smallest distance
+        int u = -1;
+        for (int i = 0; i < n; i++) {
+            if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
+                u = i;
+            }
+        }
+        if (u == -1) {
+            break;  // the rest cannot be reached
+        }
+        done[u] = true;  // its distance is final now
+        if (u == t.getIndex()) {
+            break;  // no need to go on once the target is final
+        }
+        // Relax: can we reach the neighbour cheaper through u?
+        for (Edge e : byIndex[u].edges()) {
+            int w = e.getEndPoint().getIndex();
+            int cost = (int) e.getWeight();
+            if (dist[u] + cost < dist[w]) {
+                dist[w] = dist[u] + cost;
+            }
+        }
+    }
+    if (dist[t.getIndex()] == INF) {
+        return -1;  // t cannot be reached from s
+    }
+    return dist[t.getIndex()];
+}`,
+ccirc: `// Is the whole graph inside the close circle?  Cost: Θ(V² + E), Θ((V + E) log V) with a priority queue
+static boolean isCloseCircle(DiGraph G, Vertex v, int z) {
+    int n = G.size();
+    int INF = Integer.MAX_VALUE;  // INF = not reached yet
+    int[] dist = new int[n];
+    Arrays.fill(dist, INF);
+    boolean[] done = new boolean[n];  // done[i]: dist[i] is final
+    Vertex[] byIndex = new Vertex[n];
+    for (Vertex x : G.vertices()) {
+        byIndex[x.getIndex()] = x;
+    }
+    dist[v.getIndex()] = 0;
+    for (int round = 0; round < n; round++) {
+        // Dijkstra: find the unfinished vertex with the smallest distance
+        int u = -1;
+        for (int i = 0; i < n; i++) {
+            if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
+                u = i;
+            }
+        }
+        if (u == -1 || dist[u] > z) {
+            break;  // nothing more within distance z
+        }
+        done[u] = true;
+        for (Edge e : byIndex[u].edges()) {
+            int w = e.getEndPoint().getIndex();
+            int cost = (int) e.getWeight();
+            if (dist[u] + cost < dist[w]) {
+                dist[w] = dist[u] + cost;
+            }
+        }
+    }
+    // Every vertex must have ended up within distance z
+    for (int i = 0; i < n; i++) {
+        if (dist[i] > z) {
+            return false;
+        }
+    }
+    return true;
+}`,
+isart: `// Is this vertex an articulation point?  Cost: Θ(V + E) for one vertex
+static boolean isArticulation(Graph G, Vertex v) {
+    // v is an articulation point when removing it increases the number of components
+    return components(G, v) > components(G, null);
+}
+static int components(Graph G, Vertex removed) {
+    // Base colouring: WHITE means "not visited yet"
+    for (Vertex x : G.vertices()) {
+        x.setColor(Graph.WHITE);
+    }
+    if (removed != null) {
+        removed.setColor(Graph.BLACK);  // pretend this vertex is not there: no search enters it
+    }
+    int count = 0;
+    for (Vertex x : G.vertices()) {
+        if (x.getColor() == Graph.WHITE) {
+            count++;  // a new unvisited vertex starts a new component
+            visit(x);
+        }
+    }
+    return count;
+}
+static void visit(Vertex v) {
+    v.setColor(Graph.BLACK);
+    for (Vertex w : v.neighbors()) {
+        if (w.getColor() == Graph.WHITE) {
+            visit(w);
+        }
     }
 }`
 };

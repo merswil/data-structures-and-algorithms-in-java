@@ -52,7 +52,7 @@ java -cp ../../java-runtime/tra2017.jar Tra.java
 
 ## The exercises
 
-There are 66 exercises, each with a statement, an example, hints, a reference solution and hidden tests (865 in total). You write a Java method and press **Run tests** (or Ctrl + Enter); the page wraps your method in a test harness, compiles it and runs it. The graph exercises receive their graph as a course-library object (`DiGraph` or `Graph`, with `Vertex` and `Edge`), exactly as in the course.
+There are 72 exercises, each with a statement, an example, hints, a reference solution and hidden tests (952 in total). You write a Java method and press **Run tests** (or Ctrl + Enter); the page wraps your method in a test harness, compiles it and runs it. The graph exercises receive their graph as a course-library object (`DiGraph` or `Graph`, with `Vertex` and `Edge`), exactly as in the course.
 
 Every exercise also exists as a file you can run on your own machine:
 
