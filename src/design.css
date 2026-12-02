@@ -389,3 +389,9 @@ pre.code .tk-c{font-style:italic}
 .ced-hint:before{content:none}
 .ced-hint a.ced-goto{font-weight:700;color:var(--accent);text-decoration:none;margin-right:.3rem}
 .ced-fix{font:inherit;font-size:.78rem;margin-left:.5rem;background:var(--accent);color:#000;border:0;border-radius:6px;padding:.1rem .55rem;cursor:pointer}
+/* ---- boxes show everything, and can be stretched by hand ---- */
+.exlist{max-height:none!important;overflow:visible!important}
+pre.code,.runout pre.code,.jout,.exout.jout,.ex-example{max-height:none!important;overflow:auto;resize:vertical}
+.exeditor,.ced>textarea{resize:vertical}
+.ced{resize:none}
+.dtw,.tw{resize:vertical;overflow:auto}
