@@ -8,27 +8,17 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count the paths in a DAG.  Cost: Θ(V + E) with memoization
+    // Count the paths in a DAG.  Cost: Θ(number of paths); Θ(V + E) if each vertex's answer is stored (memoization)
     static int countPaths(DiGraph G, Vertex s, Vertex t) {
-        // ways[i] = number of paths from vertex i to t, -1 = not computed yet
-        int[] ways = new int[G.size()];
-        Arrays.fill(ways, -1);
-        return count(s, t, ways);
-    }
-    static int count(Vertex v, Vertex t, int[] ways) {
-        if (v.getIndex() == t.getIndex()) {
-            return 1;  // the path with no edges
+        // A path from t to t is the path with no edges
+        if (s == t) {
+            return 1;
         }
-        int i = v.getIndex();
-        if (ways[i] != -1) {
-            return ways[i];  // already computed: do not repeat the work
-        }
-        // Every path starts with an edge to some neighbour w, then continues from w
+        // Every path starts with an edge to some neighbour w, then continues from w to t
         int total = 0;
-        for (Vertex w : v.neighbors()) {
-            total += count(w, t, ways);
+        for (Vertex w : s.neighbors()) {
+            total += countPaths(G, w, t);
         }
-        ways[i] = total;
         return total;
     }
     // ===== YOUR CODE ENDS HERE =====

@@ -364,11 +364,19 @@ module.exports = function (h) {
     'Θ(V + E)', function (r) { return [[[[1], [0], [3], [2]]], [[[1], [0, 2], [1]]], [[[]]]].concat(many(12, function () { var n = ri(r, 2, 8); return [undAdj(r, n, 0.2 + r() * 0.3)]; })); });
 
   X('npaths', 'f23', 3, 'Count the paths in a DAG', 'countPaths', 'adj:int[][], s:int, t:int', 'int',
-    'A directed acyclic graph (no cycles) is given as adjacency lists. Return the number of different paths from s to t. The path from s to s is the single path with no edges, so <code>countPaths(adj, s, s)</code> is 1.',
+    'A directed acyclic graph (no cycles) is given as adjacency lists. Return the <b>number</b> of different paths from s to t (one <code>int</code>, not the paths themselves; the exercise "List all paths in a DAG" asks for the paths). The path from s to s is the single path with no edges, so <code>countPaths(adj, s, s)</code> is 1.',
     'countPaths([[1,2],[3],[3],[]], 0, 3)  →  2      (0→1→3 and 0→2→3)',
-    ['The number of paths from v to t is the sum, over every neighbour w of v, of the number of paths from w to t.', 'Because the graph has no cycles the recursion ends. Store each answer (memoize) so that no vertex is computed twice: that is what makes it Θ(V + E).'],
+    ['The number of paths from v to t is the sum, over every neighbour w of v, of the number of paths from w to t.', 'Because the graph has no cycles the recursion ends, so this short version is already correct. It repeats work when many paths share a vertex; to get Θ(V + E), store each vertex\'s answer the first time (memoize) and reuse it.'],
     'function countPaths(adj, s, t) {\n  const memo = new Array(adj.length).fill(-1);\n  function count(v) {\n    if (v === t) return 1;\n    if (memo[v] !== -1) return memo[v];\n    let total = 0;\n    for (const w of adj[v]) total += count(w);\n    memo[v] = total;\n    return total;\n  }\n  return count(s);\n}',
-    'Θ(V + E) with memoization', function (r) { return [[[[1, 2], [3], [3], []], 0, 3], [[[]], 0, 0]].concat(many(12, function () { var n = ri(r, 2, 8); return [dagAdj(r, n, 0.45), ri(r, 0, n - 1), ri(r, 0, n - 1)]; })); });
+    'Θ(number of paths) this way; Θ(V + E) if each vertex\'s answer is stored (memoization)', function (r) { return [[[[1, 2], [3], [3], []], 0, 3], [[[]], 0, 0]].concat(many(12, function () { var n = ri(r, 2, 8); return [dagAdj(r, n, 0.45), ri(r, 0, n - 1), ri(r, 0, n - 1)]; })); });
+
+  X('apaths', 'f23', 3, 'List all paths in a DAG', 'allPaths', 'adj:int[][], s:int, t:int', 'int[][]',
+    'A directed acyclic graph (no cycles) is given as adjacency lists. Return <b>every</b> path from s to t as an array of vertex numbers (starting with s and ending with t). The result is an array of these paths, in the order a depth-first search finds them when each vertex visits its neighbours in the order of the list (this is the same as dictionary order). If there is no path, return an empty array. The path from s to s is the single path <code>[s]</code>.',
+    'allPaths([[1,2],[3],[3],[]], 0, 3)  →  [[0,1,3],[0,2,3]]',
+    ['Keep the current path in a list. When you step to a neighbour, add it to the list; when you come back, remove it again (backtracking).', 'When the vertex you stand on is t, copy the current list into the result: the copy is one finished path. You must copy, because the list keeps changing afterwards.', 'Because there are no cycles you do not need colours: the recursion always ends.'],
+    'function allPaths(adj, s, t) {\n  const result = [], path = [s];\n  function extend(v) {\n    if (v === t) { result.push(path.slice()); return; }\n    for (const w of adj[v]) { path.push(w); extend(w); path.pop(); }\n  }\n  extend(s);\n  return result;\n}',
+    'Θ(number of paths · path length): the answer itself can be that large', function (r) { return [[[[1, 2], [3], [3], []], 0, 3], [[[]], 0, 0], [[[1], []], 1, 0]].concat(many(11, function () { var n = ri(r, 2, 7); return [dagAdj(r, n, 0.4), ri(r, 0, n - 1), ri(r, 0, n - 1)]; })); });
+
 
   X('sconn', 'f24', 2, 'Is the directed graph strongly connected?', 'isStronglyConnected', 'adj:int[][]', 'boolean',
     'A directed graph is strongly connected if every vertex can reach every other vertex. Return <code>true</code> or <code>false</code>. A single vertex is strongly connected.',

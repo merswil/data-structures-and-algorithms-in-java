@@ -11,7 +11,7 @@ path: {g:'D', k:'adj', vs:['s','t']}, fin: {g:'D', k:'adj'}, rev: {g:'D', k:'adj
 bell: {g:'D', k:'edges', vs:['src']}, within: {g:'D', k:'edges', vs:['src']}, floyd: {g:'D', k:'edges'}, clos: {g:'D', k:'adj'},
 cut: {g:'U', k:'edges'}, lvl: {g:'D', k:'adj', vs:['start']}, bridge: {g:'U', k:'adj'}, bicon: {g:'U', k:'adj'},
 perf: {g:'U', k:'perf'}, disj: {g:'D', k:'edges', vs:['s','t']},
-conn: {g:'U', k:'adj'}, npaths: {g:'D', k:'adj', vs:['s','t']}, sconn: {g:'D', k:'adj'}, sdist: {g:'D', k:'edges', vs:['s','t']},
+apaths: {g:'D', k:'adj', vs:['s','t']}, conn: {g:'U', k:'adj'}, npaths: {g:'D', k:'adj', vs:['s','t']}, sconn: {g:'D', k:'adj'}, sdist: {g:'D', k:'edges', vs:['s','t']},
 ccirc: {g:'D', k:'edges', vs:['v']}, isart: {g:'U', k:'adj', vs:['v']}
 };
 var SOL = {
@@ -683,27 +683,41 @@ static int visit(Vertex v) {
     }
     return count;
 }`,
-npaths: `// Count the paths in a DAG.  Cost: Θ(V + E) with memoization
-static int countPaths(DiGraph G, Vertex s, Vertex t) {
-    // ways[i] = number of paths from vertex i to t, -1 = not computed yet
-    int[] ways = new int[G.size()];
-    Arrays.fill(ways, -1);
-    return count(s, t, ways);
+apaths: `// List all paths in a DAG.  Cost: Θ(number of paths · path length), the answer itself can be that large
+static int[][] allPaths(DiGraph G, Vertex s, Vertex t) {
+    ArrayList<int[]> result = new ArrayList<int[]>();  // the finished paths
+    ArrayList<Integer> path = new ArrayList<Integer>();  // the path we are building now
+    path.add(s.getIndex());
+    extend(s, t, path, result);
+    return result.toArray(new int[0][]);
 }
-static int count(Vertex v, Vertex t, int[] ways) {
-    if (v.getIndex() == t.getIndex()) {
-        return 1;  // the path with no edges
+static void extend(Vertex v, Vertex t, ArrayList<Integer> path, ArrayList<int[]> result) {
+    if (v == t) {
+        // Reached t: copy the current path (the list keeps changing, so we need a copy)
+        int[] copy = new int[path.size()];
+        for (int i = 0; i < copy.length; i++) {
+            copy[i] = path.get(i);
+        }
+        result.add(copy);
+        return;
     }
-    int i = v.getIndex();
-    if (ways[i] != -1) {
-        return ways[i];  // already computed: do not repeat the work
-    }
-    // Every path starts with an edge to some neighbour w, then continues from w
-    int total = 0;
     for (Vertex w : v.neighbors()) {
-        total += count(w, t, ways);
+        path.add(w.getIndex());  // step to w
+        extend(w, t, path, result);
+        path.remove(path.size() - 1);  // step back (backtracking), then try the next neighbour
     }
-    ways[i] = total;
+}`,
+npaths: `// Count the paths in a DAG.  Cost: Θ(number of paths); Θ(V + E) if each vertex's answer is stored (memoization)
+static int countPaths(DiGraph G, Vertex s, Vertex t) {
+    // A path from t to t is the path with no edges
+    if (s == t) {
+        return 1;
+    }
+    // Every path starts with an edge to some neighbour w, then continues from w to t
+    int total = 0;
+    for (Vertex w : s.neighbors()) {
+        total += countPaths(G, w, t);
+    }
     return total;
 }`,
 sconn: `// Is the directed graph strongly connected?  Cost: Θ(V + E)
