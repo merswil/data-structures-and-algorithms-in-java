@@ -664,7 +664,7 @@ disj: `static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
         flow++;
     }
 }`,
-conn: `// Is the undirected graph connected?  Cost: Θ(V + E)
+conn: `// Is the undirected graph connected?  Cost: O(V + E)
 static boolean isConnected(Graph G) {
     // Base colouring: WHITE means "not visited yet"
     for (Vertex v : G.vertices()) {
@@ -683,7 +683,7 @@ static int visit(Vertex v) {
     }
     return count;
 }`,
-apaths: `// List all paths in a DAG.  Cost: Θ(number of paths · path length), the answer itself can be that large
+apaths: `// List all paths in a DAG.  Cost: O(number of paths · path length), the answer itself can be that large
 static List<List<Integer>> allPaths(DiGraph G, Vertex s, Vertex t) {
     List<List<Integer>> result = new ArrayList<List<Integer>>();  // the finished paths
     List<Integer> path = new ArrayList<Integer>();  // the path we are building now
@@ -703,7 +703,7 @@ static void extend(Vertex v, Vertex t, List<Integer> path, List<List<Integer>> r
         path.remove(path.size() - 1);  // step back (backtracking), then try the next neighbour
     }
 }`,
-npaths: `// Count the paths in a DAG.  Cost: Θ(number of paths); Θ(V + E) if each vertex's answer is stored (memoization)
+npaths: `// Count the paths in a DAG.  Cost: O(number of paths); O(V + E) if each vertex's answer is stored (memoization)
 static int countPaths(DiGraph G, Vertex s, Vertex t) {
     // A path from t to t is the path with no edges
     if (s == t) {
@@ -716,7 +716,7 @@ static int countPaths(DiGraph G, Vertex s, Vertex t) {
     }
     return total;
 }`,
-sconn: `// Is the directed graph strongly connected?  Cost: Θ(V + E)
+sconn: `// Is the directed graph strongly connected?  Cost: O(V + E)
 static boolean isStronglyConnected(DiGraph G) {
     int n = G.size();
     // Idea: if the first vertex reaches everybody, and everybody reaches the first vertex,
@@ -755,7 +755,7 @@ static int visit(Vertex v) {
     }
     return count;
 }`,
-sdist: `// Shortest path between two vertices (Dijkstra).  Cost: Θ(V² + E), Θ((V + E) log V) with a priority queue
+sdist: `// Shortest path between two vertices (Dijkstra).  Cost: O(V² + E), O((V + E) log V) with a priority queue
 static int shortestDistance(DiGraph G, Vertex s, Vertex t) {
     int n = G.size();
     int INF = Integer.MAX_VALUE;  // INF = not reached yet
@@ -796,7 +796,7 @@ static int shortestDistance(DiGraph G, Vertex s, Vertex t) {
     }
     return dist[t.getIndex()];
 }`,
-ccirc: `// Is the whole graph inside the close circle?  Cost: Θ(V² + E), Θ((V + E) log V) with a priority queue
+ccirc: `// Is the whole graph inside the close circle?  Cost: O(V² + E), O((V + E) log V) with a priority queue
 static boolean isCloseCircle(DiGraph G, Vertex v, int z) {
     int n = G.size();
     int INF = Integer.MAX_VALUE;  // INF = not reached yet
@@ -836,7 +836,7 @@ static boolean isCloseCircle(DiGraph G, Vertex v, int z) {
     }
     return true;
 }`,
-isart: `// Is this vertex an articulation point?  Cost: Θ(V + E) for one vertex
+isart: `// Is this vertex an articulation point?  Cost: O(V + E) for one vertex
 static boolean isArticulation(Graph G, Vertex v) {
     // v is an articulation point when removing it increases the number of components
     return components(G, v) > components(G, null);

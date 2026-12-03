@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Detect a cycle in a directed graph.  Cost: Θ(V + E)
+    // Detect a cycle in a directed graph.  Cost: O(n + e)
     static boolean hasCycle(DiGraph G) {
         // base colouring: WHITE means "not visited yet"
         for (Vertex v : G.vertices()) {

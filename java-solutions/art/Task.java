@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Articulation points.  Cost: Θ(V + E)
+    // Articulation points.  Cost: O(n + e)
     static int[] articulationPoints(Graph G) {
         int n = G.size();
         // num = order of discovery (0 = not found yet), low = the earliest discovery number reachable from the subtree without using the parent edge

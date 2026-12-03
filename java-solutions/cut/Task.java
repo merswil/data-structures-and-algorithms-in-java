@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Cheapest edge across a cut.  Cost: Θ(E)
+    // Cheapest edge across a cut.  Cost: O(e)
     static int lightestCrossing(Graph G, int[] S) {
         Set<Integer> inS = new HashSet<>();
         for (int v : S) {

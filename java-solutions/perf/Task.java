@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Perfect matching.  Cost: O(V · E)
+    // Perfect matching.  Cost: O(n · e)
     static boolean hasPerfectMatching(Graph G, int n) {
         // vertices 0 .. n-1 are the left side, n .. 2n-1 the right side
         Vertex[] byIndex = new Vertex[2 * n];

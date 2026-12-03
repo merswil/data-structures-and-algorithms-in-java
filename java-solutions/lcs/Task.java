@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Longest common subsequence.  Cost: Θ(n · m)
+    // Longest common subsequence.  Cost: O(n · m)
     static int lcsLength(String a, String b) {
         // L[i][j] = length of the longest common subsequence of the first i and j characters
         int[][] L = new int[a.length() + 1][b.length() + 1];

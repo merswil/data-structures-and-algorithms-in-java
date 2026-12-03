@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count reachable vertices (DFS).  Cost: Θ(V + E)
+    // Count reachable vertices (DFS).  Cost: O(n + e)
     static int reachableCount(DiGraph G, Vertex start) {
         // base colouring: WHITE means "not visited yet"
         for (Vertex v : G.vertices()) {

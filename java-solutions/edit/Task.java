@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Edit distance.  Cost: Θ(n · m) time and space
+    // Edit distance.  Cost: O(n · m)
     static int editDistance(String a, String b) {
         // d[i][j] = edit distance between the first i characters of a and the first j of b
         int[][] d = new int[a.length() + 1][b.length() + 1];

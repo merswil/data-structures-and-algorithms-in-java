@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Find the bridges.  Cost: Θ(V + E)
+    // Find the bridges.  Cost: O(n + e)
     static int[][] findBridges(Graph G) {
         int n = G.size();
         // num = order of discovery, low = earliest vertex reachable from the subtree without the parent edge

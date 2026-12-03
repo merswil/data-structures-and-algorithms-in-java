@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is there a path from s to t.  Cost: Θ(V + E)
+    // Is there a path from s to t.  Cost: O(n + e)
     static boolean hasPath(DiGraph G, Vertex s, Vertex t) {
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);

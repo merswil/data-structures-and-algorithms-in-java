@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Comparisons of binary search.  Cost: Θ(log n)
+    // Comparisons of binary search.  Cost: O(log n)
     static int binarySearchCost(int[] arr, int key) {
         int lo = 0;
         int hi = arr.length - 1;

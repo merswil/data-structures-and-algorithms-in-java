@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Floyd–Warshall table.  Cost: Θ(V³)
+    // Floyd–Warshall table.  Cost: O(n³)
     static int[][] floydWarshall(DiGraph G) {
         final int INF = Integer.MAX_VALUE;
         int n = G.size();

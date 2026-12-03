@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Which level dominates.  Cost: Θ(1)
+    // Which level dominates.  Cost: O(1)
     static String dominantLevel(int a, int b, int k) {
         // n^k, the size of the work at the leaves
         double q = Math.pow(b, k);

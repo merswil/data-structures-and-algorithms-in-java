@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // LCP array of a suffix array.  Cost: O(n² log n) this way
+    // LCP array of a suffix array.  Cost: O(n² log n)
     static int[] lcpArray(final String s) {
         int n = s.length();
         if (n == 0) {

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Number of ways to pay a sum.  Cost: Θ(n · sum)
+    // Number of ways to pay a sum.  Cost: O(n · sum)
     static int coinWays(int[] coins, int sum) {
         // ways[s] = number of ways to make the sum s
         int[] ways = new int[sum + 1];

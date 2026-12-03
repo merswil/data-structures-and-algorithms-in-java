@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Exponent from two measurements.  Cost: Θ(1)
+    // Exponent from two measurements.  Cost: O(1)
     static int growthExponent(int t1, int t2) {
         // if time grows by 2^k when n doubles, the exponent is k = log2(t2 / t1)
         return (int) Math.round(Math.log((double) t2 / t1) / Math.log(2));

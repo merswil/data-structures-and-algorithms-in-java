@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count occurrences with a suffix array.  Cost: O(m log n) for the search
+    // Count occurrences with a suffix array.  Cost: O(m log n)
     static int countOccurrences(final String s, String p) {
         int n = s.length();
         // suffix array: suffixes in alphabetical order

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count occurrences of many keys.  Cost: Θ(n + total matches) with Aho–Corasick
+    // Count occurrences of many keys.  Cost: O(n + matches)
     static int countKeyMatches(String text, String[] keys) {
         int total = 0;
         for (int i = 0; i < text.length(); i++) {

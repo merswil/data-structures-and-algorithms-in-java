@@ -8,11 +8,11 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Edge-disjoint paths.  Cost: O(flow · (V + E))
+    // Edge-disjoint paths.  Cost: O(flow · (n + e))
     static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
         // every edge has capacity 1 (parallel edges add up)
-        int[][] cap = new int[n][n];  // every edge has capacity 1 (parallel edges add up)
+        int[][] cap = new int[n][n];
         for (Edge e : G.edges()) {
             cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()]++;
         }

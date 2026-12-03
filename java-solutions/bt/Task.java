@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // B-tree height after insertions.  Cost: O(log_t n) per insertion
+    // B-tree height after insertions.  Cost: O(log n)
     static class Node {
         ArrayList<Integer> keys = new ArrayList<>();
         ArrayList<Node> kids = new ArrayList<>();

@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // DFS visiting order.  Cost: Θ(V + E)
+    // DFS visiting order.  Cost: O(n + e)
     static int[] dfsOrder(DiGraph G, Vertex start) {
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
@@ -24,7 +24,7 @@ public class Task {
     static void visit(Vertex v, List<Integer> order) {
         v.setColor(DiGraph.GRAY);
         // first visit: pre-order
-        order.add(v.getIndex());  // first visit: pre-order
+        order.add(v.getIndex());
         for (Vertex w : v.neighbors()) {
             if (w.getColor() == DiGraph.WHITE) {
                 visit(w, order);

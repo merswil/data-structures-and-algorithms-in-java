@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Where does 2ⁿ overtake c·n³.  Cost: Θ(1)
+    // Where does 2ⁿ overtake c·n³.  Cost: O(1)
     static int firstCrossover(int c) {
         int last = 0;
         // try every n and remember the last one where 2^n is still not larger

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Are two strings one edit apart.  Cost: Θ(n)
+    // Are two strings one edit apart.  Cost: O(n)
     static boolean oneEditApart(String a, String b) {
         // lengths differing by 2 or more, or equal strings: not exactly one edit
         if (Math.abs(a.length() - b.length()) > 1 || a.equals(b)) {

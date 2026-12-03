@@ -130,18 +130,18 @@ public class Task {
             {new Object[]{di(new int[][]{{1}, {2}, {}})}, false},
             {new Object[]{di(new int[][]{{}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}, {}})}, false},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {5}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4, 2}, {5}, {6}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {0}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {3}, {0}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1, 2}, {2}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {0, 2}, {}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {4}, {1, 4}, {4}, {0}})}, false},
-            {new Object[]{di(new int[][]{{}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {0}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {0}})}, false},
-            {new Object[]{di(new int[][]{{1}, {}, {1, 3, 4}, {}, {0, 2}})}, false}
+            {new Object[]{di(new int[][]{{1}, {2}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {}})}, false},
+            {new Object[]{di(new int[][]{{1, 2, 3, 4}, {}, {0}, {}, {}})}, false},
+            {new Object[]{di(new int[][]{{1, 2}, {2, 3}, {3, 4}, {}, {3}})}, false},
+            {new Object[]{di(new int[][]{{1}, {}})}, false},
+            {new Object[]{di(new int[][]{{2, 3}, {}, {0}, {2}})}, false},
+            {new Object[]{di(new int[][]{{1, 4}, {4}, {0, 1, 4}, {}, {0}})}, false}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

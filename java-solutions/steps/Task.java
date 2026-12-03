@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // DP from the exam: f(n) = 1 + min{ f(n−1), f(n/2), f(n/3) }.  Cost: Θ(n) time, Θ(n) space
+    // DP from the exam: f(n) = 1 + min{ f(n−1), f(n/2), f(n/3) }.  Cost: O(n)
     static int stepsToOne(int n) {
         // f[i] = fewest steps from i to 1
         int[] f = new int[n + 1];  // f[1] = 0

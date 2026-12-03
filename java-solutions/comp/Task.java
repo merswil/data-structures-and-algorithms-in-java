@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count connected components.  Cost: Θ(V + E)
+    // Count connected components.  Cost: O(n + e)
     static int countComponents(Graph G) {
         // base colouring: WHITE means "not visited yet"
         for (Vertex v : G.vertices()) {

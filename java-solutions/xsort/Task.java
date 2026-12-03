@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // I/O cost of external merge sort.  Cost: Θ(1) to compute; the sort itself costs Θ((N/B) log_(M/B) (N/B)) transfers
+    // I/O cost of external merge sort.  Cost: O(1)
     static int externalSortIO(int N, int M) {
         // pass 0 makes sorted runs of M blocks
         int runs = (N + M - 1) / M;

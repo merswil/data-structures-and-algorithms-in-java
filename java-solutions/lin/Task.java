@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Comparisons of linear search.  Cost: best Θ(1), worst Θ(n)
+    // Comparisons of linear search.  Cost: O(n)
     static int linearSearchCost(int[] arr, int key) {
         int count = 0;
         for (int i = 0; i < arr.length; i++) {

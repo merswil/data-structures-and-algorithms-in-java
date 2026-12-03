@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Total work from the level sums.  Cost: Θ(h)
+    // Total work from the level sums.  Cost: O(h)
     static int treeTotal(int a, int b, int h) {
         // n = b^h
         double n = Math.pow(b, h);

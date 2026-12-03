@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is the graph bipartite.  Cost: Θ(V + E)
+    // Is the graph bipartite.  Cost: O(n + e)
     static boolean isBipartite(Graph G) {
         // One queue for the whole method: it is empty again after every search
         LinkedQueue<Vertex> queue = new LinkedQueue<Vertex>();

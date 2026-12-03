@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Disk time for a set of blocks.  Cost: Θ(1)
+    // Disk time for a set of blocks.  Cost: O(1)
     static int diskTime(int blocks, int consecutive) {
         // nothing to read
         if (blocks == 0) {

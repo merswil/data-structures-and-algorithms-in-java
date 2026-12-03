@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // BFS distances.  Cost: Θ(V + E)
+    // BFS distances.  Cost: O(n + e)
     static int[] bfsDistances(DiGraph G, Vertex start) {
         // dist[v] = number of edges from start to v, -1 = not reached yet
         int[] dist = new int[G.size()];

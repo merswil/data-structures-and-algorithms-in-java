@@ -8,19 +8,20 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Reverse a directed graph.  Cost: Θ(V + E)
+    // Reverse a directed graph.  Cost: O(n + e)
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
-        Vertex[] copy = new Vertex[G.size()];
-        for (Vertex v : G.vertices()) {  // same vertices, same numbering
-            // same vertices, same numbering
-            Vertex c = R.addVertex(v.getLabel());
-            c.setIndex(v.getIndex());
-            copy[v.getIndex()] = c;
+        Vertex[] copy = new Vertex[G.size()];  // copy[i] = the vertex of R that matches vertex i of G
+        // Same vertices, same numbers
+        for (Vertex v : G.vertices()) {
+            copy[v.getIndex()] = R.addVertex(v.getLabel());
+            copy[v.getIndex()].setIndex(v.getIndex());
         }
-        for (Edge e : G.edges()) {  // every edge turned around
-            // every edge turned around
-            copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
+        // Every edge turned around: u -> w in G becomes w -> u in R
+        for (Edge e : G.edges()) {
+            Vertex u = copy[e.getStartPoint().getIndex()];
+            Vertex w = copy[e.getEndPoint().getIndex()];
+            w.addEdge(u);
         }
         return R;
     }

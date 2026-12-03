@@ -8,34 +8,24 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is the directed graph strongly connected?  Cost: Θ(V + E)
+    // Is the directed graph strongly connected.  Cost: O(n + e)
     static boolean isStronglyConnected(DiGraph G) {
-        int n = G.size();
         // Idea: if the first vertex reaches everybody, and everybody reaches the first vertex,
         // then any two vertices are connected through it.
         // Step 1: can the first vertex reach every vertex of G?
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
         }
-        int first = G.firstVertex().getIndex();
-        if (visit(G.firstVertex()) != n) {
+        if (visit(G.firstVertex()) != G.size()) {
             return false;
         }
-        // Step 2: build the reversed graph R (every edge turned around)
-        DiGraph R = new DiGraph();
-        Vertex[] copy = new Vertex[n];
-        for (Vertex v : G.vertices()) {
-            copy[v.getIndex()] = R.addVertex(v.getLabel());
-            copy[v.getIndex()].setIndex(v.getIndex());
-        }
-        for (Edge e : G.edges()) {
-            copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
-        }
-        // Step 3: "everybody reaches the first vertex in G" = "the first vertex reaches everybody in R"
+        // Step 2: "everybody reaches the first vertex" in G means
+        // "the first vertex reaches everybody" in the REVERSED graph
+        DiGraph R = reverseGraph(G);  // same vertices in the same order, so R.firstVertex() matches
         for (Vertex v : R.vertices()) {
             v.setColor(DiGraph.WHITE);
         }
-        return visit(copy[first]) == n;
+        return visit(R.firstVertex()) == R.size();
     }
     static int visit(Vertex v) {
         v.setColor(DiGraph.BLACK);  // visited
@@ -46,6 +36,20 @@ public class Task {
             }
         }
         return count;
+    }
+    static DiGraph reverseGraph(DiGraph G) {
+        DiGraph R = new DiGraph();
+        Vertex[] copy = new Vertex[G.size()];
+        for (Vertex v : G.vertices()) {
+            copy[v.getIndex()] = R.addVertex(v.getLabel());
+            copy[v.getIndex()].setIndex(v.getIndex());
+        }
+        for (Edge e : G.edges()) {
+            Vertex u = copy[e.getStartPoint().getIndex()];
+            Vertex w = copy[e.getEndPoint().getIndex()];
+            w.addEdge(u);  // the edge turned around
+        }
+        return R;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -165,18 +169,18 @@ public class Task {
             {new Object[]{di(new int[][]{{1}, {2}, {}})}, false},
             {new Object[]{di(new int[][]{{}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}, {}})}, false},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {5}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4, 2}, {5}, {6}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {0}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {2}, {3}, {0}})}, true},
             {new Object[]{di(new int[][]{{1}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1, 2}, {2}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {2}, {3}, {4}, {0}})}, true},
-            {new Object[]{di(new int[][]{{1}, {0, 2}, {}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {4}, {1, 4}, {4}, {0}})}, false},
-            {new Object[]{di(new int[][]{{}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {0}, {}})}, false},
-            {new Object[]{di(new int[][]{{}, {0}})}, false},
-            {new Object[]{di(new int[][]{{1}, {}, {1, 3, 4}, {}, {0, 2}})}, false}
+            {new Object[]{di(new int[][]{{1}, {2}, {0}})}, true},
+            {new Object[]{di(new int[][]{{1}, {}})}, false},
+            {new Object[]{di(new int[][]{{1, 2, 3, 4}, {}, {0}, {}, {}})}, false},
+            {new Object[]{di(new int[][]{{1, 2}, {2, 3}, {3, 4}, {}, {3}})}, false},
+            {new Object[]{di(new int[][]{{1}, {}})}, false},
+            {new Object[]{di(new int[][]{{2, 3}, {}, {0}, {2}})}, false},
+            {new Object[]{di(new int[][]{{1, 4}, {4}, {0, 1, 4}, {}, {0}})}, false}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Union–find: components after unions.  Cost: almost Θ(E) (near-constant per operation)
+    // Union–find: components after unions.  Cost: O(e)
     static int unionFind(int n, int[][] pairs) {
         int[] parent = new int[n];
         for (int i = 0; i < n; i++) {

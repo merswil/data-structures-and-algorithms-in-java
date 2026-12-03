@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Fewest coins (dynamic programming).  Cost: Θ(sum · k) for k coin values
+    // Fewest coins (dynamic programming).  Cost: O(sum · k)
     static int coinChange(int[] coins, int sum) {
         int INF = Integer.MAX_VALUE;
         // best[s] = fewest coins that make the sum s

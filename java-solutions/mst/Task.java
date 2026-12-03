@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Kruskal: weight of a minimum spanning tree.  Cost: O(E log E) = O(E log V), the sort dominates
+    // Kruskal: weight of a minimum spanning tree.  Cost: O(e log e)
     static int mstWeight(Graph G) {
         int n = G.size();
         List<Edge> edges = new ArrayList<>();

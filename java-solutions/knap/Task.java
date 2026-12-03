@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // 0/1 knapsack.  Cost: Θ(n · cap)
+    // 0/1 knapsack.  Cost: O(n · cap)
     static int knapsack(int[] weights, int[] values, int cap) {
         // best[c] = most value with capacity c
         int[] best = new int[cap + 1];

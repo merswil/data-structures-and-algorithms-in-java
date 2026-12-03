@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Transitive closure (Warshall).  Cost: Θ(V³)
+    // Transitive closure (Warshall).  Cost: O(n³)
     static int[][] transitiveClosure(DiGraph G) {
         int n = G.size();
         int[][] R = new int[n][n];

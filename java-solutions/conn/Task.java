@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is the undirected graph connected?  Cost: Θ(V + E)
+    // Is the undirected graph connected.  Cost: O(n + e)
     static boolean isConnected(Graph G) {
         // Base colouring: WHITE means "not visited yet"
         for (Vertex v : G.vertices()) {

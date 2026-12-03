@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Bellman–Ford with negative edges.  Cost: Θ(V · E)
+    // Bellman–Ford with negative edges.  Cost: O(n · e)
     static Object bellmanFord(DiGraph G, Vertex src) {
         final int INF = Integer.MAX_VALUE;
         int n = G.size();

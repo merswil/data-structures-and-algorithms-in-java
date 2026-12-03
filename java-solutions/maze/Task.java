@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Shortest way through a maze.  Cost: Θ(R · C)
+    // Shortest way through a maze.  Cost: O(R · C)
     static int mazeSteps(String[] grid) {
         int R = grid.length;
         int C = grid[0].length();

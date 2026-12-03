@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count inversions (divide and conquer).  Cost: Θ(n log n)
+    // Count inversions (divide and conquer).  Cost: O(n log n)
     static int countInversions(int[] arr) {
         return sort(arr.clone(), new int[arr.length], 0, arr.length);
     }

@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // The "close circle" (past exam, 10 p).  Cost: O((V + E) log V) with a heap
+    // The "close circle" (past exam, 10 p).  Cost: O(n² + e)
     static int[] closeCircle(DiGraph G, Vertex v, int z) {
         int n = G.size();
         // INF = not reached yet

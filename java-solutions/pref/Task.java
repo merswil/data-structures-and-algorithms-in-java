@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // KMP prefix function.  Cost: Θ(m)
+    // KMP prefix function.  Cost: O(m)
     static int[] prefixFunction(String p) {
         int[] f = new int[p.length()];
         // k = length of the border (prefix that is also a suffix) found so far
@@ -16,7 +16,7 @@ public class Task {
         for (int i = 1; i < p.length(); i++) {
             while (k > 0 && p.charAt(i) != p.charAt(k)) {
                 // fall back to a shorter border
-                k = f[k - 1];  // fall back to a shorter border
+                k = f[k - 1];
             }
             if (p.charAt(i) == p.charAt(k)) {
                 k++;

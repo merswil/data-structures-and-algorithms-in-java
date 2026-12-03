@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count the splits during B-tree insertions.  Cost: O(log_t n) per insertion
+    // Count the splits during B-tree insertions.  Cost: O(log n)
     static int btreeSplits(int t, int[] keys) {
         Node root = new Node();
         int splits = 0;

@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // List all paths in a DAG.  Cost: Θ(number of paths · path length), the answer itself can be that large
+    // List all paths in a DAG.  Cost: O(number of paths · path length)
     static List<List<Integer>> allPaths(DiGraph G, Vertex s, Vertex t) {
         List<List<Integer>> result = new ArrayList<List<Integer>>();  // the finished paths
         List<Integer> path = new ArrayList<Integer>();  // the path we are building now

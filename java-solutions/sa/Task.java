@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Suffix array.  Cost: O(n² log n) this way; O(n log n) with smarter sorting
+    // Suffix array.  Cost: O(n² log n)
     static int[] suffixArray(String s) {
         // indexes of all suffixes
         Integer[] idx = new Integer[s.length()];

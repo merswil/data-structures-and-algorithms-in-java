@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Topological order (smallest first).  Cost: Θ(V² + E) as written, Θ((V + E) log V) with a heap
+    // Topological order (smallest first).  Cost: O(n² + e)
     static int[] topoOrder(DiGraph G) {
         int n = G.size();
         // indeg[i] = number of edges coming into vertex i

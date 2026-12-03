@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Largest B-tree of a given height.  Cost: Θ(1)
+    // Largest B-tree of a given height.  Cost: O(1)
     static int btreeMaxKeys(int t, int h) {
         // a B-tree of height h with at most 2t children per node has at most (2t)^h - 1 keys
         return (int) Math.round(Math.pow(2 * t, h)) - 1;

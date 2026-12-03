@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // KMP search.  Cost: Θ(n + m)
+    // KMP search.  Cost: O(n + m)
     static int[] kmpSearch(String text, String pat) {
         int m = pat.length();
         // prefix function of the pattern

@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // How many vertices on each BFS level.  Cost: Θ(V + E)
+    // How many vertices on each BFS level.  Cost: O(n + e)
     static int[] levelSizes(DiGraph G, Vertex start) {
         int[] dist = new int[G.size()];
         Arrays.fill(dist, -1);

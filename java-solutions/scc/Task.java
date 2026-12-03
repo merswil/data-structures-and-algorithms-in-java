@@ -8,52 +8,43 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count the strongly connected components.  Cost: Θ(V + E)
+    // Count the strongly connected components.  Cost: O(n + e)
     static int sccCount(DiGraph G) {
-        int n = G.size();
+        // PASS 1: depth-first search on G, noting the order in which vertices FINISH
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
         }
-        // pass 1: DFS on G, remember the order in which vertices finish
-        List<Vertex> order = new ArrayList<>();  // pass 1: finishing order
+        List<Vertex> order = new ArrayList<Vertex>();
         for (Vertex v : G.vertices()) {
             if (v.getColor() == DiGraph.WHITE) {
                 finish(v, order);
             }
         }
-        // the reversed graph
-        DiGraph R = new DiGraph();  // the reversed graph
-        Vertex[] copy = new Vertex[n];
-        for (Vertex v : G.vertices()) {
-            copy[v.getIndex()] = R.addVertex(v.getLabel());
-            copy[v.getIndex()].setIndex(v.getIndex());
-        }
-        for (Edge e : G.edges()) {
-            copy[e.getEndPoint().getIndex()].addEdge(copy[e.getStartPoint().getIndex()]);
-        }
+        // PASS 2: depth-first search on the REVERSED graph, starting from the vertex that finished last
+        DiGraph R = reverseGraph(G);
+        Vertex[] inR = new Vertex[G.size()];  // inR[i] = vertex number i of R
         for (Vertex v : R.vertices()) {
+            inR[v.getIndex()] = v;
             v.setColor(DiGraph.WHITE);
         }
-        // pass 2: DFS on the reversed graph, latest finished first; each new search finds one component
-        int count = 0;  // pass 2: decreasing finishing time
+        int count = 0;
         for (int i = order.size() - 1; i >= 0; i--) {
-            Vertex v = copy[order.get(i).getIndex()];
+            Vertex v = inR[order.get(i).getIndex()];
             if (v.getColor() == DiGraph.WHITE) {
-                count++;
-                mark(v);
+                count++;  // an unvisited vertex starts a new component
+                mark(v);  // everything this search reaches belongs to that component
             }
         }
         return count;
     }
     static void finish(Vertex v, List<Vertex> order) {
-        v.setColor(DiGraph.GRAY);
+        v.setColor(DiGraph.BLACK);  // visited
         for (Vertex w : v.neighbors()) {
             if (w.getColor() == DiGraph.WHITE) {
                 finish(w, order);
             }
         }
-        v.setColor(DiGraph.BLACK);
-        order.add(v);
+        order.add(v);  // v is finished: all its neighbours are done
     }
     static void mark(Vertex v) {
         v.setColor(DiGraph.BLACK);
@@ -62,6 +53,20 @@ public class Task {
                 mark(w);
             }
         }
+    }
+    static DiGraph reverseGraph(DiGraph G) {
+        DiGraph R = new DiGraph();
+        Vertex[] copy = new Vertex[G.size()];
+        for (Vertex v : G.vertices()) {
+            copy[v.getIndex()] = R.addVertex(v.getLabel());
+            copy[v.getIndex()].setIndex(v.getIndex());
+        }
+        for (Edge e : G.edges()) {
+            Vertex u = copy[e.getStartPoint().getIndex()];
+            Vertex w = copy[e.getEndPoint().getIndex()];
+            w.addEdge(u);  // the edge turned around
+        }
+        return R;
     }
     // ===== YOUR CODE ENDS HERE =====
 

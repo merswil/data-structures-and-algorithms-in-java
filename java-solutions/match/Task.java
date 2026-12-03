@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Maximum bipartite matching.  Cost: O(V · E)
+    // Maximum bipartite matching.  Cost: O(n · e)
     static int maxMatching(Graph G, int L) {
         // vertices 0 .. L-1 are the left side, vertices L .. n-1 the right side
         int n = G.size();

@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is the graph 2-connected.  Cost: Θ(V · (V + E))
+    // Is the graph 2-connected.  Cost: O(n · (n + e))
     static boolean isBiconnected(Graph G) {
         int n = G.size();
         if (n < 3) {

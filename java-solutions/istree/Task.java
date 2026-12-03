@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Is the undirected graph a tree.  Cost: Θ(V + E)
+    // Is the undirected graph a tree.  Cost: O(n + e)
     static boolean isTree(Graph G) {
         int n = G.size();
         int edges = 0;

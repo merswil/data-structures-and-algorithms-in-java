@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // How many nodes does the trie have.  Cost: Θ(total length of the keys)
+    // How many nodes does the trie have.  Cost: O(total length of the keys)
     static int trieNodes(String[] keys) {
         // every different prefix of every key is one node
         Set<String> prefixes = new HashSet<>();

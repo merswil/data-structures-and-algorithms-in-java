@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Maximum subarray sum.  Cost: Θ(n)
+    // Maximum subarray sum.  Cost: O(n)
     static int maxSubarray(int[] arr) {
         // best sum of a subarray ending at the current position
         int ending = arr[0];

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count the iterations of three loop nests.  Cost: simulation Θ(n²); closed forms Θ(1)
+    // Count the iterations of three loop nests.  Cost: O(n²)
     static int[] loopCounts(int n) {
         int a = 0;
         int b = 0;

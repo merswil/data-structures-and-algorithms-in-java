@@ -128,18 +128,18 @@ public class Task {
         Object[][] tests = {
             {new Object[]{un(new int[][]{{1}, {0, 2}, {1}}), 1}, true},
             {new Object[]{un(new int[][]{{1}, {0, 2}, {1}}), 0}, false},
-            {new Object[]{un(new int[][]{{2}, {2, 3, 4}, {0, 1}, {1, 4}, {1, 3}}), 4}, false},
-            {new Object[]{un(new int[][]{{}, {}, {}, {5}, {}, {3}}), 0}, false},
-            {new Object[]{un(new int[][]{{2, 4}, {4}, {0, 4, 6, 7}, {5}, {0, 1, 2, 7}, {3}, {2}, {2, 4}}), 5}, false},
-            {new Object[]{un(new int[][]{{2}, {}, {0}, {}}), 0}, false},
-            {new Object[]{un(new int[][]{{2}, {}, {0}}), 1}, false},
-            {new Object[]{un(new int[][]{{3, 4}, {}, {3, 4}, {0, 2}, {0, 2}}), 1}, false},
-            {new Object[]{un(new int[][]{{1}, {0}, {}, {}}), 1}, false},
-            {new Object[]{un(new int[][]{{1, 3, 5}, {0, 5}, {}, {0, 4}, {3, 6}, {0, 1}, {4}}), 1}, false},
-            {new Object[]{un(new int[][]{{2, 4}, {}, {0, 3}, {2, 4}, {0, 3}}), 3}, false},
-            {new Object[]{un(new int[][]{{3, 6}, {5}, {3, 5}, {0, 2, 5, 7}, {6}, {1, 2, 3}, {0, 4}, {3}}), 4}, false},
-            {new Object[]{un(new int[][]{{2}, {}, {0}}), 1}, false},
-            {new Object[]{un(new int[][]{{1}, {0, 5}, {4}, {6}, {2, 5}, {1, 4, 6}, {3, 5}}), 1}, true}
+            {new Object[]{un(new int[][]{{1, 3}, {0}, {3}, {0, 2}}), 2}, false},
+            {new Object[]{un(new int[][]{{1}, {0}, {}}), 0}, false},
+            {new Object[]{un(new int[][]{{4}, {2, 7}, {1}, {}, {0, 7}, {}, {7}, {1, 4, 6}}), 0}, false},
+            {new Object[]{un(new int[][]{{1, 5}, {0, 3}, {}, {1, 4, 5}, {3, 5}, {0, 3, 4}}), 0}, false},
+            {new Object[]{un(new int[][]{{2, 3, 6}, {}, {0, 3}, {0, 2, 4}, {3, 6}, {6}, {0, 4, 5}}), 3}, false},
+            {new Object[]{un(new int[][]{{2}, {}, {0}, {4}, {3, 5}, {4}}), 3}, false},
+            {new Object[]{un(new int[][]{{3, 4, 6, 7}, {4, 5, 6}, {7}, {0, 4, 5, 6}, {0, 1, 3}, {1, 3}, {0, 1, 3}, {0, 2}}), 1}, false},
+            {new Object[]{un(new int[][]{{2}, {}, {0}, {}}), 3}, false},
+            {new Object[]{un(new int[][]{{4}, {4, 6}, {6}, {}, {0, 1, 6}, {}, {1, 2, 4}}), 3}, false},
+            {new Object[]{un(new int[][]{{}, {2, 3}, {1}, {1}, {}}), 1}, true},
+            {new Object[]{un(new int[][]{{}, {}, {}, {}}), 2}, false},
+            {new Object[]{un(new int[][]{{4}, {}, {}, {4, 6}, {0, 3}, {}, {3}}), 2}, false}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

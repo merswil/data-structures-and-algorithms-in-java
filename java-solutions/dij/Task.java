@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Dijkstra: shortest distances.  Cost: Θ(V² + E) as written; O((V + E) log V) with a heap
+    // Dijkstra: shortest distances.  Cost: O(n² + e)
     static int[] dijkstra(DiGraph G, Vertex src) {
         int n = G.size();
         // INF = not reached yet

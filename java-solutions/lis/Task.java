@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Longest increasing subsequence.  Cost: Θ(n²)
+    // Longest increasing subsequence.  Cost: O(n²)
     static int lisLength(int[] arr) {
         // len[i] = longest increasing subsequence that ends at arr[i]
         int[] len = new int[arr.length];

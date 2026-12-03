@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Finishing order of a full DFS.  Cost: Θ(V + E)
+    // Finishing order of a full DFS.  Cost: O(n + e)
     static int[] finishOrder(DiGraph G) {
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);

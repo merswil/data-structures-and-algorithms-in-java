@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Count the paths in a DAG.  Cost: Θ(number of paths); Θ(V + E) if each vertex's answer is stored (memoization)
+    // Count the paths in a DAG.  Cost: O(number of paths)
     static int countPaths(DiGraph G, Vertex s, Vertex t) {
         // A path from t to t is the path with no edges
         if (s == t) {

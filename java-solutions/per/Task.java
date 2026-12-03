@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Smallest period of a string.  Cost: Θ(n)
+    // Smallest period of a string.  Cost: O(n)
     static int smallestPeriod(String s) {
         int[] f = new int[s.length()];
         int k = 0;

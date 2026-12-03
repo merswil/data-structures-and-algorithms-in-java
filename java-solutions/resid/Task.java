@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Residual capacities.  Cost: Θ(V²)
+    // Residual capacities.  Cost: O(n²)
     static int[][] residualEdges(int[][] cap, int[][] flow) {
         int n = cap.length;
         List<int[]> out = new ArrayList<>();

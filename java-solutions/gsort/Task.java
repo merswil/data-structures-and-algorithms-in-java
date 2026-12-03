@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Sort the classes by growth.  Cost: Θ(k log k)
+    // Sort the classes by growth.  Cost: O(k log k)
     static String[] sortByGrowth(String[] names) {
         // the ladder of classes, slowest growth first
         final List<String> ladder = Arrays.asList("1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "2^n", "n!");

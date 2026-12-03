@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Vertices within distance L.  Cost: Θ(V · E) this way, Θ((V + E) log V) with Dijkstra
+    // Vertices within distance L.  Cost: O(n · e)
     static int countWithin(DiGraph G, Vertex src, int limit) {
         int n = G.size();
         long[] dist = new long[n];

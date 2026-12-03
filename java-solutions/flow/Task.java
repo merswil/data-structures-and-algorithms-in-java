@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // Maximum flow (Edmonds–Karp).  Cost: O(V · E²)
+    // Maximum flow (Edmonds–Karp).  Cost: O(n · e²)
     static int maxFlow(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
         // cap[u][v] = remaining capacity from u to v (the residual graph)

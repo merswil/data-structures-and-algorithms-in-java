@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    // DP from the exam: f(n,k) = f(n−k,k) + f(n,k+1).  Cost: Θ(n²) time and space (Θ(n) space is possible)
+    // DP from the exam: f(n,k) = f(n−k,k) + f(n,k+1).  Cost: O(n²)
     static int countPartitions(int n) {
         // f[m][k] = number of ways to write m as a sum of parts that are all at least k
         int[][] f = new int[n + 1][n + 2];
