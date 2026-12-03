@@ -11,7 +11,7 @@ path: {g:'D', k:'adj', vs:['s','t']}, fin: {g:'D', k:'adj'}, rev: {g:'D', k:'adj
 bell: {g:'D', k:'edges', vs:['src']}, within: {g:'D', k:'edges', vs:['src']}, floyd: {g:'D', k:'edges'}, clos: {g:'D', k:'adj'},
 cut: {g:'U', k:'edges'}, lvl: {g:'D', k:'adj', vs:['start']}, bridge: {g:'U', k:'adj'}, bicon: {g:'U', k:'adj'},
 perf: {g:'U', k:'perf'}, disj: {g:'D', k:'edges', vs:['s','t']},
-apaths: {g:'D', k:'adj', vs:['s','t']}, conn: {g:'U', k:'adj'}, npaths: {g:'D', k:'adj', vs:['s','t']}, sconn: {g:'D', k:'adj'}, sdist: {g:'D', k:'edges', vs:['s','t']},
+apaths: {g:'D', k:'adj', vs:['s','t'], ret:'List<List<Integer>>'}, conn: {g:'U', k:'adj'}, npaths: {g:'D', k:'adj', vs:['s','t']}, sconn: {g:'D', k:'adj'}, sdist: {g:'D', k:'edges', vs:['s','t']},
 ccirc: {g:'D', k:'edges', vs:['v']}, isart: {g:'U', k:'adj', vs:['v']}
 };
 var SOL = {
@@ -684,21 +684,17 @@ static int visit(Vertex v) {
     return count;
 }`,
 apaths: `// List all paths in a DAG.  Cost: Θ(number of paths · path length), the answer itself can be that large
-static int[][] allPaths(DiGraph G, Vertex s, Vertex t) {
-    ArrayList<int[]> result = new ArrayList<int[]>();  // the finished paths
-    ArrayList<Integer> path = new ArrayList<Integer>();  // the path we are building now
+static List<List<Integer>> allPaths(DiGraph G, Vertex s, Vertex t) {
+    List<List<Integer>> result = new ArrayList<List<Integer>>();  // the finished paths
+    List<Integer> path = new ArrayList<Integer>();  // the path we are building now
     path.add(s.getIndex());
     extend(s, t, path, result);
-    return result.toArray(new int[0][]);
+    return result;
 }
-static void extend(Vertex v, Vertex t, ArrayList<Integer> path, ArrayList<int[]> result) {
+static void extend(Vertex v, Vertex t, List<Integer> path, List<List<Integer>> result) {
     if (v == t) {
-        // Reached t: copy the current path (the list keeps changing, so we need a copy)
-        int[] copy = new int[path.size()];
-        for (int i = 0; i < copy.length; i++) {
-            copy[i] = path.get(i);
-        }
-        result.add(copy);
+        // Reached t: store a COPY of the path (the list keeps changing afterwards)
+        result.add(new ArrayList<Integer>(path));
         return;
     }
     for (Vertex w : v.neighbors()) {

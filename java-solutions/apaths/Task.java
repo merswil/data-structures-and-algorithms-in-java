@@ -9,21 +9,17 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // List all paths in a DAG.  Cost: Θ(number of paths · path length), the answer itself can be that large
-    static int[][] allPaths(DiGraph G, Vertex s, Vertex t) {
-        ArrayList<int[]> result = new ArrayList<int[]>();  // the finished paths
-        ArrayList<Integer> path = new ArrayList<Integer>();  // the path we are building now
+    static List<List<Integer>> allPaths(DiGraph G, Vertex s, Vertex t) {
+        List<List<Integer>> result = new ArrayList<List<Integer>>();  // the finished paths
+        List<Integer> path = new ArrayList<Integer>();  // the path we are building now
         path.add(s.getIndex());
         extend(s, t, path, result);
-        return result.toArray(new int[0][]);
+        return result;
     }
-    static void extend(Vertex v, Vertex t, ArrayList<Integer> path, ArrayList<int[]> result) {
+    static void extend(Vertex v, Vertex t, List<Integer> path, List<List<Integer>> result) {
         if (v == t) {
-            // Reached t: copy the current path (the list keeps changing, so we need a copy)
-            int[] copy = new int[path.size()];
-            for (int i = 0; i < copy.length; i++) {
-                copy[i] = path.get(i);
-            }
-            result.add(copy);
+            // Reached t: store a COPY of the path (the list keeps changing afterwards)
+            result.add(new ArrayList<Integer>(path));
             return;
         }
         for (Vertex w : v.neighbors()) {
@@ -146,20 +142,20 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}}), 0, 3}, new int[][]{{0, 1, 3}, {0, 2, 3}}},
-            {new Object[]{di(new int[][]{{}}), 0, 0}, new int[][]{{0}}},
-            {new Object[]{di(new int[][]{{1}, {}}), 1, 0}, new int[0][]},
-            {new Object[]{di(new int[][]{{4}, {0, 3, 4, 5}, {3, 5}, {}, {3}, {3}}), 2, 1}, new int[0][]},
-            {new Object[]{di(new int[][]{{5}, {4}, {4}, {0, 2, 4, 5}, {}, {}}), 5, 4}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {}, {}}), 1, 2}, new int[0][]},
-            {new Object[]{di(new int[][]{{3}, {3, 6}, {1, 3, 5, 6}, {}, {0}, {0}, {}}), 1, 4}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {2}, {}}), 1, 1}, new int[][]{{1}}},
-            {new Object[]{di(new int[][]{{}, {0, 5}, {0, 4}, {0, 5}, {}, {0}}), 4, 0}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {0}, {}, {}}), 1, 0}, new int[][]{{1, 0}}},
-            {new Object[]{di(new int[][]{{}, {0}}), 0, 1}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {}, {1}, {}}), 2, 0}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {}}), 0, 1}, new int[0][]},
-            {new Object[]{di(new int[][]{{}, {}, {}, {}, {0, 2, 3}}), 2, 2}, new int[][]{{2}}}
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}}), 0, 3}, Arrays.asList(Arrays.asList(0, 1, 3), Arrays.asList(0, 2, 3))},
+            {new Object[]{di(new int[][]{{}}), 0, 0}, Arrays.asList(Arrays.asList(0))},
+            {new Object[]{di(new int[][]{{1}, {}}), 1, 0}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{4}, {0, 3, 4, 5}, {3, 5}, {}, {3}, {3}}), 2, 1}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{5}, {4}, {4}, {0, 2, 4, 5}, {}, {}}), 5, 4}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {}, {}}), 1, 2}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{3}, {3, 6}, {1, 3, 5, 6}, {}, {0}, {0}, {}}), 1, 4}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {2}, {}}), 1, 1}, Arrays.asList(Arrays.asList(1))},
+            {new Object[]{di(new int[][]{{}, {0, 5}, {0, 4}, {0, 5}, {}, {0}}), 4, 0}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {0}, {}, {}}), 1, 0}, Arrays.asList(Arrays.asList(1, 0))},
+            {new Object[]{di(new int[][]{{}, {0}}), 0, 1}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {}, {1}, {}}), 2, 0}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {}}), 0, 1}, new ArrayList<List<Integer>>()},
+            {new Object[]{di(new int[][]{{}, {}, {}, {}, {0, 2, 3}}), 2, 2}, Arrays.asList(Arrays.asList(2))}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

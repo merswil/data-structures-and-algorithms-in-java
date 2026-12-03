@@ -8,6 +8,7 @@ function jLit(v, t) {
   if (t === 'String') return JSON.stringify(v);
   if (t === 'int[]') return 'new int[]{' + v.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}';
   if (t === 'int[][]') return v.length ? 'new int[][]{' + v.map(function (r) { return '{' + r.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}'; }).join(', ') + '}' : 'new int[0][]';
+  if (t === 'List<List<Integer>>') return v.length ? 'Arrays.asList(' + v.map(function (r) { return 'Arrays.asList(' + r.join(', ') + ')'; }).join(', ') + ')' : 'new ArrayList<List<Integer>>()';
   throw new Error('unsupported type ' + t);
 }
 function jRet(ex) { return ex.tra && ex.tra.ret ? ex.tra.ret : ex.ret === 'int[] or String' ? 'Object' : ex.ret; }
