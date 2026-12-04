@@ -11,30 +11,24 @@ public class Task {
     // Perfect matching.  Cost: O(n · e)
     static boolean hasPerfectMatching(Graph G, int n) {
         // vertices 0 .. n-1 are the left side, n .. 2n-1 the right side
-        Vertex[] byIndex = new Vertex[2 * n];
-        for (Vertex v : G.vertices()) {
-            byIndex[v.getIndex()] = v;
-        }
-        // matchOf[r] = left vertex matched to right vertex r, -1 = free
-        int[] matchOf = new int[2 * n];
-        Arrays.fill(matchOf, -1);
-        for (int x = 0; x < n; x++) {
+        // matchOf = the left vertex matched to a right vertex (not in the map = free)
+        Map<Vertex, Vertex> matchOf = new HashMap<>();
+        for (Vertex x : G.vertices()) {
             // a left vertex that cannot be matched: no perfect matching
-            if (!augment(byIndex[x], new boolean[2 * n], matchOf, byIndex)) {
+            if (x.getIndex() < n && !augment(x, new HashSet<Vertex>(), matchOf)) {
                 return false;
             }
         }
         return true;
     }
-    static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
+    static boolean augment(Vertex x, Set<Vertex> seen, Map<Vertex, Vertex> matchOf) {
         for (Vertex y : x.neighbors()) {
-            int yi = y.getIndex();
-            if (seen[yi]) {
+            if (seen.contains(y)) {
                 continue;
             }
-            seen[yi] = true;
-            if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
-                matchOf[yi] = x.getIndex();
+            seen.add(y);
+            if (!matchOf.containsKey(y) || augment(matchOf.get(y), seen, matchOf)) {
+                matchOf.put(y, x);
                 return true;
             }
         }
@@ -107,15 +101,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

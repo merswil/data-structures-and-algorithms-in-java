@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int unionFind(int n, int[][] pairs) {
+    static int unionFind(int n, List<List<Integer>> pairs) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,24 +16,24 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return unionFind((int) a[0], (int[][]) a[1]);
+        return unionFind((int) a[0], (List<List<Integer>>) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{5, new int[][]{{0, 1}, {1, 2}, {3, 4}, {0, 2}}}, 2},
-            {new Object[]{1, new int[0][]}, 1},
-            {new Object[]{6, new int[][]{{2, 2}, {2, 3}, {3, 2}, {0, 4}}}, 4},
-            {new Object[]{7, new int[][]{{5, 6}, {3, 2}, {5, 3}, {1, 5}, {2, 3}, {6, 6}, {1, 6}, {6, 6}, {2, 4}, {6, 0}, {1, 2}}}, 1},
-            {new Object[]{8, new int[][]{{0, 2}, {5, 0}, {2, 5}, {5, 0}, {6, 6}, {1, 5}, {4, 1}, {5, 2}}}, 4},
-            {new Object[]{8, new int[][]{{5, 4}, {4, 1}, {6, 2}, {5, 2}, {1, 7}}}, 3},
-            {new Object[]{10, new int[0][]}, 10},
-            {new Object[]{4, new int[][]{{0, 3}, {0, 1}, {2, 3}, {2, 3}, {3, 0}, {2, 0}, {1, 2}, {3, 2}, {1, 1}, {3, 2}, {0, 3}}}, 1},
-            {new Object[]{3, new int[][]{{2, 2}, {1, 1}, {1, 2}, {1, 0}}}, 1},
-            {new Object[]{2, new int[][]{{1, 1}}}, 2},
-            {new Object[]{9, new int[][]{{7, 7}}}, 9},
-            {new Object[]{7, new int[][]{{5, 1}, {2, 2}, {1, 4}}}, 5},
-            {new Object[]{7, new int[][]{{2, 2}, {2, 5}}}, 6}
+            {new Object[]{5, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(3, 4), Arrays.<Integer>asList(0, 2))}, 2},
+            {new Object[]{1, new ArrayList<List<Integer>>()}, 1},
+            {new Object[]{6, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2, 2), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(3, 2), Arrays.<Integer>asList(0, 4))}, 4},
+            {new Object[]{7, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(5, 6), Arrays.<Integer>asList(3, 2), Arrays.<Integer>asList(5, 3), Arrays.<Integer>asList(1, 5), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(6, 6), Arrays.<Integer>asList(1, 6), Arrays.<Integer>asList(6, 6), Arrays.<Integer>asList(2, 4), Arrays.<Integer>asList(6, 0), Arrays.<Integer>asList(1, 2))}, 1},
+            {new Object[]{8, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2), Arrays.<Integer>asList(5, 0), Arrays.<Integer>asList(2, 5), Arrays.<Integer>asList(5, 0), Arrays.<Integer>asList(6, 6), Arrays.<Integer>asList(1, 5), Arrays.<Integer>asList(4, 1), Arrays.<Integer>asList(5, 2))}, 4},
+            {new Object[]{8, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(5, 4), Arrays.<Integer>asList(4, 1), Arrays.<Integer>asList(6, 2), Arrays.<Integer>asList(5, 2), Arrays.<Integer>asList(1, 7))}, 3},
+            {new Object[]{10, new ArrayList<List<Integer>>()}, 10},
+            {new Object[]{4, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(3, 0), Arrays.<Integer>asList(2, 0), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(3, 2), Arrays.<Integer>asList(1, 1), Arrays.<Integer>asList(3, 2), Arrays.<Integer>asList(0, 3))}, 1},
+            {new Object[]{3, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2, 2), Arrays.<Integer>asList(1, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(1, 0))}, 1},
+            {new Object[]{2, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 1))}, 2},
+            {new Object[]{9, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(7, 7))}, 9},
+            {new Object[]{7, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(5, 1), Arrays.<Integer>asList(2, 2), Arrays.<Integer>asList(1, 4))}, 5},
+            {new Object[]{7, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2, 2), Arrays.<Integer>asList(2, 5))}, 6}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -9,18 +9,18 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Suffix array.  Cost: O(n² log n)
-    static int[] suffixArray(String s) {
-        // indexes of all suffixes
-        Integer[] idx = new Integer[s.length()];
-        for (int i = 0; i < idx.length; i++) {
-            idx[i] = i;
+    static List<Integer> suffixArray(final String s) {
+        // numbers of all suffixes
+        List<Integer> sa = new ArrayList<>();
+        for (int i = 0; i < s.length(); i++) {
+            sa.add(i);
         }
         // order the suffixes alphabetically
-        Arrays.sort(idx, (i, j) -> s.substring(i).compareTo(s.substring(j)));
-        int[] sa = new int[idx.length];
-        for (int i = 0; i < sa.length; i++) {
-            sa[i] = idx[i];
-        }
+        Collections.sort(sa, new Comparator<Integer>() {
+            public int compare(Integer i, Integer j) {
+                return s.substring(i).compareTo(s.substring(j));
+            }
+        });
         return sa;
     }
     // ===== YOUR CODE ENDS HERE =====
@@ -32,20 +32,20 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{"banana"}, new int[]{5, 3, 1, 0, 4, 2}},
-            {new Object[]{"a"}, new int[]{0}},
-            {new Object[]{"aaaa"}, new int[]{3, 2, 1, 0}},
-            {new Object[]{"abracadabra"}, new int[]{10, 7, 0, 3, 5, 8, 1, 4, 6, 9, 2}},
-            {new Object[]{"bacbacabbacc"}, new int[]{6, 4, 1, 9, 3, 0, 8, 7, 11, 5, 2, 10}},
-            {new Object[]{"bcbaaaaaabbb"}, new int[]{3, 4, 5, 6, 7, 8, 11, 2, 10, 9, 0, 1}},
-            {new Object[]{"babaa"}, new int[]{4, 3, 1, 2, 0}},
-            {new Object[]{"aaacacb"}, new int[]{0, 1, 2, 4, 6, 3, 5}},
-            {new Object[]{"aaabcbabaab"}, new int[]{0, 8, 1, 9, 6, 2, 10, 7, 5, 3, 4}},
-            {new Object[]{"baaba"}, new int[]{4, 1, 2, 3, 0}},
-            {new Object[]{"cccaa"}, new int[]{4, 3, 2, 1, 0}},
-            {new Object[]{"cbaabcb"}, new int[]{2, 3, 6, 1, 4, 5, 0}},
-            {new Object[]{"acaa"}, new int[]{3, 2, 0, 1}},
-            {new Object[]{"bb"}, new int[]{1, 0}}
+            {new Object[]{"banana"}, Arrays.<Integer>asList(5, 3, 1, 0, 4, 2)},
+            {new Object[]{"a"}, Arrays.<Integer>asList(0)},
+            {new Object[]{"aaaa"}, Arrays.<Integer>asList(3, 2, 1, 0)},
+            {new Object[]{"abracadabra"}, Arrays.<Integer>asList(10, 7, 0, 3, 5, 8, 1, 4, 6, 9, 2)},
+            {new Object[]{"bacbacabbacc"}, Arrays.<Integer>asList(6, 4, 1, 9, 3, 0, 8, 7, 11, 5, 2, 10)},
+            {new Object[]{"bcbaaaaaabbb"}, Arrays.<Integer>asList(3, 4, 5, 6, 7, 8, 11, 2, 10, 9, 0, 1)},
+            {new Object[]{"babaa"}, Arrays.<Integer>asList(4, 3, 1, 2, 0)},
+            {new Object[]{"aaacacb"}, Arrays.<Integer>asList(0, 1, 2, 4, 6, 3, 5)},
+            {new Object[]{"aaabcbabaab"}, Arrays.<Integer>asList(0, 8, 1, 9, 6, 2, 10, 7, 5, 3, 4)},
+            {new Object[]{"baaba"}, Arrays.<Integer>asList(4, 1, 2, 3, 0)},
+            {new Object[]{"cccaa"}, Arrays.<Integer>asList(4, 3, 2, 1, 0)},
+            {new Object[]{"cbaabcb"}, Arrays.<Integer>asList(2, 3, 6, 1, 4, 5, 0)},
+            {new Object[]{"acaa"}, Arrays.<Integer>asList(3, 2, 0, 1)},
+            {new Object[]{"bb"}, Arrays.<Integer>asList(1, 0)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -9,40 +9,36 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // KMP search.  Cost: O(n + m)
-    static int[] kmpSearch(String text, String pat) {
+    static List<Integer> kmpSearch(String text, String pat) {
         int m = pat.length();
         // prefix function of the pattern
-        int[] f = new int[m];
+        List<Integer> f = new ArrayList<>(Collections.nCopies(m, 0));
         int k = 0;
         for (int i = 1; i < m; i++) {
             while (k > 0 && pat.charAt(i) != pat.charAt(k)) {
-                k = f[k - 1];
+                k = f.get(k - 1);
             }
             if (pat.charAt(i) == pat.charAt(k)) {
                 k++;
             }
-            f[i] = k;
+            f.set(i, k);
         }
-        List<Integer> out = new ArrayList<>();
+        List<Integer> result = new ArrayList<>();
         k = 0;
         for (int i = 0; i < text.length(); i++) {
             while (k > 0 && text.charAt(i) != pat.charAt(k)) {
-                k = f[k - 1];
+                k = f.get(k - 1);
             }
             if (text.charAt(i) == pat.charAt(k)) {
                 k++;
             }
             if (k == m) {
                 // a full match ends at i
-                out.add(i - k + 1);
-                k = f[k - 1];
+                result.add(i - k + 1);
+                k = f.get(k - 1);
             }
         }
-        int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++) {
-            r[i] = out.get(i);
-        }
-        return r;
+        return result;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -53,20 +49,20 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{"abababc", "abab"}, new int[]{0, 2}},
-            {new Object[]{"aaaa", "aa"}, new int[]{0, 1, 2}},
-            {new Object[]{"abc", "d"}, new int[]{}},
-            {new Object[]{"baabbb", "bba"}, new int[]{}},
-            {new Object[]{"aaaabb", "a"}, new int[]{0, 1, 2, 3}},
-            {new Object[]{"abbbabaabaaaba", "aaa"}, new int[]{9}},
-            {new Object[]{"aabbabbabababa", "baa"}, new int[]{}},
-            {new Object[]{"bbab", "a"}, new int[]{2}},
-            {new Object[]{"bbbbbaaaaabbba", "bb"}, new int[]{0, 1, 2, 3, 10, 11}},
-            {new Object[]{"aabaab", "ab"}, new int[]{1, 4}},
-            {new Object[]{"aaabababbaa", "aa"}, new int[]{0, 1, 9}},
-            {new Object[]{"abababaabaab", "b"}, new int[]{1, 3, 5, 8, 11}},
-            {new Object[]{"aababaaabbba", "a"}, new int[]{0, 1, 3, 5, 6, 7, 11}},
-            {new Object[]{"aa", "bb"}, new int[]{}}
+            {new Object[]{"abababc", "abab"}, Arrays.<Integer>asList(0, 2)},
+            {new Object[]{"aaaa", "aa"}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{"abc", "d"}, new ArrayList<Integer>()},
+            {new Object[]{"baabbb", "bba"}, new ArrayList<Integer>()},
+            {new Object[]{"aaaabb", "a"}, Arrays.<Integer>asList(0, 1, 2, 3)},
+            {new Object[]{"abbbabaabaaaba", "aaa"}, Arrays.<Integer>asList(9)},
+            {new Object[]{"aabbabbabababa", "baa"}, new ArrayList<Integer>()},
+            {new Object[]{"bbab", "a"}, Arrays.<Integer>asList(2)},
+            {new Object[]{"bbbbbaaaaabbba", "bb"}, Arrays.<Integer>asList(0, 1, 2, 3, 10, 11)},
+            {new Object[]{"aabaab", "ab"}, Arrays.<Integer>asList(1, 4)},
+            {new Object[]{"aaabababbaa", "aa"}, Arrays.<Integer>asList(0, 1, 9)},
+            {new Object[]{"abababaabaab", "b"}, Arrays.<Integer>asList(1, 3, 5, 8, 11)},
+            {new Object[]{"aababaaabbba", "a"}, Arrays.<Integer>asList(0, 1, 3, 5, 6, 7, 11)},
+            {new Object[]{"aa", "bb"}, new ArrayList<Integer>()}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

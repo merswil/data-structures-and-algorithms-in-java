@@ -9,39 +9,40 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // 0/1 knapsack.  Cost: O(n · cap)
-    static int knapsack(int[] weights, int[] values, int cap) {
-        // best[c] = most value with capacity c
-        int[] best = new int[cap + 1];
-        for (int i = 0; i < weights.length; i++) {
+    static int knapsack(List<Integer> weights, List<Integer> values, int cap) {
+        // best.get(c) = most value with capacity c
+        List<Integer> best = new ArrayList<>(Collections.nCopies(cap + 1, 0));
+        for (int i = 0; i < weights.size(); i++) {
+            int w = weights.get(i);
             // go downwards so each item is used at most once
-            for (int c = cap; c >= weights[i]; c--) {
-                best[c] = Math.max(best[c], best[c - weights[i]] + values[i]);
+            for (int c = cap; c >= w; c--) {
+                best.set(c, Math.max(best.get(c), best.get(c - w) + values.get(i)));
             }
         }
-        return best[cap];
+        return best.get(cap);
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
     static Object run(Object[] a) {
-        return knapsack((int[]) a[0], (int[]) a[1], (int) a[2]);
+        return knapsack((List<Integer>) a[0], (List<Integer>) a[1], (int) a[2]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{new int[]{1, 3, 4, 5}, new int[]{1, 4, 5, 7}, 7}, 9},
-            {new Object[]{new int[]{}, new int[]{}, 5}, 0},
-            {new Object[]{new int[]{5, 6, 7, 7, 5}, new int[]{10, 8, 17, 7, 20}, 9}, 20},
-            {new Object[]{new int[]{7, 6}, new int[]{5, 9}, 16}, 14},
-            {new Object[]{new int[]{3}, new int[]{8}, 5}, 8},
-            {new Object[]{new int[]{5, 8, 5, 7}, new int[]{3, 4, 19, 4}, 15}, 23},
-            {new Object[]{new int[]{6, 3}, new int[]{2, 2}, 13}, 4},
-            {new Object[]{new int[]{5, 7, 5, 5, 1, 7}, new int[]{15, 1, 5, 17, 9, 17}, 20}, 58},
-            {new Object[]{new int[]{8, 4, 6, 4, 7, 2}, new int[]{18, 18, 18, 1, 12, 6}, 4}, 18},
-            {new Object[]{new int[]{2, 3, 3, 4, 1, 7, 5}, new int[]{16, 11, 8, 10, 18, 15, 14}, 9}, 53},
-            {new Object[]{new int[]{3, 3, 3}, new int[]{20, 18, 12}, 12}, 50},
-            {new Object[]{new int[]{8, 7, 8}, new int[]{20, 15, 11}, 1}, 0},
-            {new Object[]{new int[]{2, 2, 8, 8, 3, 8}, new int[]{16, 5, 1, 12, 11, 2}, 6}, 27}
+            {new Object[]{Arrays.<Integer>asList(1, 3, 4, 5), Arrays.<Integer>asList(1, 4, 5, 7), 7}, 9},
+            {new Object[]{new ArrayList<Integer>(), new ArrayList<Integer>(), 5}, 0},
+            {new Object[]{Arrays.<Integer>asList(5, 6, 7, 7, 5), Arrays.<Integer>asList(10, 8, 17, 7, 20), 9}, 20},
+            {new Object[]{Arrays.<Integer>asList(7, 6), Arrays.<Integer>asList(5, 9), 16}, 14},
+            {new Object[]{Arrays.<Integer>asList(3), Arrays.<Integer>asList(8), 5}, 8},
+            {new Object[]{Arrays.<Integer>asList(5, 8, 5, 7), Arrays.<Integer>asList(3, 4, 19, 4), 15}, 23},
+            {new Object[]{Arrays.<Integer>asList(6, 3), Arrays.<Integer>asList(2, 2), 13}, 4},
+            {new Object[]{Arrays.<Integer>asList(5, 7, 5, 5, 1, 7), Arrays.<Integer>asList(15, 1, 5, 17, 9, 17), 20}, 58},
+            {new Object[]{Arrays.<Integer>asList(8, 4, 6, 4, 7, 2), Arrays.<Integer>asList(18, 18, 18, 1, 12, 6), 4}, 18},
+            {new Object[]{Arrays.<Integer>asList(2, 3, 3, 4, 1, 7, 5), Arrays.<Integer>asList(16, 11, 8, 10, 18, 15, 14), 9}, 53},
+            {new Object[]{Arrays.<Integer>asList(3, 3, 3), Arrays.<Integer>asList(20, 18, 12), 12}, 50},
+            {new Object[]{Arrays.<Integer>asList(8, 7, 8), Arrays.<Integer>asList(20, 15, 11), 1}, 0},
+            {new Object[]{Arrays.<Integer>asList(2, 2, 8, 8, 3, 8), Arrays.<Integer>asList(16, 5, 1, 12, 11, 2), 6}, 27}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

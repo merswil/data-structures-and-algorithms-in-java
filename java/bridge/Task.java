@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int[][] findBridges(Graph G) {
+    static List<List<Integer>> findBridges(Graph G) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -126,19 +126,19 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3}, {2}})}, new int[][]{{0, 1}, {1, 2}, {2, 3}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new int[0][]},
-            {new Object[]{un(new int[][]{{1}, {0, 7, 8}, {}, {}, {5, 7}, {4}, {}, {1, 4}, {1}})}, new int[][]{{0, 1}, {1, 7}, {1, 8}, {4, 5}, {4, 7}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0}, {0}, {}, {}})}, new int[][]{{0, 1}, {0, 2}}},
-            {new Object[]{un(new int[][]{{3}, {2}, {1}, {0, 5}, {}, {3}})}, new int[][]{{0, 3}, {1, 2}, {3, 5}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0, 2, 4}, {0, 1}, {}, {1}})}, new int[][]{{1, 4}}},
-            {new Object[]{un(new int[][]{{1, 2, 3, 5}, {0, 4}, {0, 5}, {0}, {1, 5}, {0, 2, 4, 6}, {5}})}, new int[][]{{0, 3}, {5, 6}}},
-            {new Object[]{un(new int[][]{{3}, {}, {3, 6}, {0, 2}, {}, {7}, {2}, {5}})}, new int[][]{{0, 3}, {2, 3}, {2, 6}, {5, 7}}},
-            {new Object[]{un(new int[][]{{1}, {0}, {}})}, new int[][]{{0, 1}}},
-            {new Object[]{un(new int[][]{{}, {4, 6, 7}, {5}, {4}, {1, 3, 6, 8}, {2}, {1, 4}, {1}, {4}})}, new int[][]{{1, 7}, {2, 5}, {3, 4}, {4, 8}}},
-            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3, 4}, {2}, {2}})}, new int[][]{{0, 1}, {1, 2}, {2, 3}, {2, 4}}},
-            {new Object[]{un(new int[][]{{}, {4}, {}, {}, {1}})}, new int[][]{{1, 4}}},
-            {new Object[]{un(new int[][]{{2}, {}, {0}, {}})}, new int[][]{{0, 2}}}
+            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3}, {2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(2, 3))},
+            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new ArrayList<List<Integer>>()},
+            {new Object[]{un(new int[][]{{1}, {0, 7, 8}, {}, {}, {5, 7}, {4}, {}, {1, 4}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 7), Arrays.<Integer>asList(1, 8), Arrays.<Integer>asList(4, 5), Arrays.<Integer>asList(4, 7))},
+            {new Object[]{un(new int[][]{{1, 2}, {0}, {0}, {}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(0, 2))},
+            {new Object[]{un(new int[][]{{3}, {2}, {1}, {0, 5}, {}, {3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(3, 5))},
+            {new Object[]{un(new int[][]{{1, 2}, {0, 2, 4}, {0, 1}, {}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 4))},
+            {new Object[]{un(new int[][]{{1, 2, 3, 5}, {0, 4}, {0, 5}, {0}, {1, 5}, {0, 2, 4, 6}, {5}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(5, 6))},
+            {new Object[]{un(new int[][]{{3}, {}, {3, 6}, {0, 2}, {}, {7}, {2}, {5}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(2, 6), Arrays.<Integer>asList(5, 7))},
+            {new Object[]{un(new int[][]{{1}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1))},
+            {new Object[]{un(new int[][]{{}, {4, 6, 7}, {5}, {4}, {1, 3, 6, 8}, {2}, {1, 4}, {1}, {4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 7), Arrays.<Integer>asList(2, 5), Arrays.<Integer>asList(3, 4), Arrays.<Integer>asList(4, 8))},
+            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3, 4}, {2}, {2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(2, 4))},
+            {new Object[]{un(new int[][]{{}, {4}, {}, {}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 4))},
+            {new Object[]{un(new int[][]{{2}, {}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2))}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

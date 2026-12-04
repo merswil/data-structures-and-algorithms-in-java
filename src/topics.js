@@ -193,6 +193,8 @@ function buildTopics() {
     SUBTABS.forEach(function (st) { var p = document.createElement('div'); p.className = 'panel'; p.setAttribute('data-p', st[0]); s.appendChild(p); panels[st[0]] = p; });
     /* theory */
     t.theory.forEach(function (el) { panels.theory.appendChild(el); });
+    var fbox = factBox(t.key); if (fbox) panels.theory.appendChild(fbox);
+    var dbox = defBox(t.key); if (dbox) { var first = panels.theory.querySelector('.callout, div[data-fig], .tw'); var lead = panels.theory.querySelector('p'); if (lead && lead.nextSibling) panels.theory.insertBefore(dbox, lead.nextSibling); else panels.theory.insertBefore(dbox, panels.theory.firstChild); }
     /* lab */
     t.labs.forEach(function (el) { panels.lab.appendChild(el); });
     /* code, exercises, questions, quiz */
@@ -277,6 +279,38 @@ function buildHome() {
   }
 }
 
+/* definitions box: every term of the topic with its exact definition */
+function defBox(key) {
+  var L = (typeof DEFS !== 'undefined' && DEFS[key]) || null; if (!L) return null;
+  var d = document.createElement('div'); d.className = 'defbox';
+  d.innerHTML = '<div class="deft"><b>Definitions</b><span>' + L.length + ' terms you must be able to state</span></div><dl>' + L.map(function (x) {
+    return '<dt>' + x[0] + '</dt><dd>' + x[1] + (x[2] ? '<div class="defex"><b>Example</b> ' + x[2] + '</div>' : '') + '</dd>';
+  }).join('') + '</dl>';
+  return d;
+}
+/* key facts and formulas */
+function factBox(key) {
+  var L = (typeof FACTS !== 'undefined' && FACTS[key]) || null; if (!L) return null;
+  var d = document.createElement('div'); d.className = 'defbox factbox';
+  d.innerHTML = '<div class="deft"><b>Key facts and formulas</b><span>the rules the exam relies on</span></div><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  return d;
+}
+function buildGlossary() {
+  var host = document.getElementById('glossBox'); if (!host || typeof DEFS === 'undefined') return;
+  var rows = [];
+  TOPICS.forEach(function (t) { (DEFS[t.key] || []).forEach(function (x) { rows.push({ t: t, term: x[0], def: x[1], ex: x[2] }); }); });
+  rows.sort(function (a, b) { return a.term.replace(/<[^>]*>/g, '').toLowerCase() < b.term.replace(/<[^>]*>/g, '').toLowerCase() ? -1 : 1; });
+  host.innerHTML = '<input type="search" id="glossQ" class="glossq" placeholder="Search ' + rows.length + ' definitions (for example: cut, residual, border)"><div id="glossList"></div>';
+  var list = host.querySelector('#glossList');
+  function draw(q) {
+    q = q.toLowerCase(); var n = 0;
+    list.innerHTML = rows.filter(function (r) { return !q || (r.term + ' ' + r.def).toLowerCase().indexOf(q) >= 0; }).map(function (r) {
+      n++; return '<div class="gl"><div class="glt"><b>' + r.term + '</b><a href="#t-' + r.t.key + '">' + r.t.num + ' ' + esc(r.t.title) + '</a></div><div>' + r.def + (r.ex ? ' <i class="defex2">Example: ' + r.ex + '</i>' : '') + '</div></div>';
+    }).join('') || '<p class="small">No definition contains that.</p>';
+  }
+  draw('');
+  host.querySelector('#glossQ').oninput = function () { draw(this.value); };
+}
 function buildCheat() {
   var host = document.getElementById('cheatBox'); if (!host) return;
   var h = '<div class="tw"><table><thead><tr><th>Topic</th><th>Idea in one line</th><th>Cost</th><th>In the exam</th></tr></thead><tbody>';
@@ -290,6 +324,7 @@ function appInit() {
   buildNav();
   buildHome();
   buildCheat();
+  buildGlossary();
   refreshProgress();
 }
 

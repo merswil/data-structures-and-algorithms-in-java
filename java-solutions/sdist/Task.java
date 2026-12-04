@@ -10,44 +10,40 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Shortest path between two vertices.  Cost: O(n² + e)
     static int shortestDistance(DiGraph G, Vertex s, Vertex t) {
-        int n = G.size();
-        int INF = Integer.MAX_VALUE;  // INF = not reached yet
-        int[] dist = new int[n];
-        Arrays.fill(dist, INF);
-        boolean[] done = new boolean[n];  // done[i]: dist[i] is final
-        Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices()) {
-            byIndex[v.getIndex()] = v;
+        Map<Vertex, Integer> dist = distances(G, s);
+        // t is not in the map: it cannot be reached from s
+        if (!dist.containsKey(t)) {
+            return -1;
         }
-        dist[s.getIndex()] = 0;
-        for (int round = 0; round < n; round++) {
-            // Find the unfinished vertex with the smallest distance
-            int u = -1;
-            for (int i = 0; i < n; i++) {
-                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
-                    u = i;
+        return dist.get(t);
+    }
+    // Dijkstra: shortest distance from src to every vertex it can reach
+    static Map<Vertex, Integer> distances(DiGraph G, Vertex src) {
+        // dist holds only the vertices reached so far; done = their distance is final
+        Map<Vertex, Integer> dist = new HashMap<>();
+        Set<Vertex> done = new HashSet<>();
+        dist.put(src, 0);
+        while (true) {
+            // find the unfinished vertex with the smallest distance
+            Vertex u = null;
+            for (Vertex x : dist.keySet()) {
+                if (!done.contains(x) && (u == null || dist.get(x) < dist.get(u))) {
+                    u = x;
                 }
             }
-            if (u == -1) {
-                break;  // the rest cannot be reached
+            if (u == null) {
+                return dist;
             }
-            done[u] = true;  // its distance is final now
-            if (u == t.getIndex()) {
-                break;  // no need to go on once the target is final
-            }
-            // Relax: can we reach the neighbour cheaper through u?
-            for (Edge e : byIndex[u].edges()) {
-                int w = e.getEndPoint().getIndex();
-                int cost = (int) e.getWeight();
-                if (dist[u] + cost < dist[w]) {
-                    dist[w] = dist[u] + cost;
+            done.add(u);
+            // relax: can we reach the neighbour cheaper through u?
+            for (Edge e : u.edges()) {
+                Vertex w = e.getEndPoint();
+                int d = dist.get(u) + (int) e.getWeight();
+                if (!dist.containsKey(w) || d < dist.get(w)) {
+                    dist.put(w, d);
                 }
             }
         }
-        if (dist[t.getIndex()] == INF) {
-            return -1;  // t cannot be reached from s
-        }
-        return dist[t.getIndex()];
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -116,15 +112,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

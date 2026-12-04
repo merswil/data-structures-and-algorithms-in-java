@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int linearSearchCost(int[] arr, int key) {
+    static int linearSearchCost(List<Integer> arr, int key) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,25 +16,25 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return linearSearchCost((int[]) a[0], (int) a[1]);
+        return linearSearchCost((List<Integer>) a[0], (int) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{new int[]{4, 8, 15, 16}, 15}, 3},
-            {new Object[]{new int[]{4, 8, 15, 16}, 99}, 4},
-            {new Object[]{new int[]{}, 1}, 0},
-            {new Object[]{new int[]{7}, 7}, 1},
-            {new Object[]{new int[]{15}, 99}, 1},
-            {new Object[]{new int[]{1, 5, 13, 12}, 13}, 3},
-            {new Object[]{new int[]{12, 3, 19, 18, 16, 18, 15, 2, 11}, 11}, 9},
-            {new Object[]{new int[]{12}, 99}, 1},
-            {new Object[]{new int[]{10, 6, 4, 10, 3, 8, 20, 6, 9}, 99}, 9},
-            {new Object[]{new int[]{2, 10, 9, 15, 10, 7, 1, 7}, 99}, 8},
-            {new Object[]{new int[]{14, 4, 12, 17, 6, 11, 8, 2, 14, 20}, 99}, 10},
-            {new Object[]{new int[]{14, 15, 14, 9}, 14}, 1},
-            {new Object[]{new int[]{6, 5, 5, 14, 19}, 99}, 5},
-            {new Object[]{new int[]{5, 15, 18, 3, 5, 5, 6, 20}, 5}, 1}
+            {new Object[]{Arrays.<Integer>asList(4, 8, 15, 16), 15}, 3},
+            {new Object[]{Arrays.<Integer>asList(4, 8, 15, 16), 99}, 4},
+            {new Object[]{new ArrayList<Integer>(), 1}, 0},
+            {new Object[]{Arrays.<Integer>asList(7), 7}, 1},
+            {new Object[]{Arrays.<Integer>asList(15), 99}, 1},
+            {new Object[]{Arrays.<Integer>asList(1, 5, 13, 12), 13}, 3},
+            {new Object[]{Arrays.<Integer>asList(12, 3, 19, 18, 16, 18, 15, 2, 11), 11}, 9},
+            {new Object[]{Arrays.<Integer>asList(12), 99}, 1},
+            {new Object[]{Arrays.<Integer>asList(10, 6, 4, 10, 3, 8, 20, 6, 9), 99}, 9},
+            {new Object[]{Arrays.<Integer>asList(2, 10, 9, 15, 10, 7, 1, 7), 99}, 8},
+            {new Object[]{Arrays.<Integer>asList(14, 4, 12, 17, 6, 11, 8, 2, 14, 20), 99}, 10},
+            {new Object[]{Arrays.<Integer>asList(14, 15, 14, 9), 14}, 1},
+            {new Object[]{Arrays.<Integer>asList(6, 5, 5, 14, 19), 99}, 5},
+            {new Object[]{Arrays.<Integer>asList(5, 15, 18, 3, 5, 5, 6, 20), 5}, 1}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

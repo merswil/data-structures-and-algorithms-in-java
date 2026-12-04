@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int maxSubarray(int[] arr) {
+    static int maxSubarray(List<Integer> arr) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,24 +16,24 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return maxSubarray((int[]) a[0]);
+        return maxSubarray((List<Integer>) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{new int[]{-2, 1, -3, 4, -1, 2, 1, -5, 4}}, 6},
-            {new Object[]{new int[]{-3}}, -3},
-            {new Object[]{new int[]{-3, -1, -2}}, -1},
-            {new Object[]{new int[]{-2, -1, 3, -9}}, 3},
-            {new Object[]{new int[]{6, -9}}, 6},
-            {new Object[]{new int[]{7, 1, 9}}, 17},
-            {new Object[]{new int[]{-2, -4, 8, 9, -4, -6, -8, -6, 8, -3}}, 17},
-            {new Object[]{new int[]{-6, 8, -6, -6, 6, -6, -1, -9}}, 8},
-            {new Object[]{new int[]{-1, 1, 0, -6, -6, 5, 5, -3}}, 10},
-            {new Object[]{new int[]{-2, 1, 3, 9, -2, -3, 7, -8, 0, 4, -9, -2}}, 15},
-            {new Object[]{new int[]{0, 5, 1, -4, 6, 5, 7, 2, -9, 2, -8, -8}}, 22},
-            {new Object[]{new int[]{-6, -9}}, -6},
-            {new Object[]{new int[]{8, 6, 1, -4, 5, 7, -7, 7}}, 23}
+            {new Object[]{Arrays.<Integer>asList(-2, 1, -3, 4, -1, 2, 1, -5, 4)}, 6},
+            {new Object[]{Arrays.<Integer>asList(-3)}, -3},
+            {new Object[]{Arrays.<Integer>asList(-3, -1, -2)}, -1},
+            {new Object[]{Arrays.<Integer>asList(-2, -1, 3, -9)}, 3},
+            {new Object[]{Arrays.<Integer>asList(6, -9)}, 6},
+            {new Object[]{Arrays.<Integer>asList(7, 1, 9)}, 17},
+            {new Object[]{Arrays.<Integer>asList(-2, -4, 8, 9, -4, -6, -8, -6, 8, -3)}, 17},
+            {new Object[]{Arrays.<Integer>asList(-6, 8, -6, -6, 6, -6, -1, -9)}, 8},
+            {new Object[]{Arrays.<Integer>asList(-1, 1, 0, -6, -6, 5, 5, -3)}, 10},
+            {new Object[]{Arrays.<Integer>asList(-2, 1, 3, 9, -2, -3, 7, -8, 0, 4, -9, -2)}, 15},
+            {new Object[]{Arrays.<Integer>asList(0, 5, 1, -4, 6, 5, 7, 2, -9, 2, -8, -8)}, 22},
+            {new Object[]{Arrays.<Integer>asList(-6, -9)}, -6},
+            {new Object[]{Arrays.<Integer>asList(8, 6, 1, -4, 5, 7, -7, 7)}, 23}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

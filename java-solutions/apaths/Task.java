@@ -95,15 +95,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -142,20 +142,20 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}}), 0, 3}, Arrays.asList(Arrays.asList(0, 1, 3), Arrays.asList(0, 2, 3))},
-            {new Object[]{di(new int[][]{{}}), 0, 0}, Arrays.asList(Arrays.asList(0))},
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}}), 0, 3}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 3), Arrays.<Integer>asList(0, 2, 3))},
+            {new Object[]{di(new int[][]{{}}), 0, 0}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0))},
             {new Object[]{di(new int[][]{{1}, {}}), 1, 0}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{4}, {0, 3, 4, 5}, {3, 5}, {}, {3}, {3}}), 2, 1}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{5}, {4}, {4}, {0, 2, 4, 5}, {}, {}}), 5, 4}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{}, {}, {}}), 1, 2}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{3}, {3, 6}, {1, 3, 5, 6}, {}, {0}, {0}, {}}), 1, 4}, new ArrayList<List<Integer>>()},
-            {new Object[]{di(new int[][]{{}, {2}, {}}), 1, 1}, Arrays.asList(Arrays.asList(1))},
+            {new Object[]{di(new int[][]{{}, {2}, {}}), 1, 1}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1))},
             {new Object[]{di(new int[][]{{}, {0, 5}, {0, 4}, {0, 5}, {}, {0}}), 4, 0}, new ArrayList<List<Integer>>()},
-            {new Object[]{di(new int[][]{{}, {0}, {}, {}}), 1, 0}, Arrays.asList(Arrays.asList(1, 0))},
+            {new Object[]{di(new int[][]{{}, {0}, {}, {}}), 1, 0}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 0))},
             {new Object[]{di(new int[][]{{}, {0}}), 0, 1}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{}, {}, {1}, {}}), 2, 0}, new ArrayList<List<Integer>>()},
             {new Object[]{di(new int[][]{{}, {}}), 0, 1}, new ArrayList<List<Integer>>()},
-            {new Object[]{di(new int[][]{{}, {}, {}, {}, {0, 2, 3}}), 2, 2}, Arrays.asList(Arrays.asList(2))}
+            {new Object[]{di(new int[][]{{}, {}, {}, {}, {0, 2, 3}}), 2, 2}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2))}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

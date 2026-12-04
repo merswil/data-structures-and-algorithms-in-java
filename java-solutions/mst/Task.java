@@ -10,7 +10,6 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Kruskal: weight of a minimum spanning tree.  Cost: O(e log e)
     static int mstWeight(Graph G) {
-        int n = G.size();
         List<Edge> edges = new ArrayList<>();
         for (Edge e : G.edges()) {
             edges.add(e);
@@ -21,35 +20,35 @@ public class Task {
                 return Float.compare(a.getWeight(), b.getWeight());
             }
         });
-        // union-find: parent[x] leads to the representative of the component of x
-        int[] parent = new int[n];
-        for (int i = 0; i < n; i++) {
-            parent[i] = i;
+        // union-find: parent leads to the representative of the component of a vertex
+        Map<Vertex, Vertex> parent = new HashMap<>();
+        for (Vertex v : G.vertices()) {
+            parent.put(v, v);
         }
         int total = 0;
         int used = 0;
         for (Edge e : edges) {
             // component representatives of the two ends
-            int a = find(parent, e.getStartPoint().getIndex());
-            int b = find(parent, e.getEndPoint().getIndex());
+            Vertex a = find(parent, e.getStartPoint());
+            Vertex b = find(parent, e.getEndPoint());
             // different components: the edge joins them, so take it
             if (a != b) {
-                parent[a] = b;
+                parent.put(a, b);
                 total += (int) e.getWeight();
                 used++;
             }
         }
         // a spanning tree has n - 1 edges; fewer means the graph is not connected
-        if (used == n - 1) {
+        if (used == G.size() - 1) {
             return total;
         }
         return -1;
     }
     // follows parents to the representative; the shortcut keeps the paths short
-    static int find(int[] parent, int x) {
-        while (parent[x] != x) {
-            parent[x] = parent[parent[x]];
-            x = parent[x];
+    static Vertex find(Map<Vertex, Vertex> parent, Vertex x) {
+        while (parent.get(x) != x) {
+            parent.put(x, parent.get(parent.get(x)));
+            x = parent.get(x);
         }
         return x;
     }
@@ -120,15 +119,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

@@ -9,45 +9,46 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Topological order (smallest first).  Cost: O(n² + e)
-    static int[] topoOrder(DiGraph G) {
-        int n = G.size();
-        // indeg[i] = number of edges coming into vertex i
-        int[] indeg = new int[n];
-        for (Edge e : G.edges()) {
-            indeg[e.getEndPoint().getIndex()]++;
-        }
-        // find a vertex by its number
-        Vertex[] byIndex = new Vertex[n];
+    static List<Integer> topoOrder(DiGraph G) {
+        // indeg = number of edges coming into each vertex
+        Map<Vertex, Integer> indeg = new HashMap<>();
         for (Vertex v : G.vertices()) {
-            byIndex[v.getIndex()] = v;
+            indeg.put(v, 0);
         }
-        // vertices with no unprocessed incoming edge, smallest number first
-        TreeSet<Integer> ready = new TreeSet<>();  // smallest number first
-        for (int i = 0; i < n; i++) {
-            if (indeg[i] == 0) {
-                ready.add(i);
+        for (Edge e : G.edges()) {
+            indeg.put(e.getEndPoint(), indeg.get(e.getEndPoint()) + 1);
+        }
+        // ready = vertices with no unprocessed incoming edge
+        List<Vertex> ready = new ArrayList<>();
+        for (Vertex v : G.vertices()) {
+            if (indeg.get(v) == 0) {
+                ready.add(v);
             }
         }
-        int[] order = new int[n];
-        int k = 0;
+        List<Integer> order = new ArrayList<>();
         while (!ready.isEmpty()) {
-            // take the smallest ready vertex and place it next in the order
-            int u = ready.pollFirst();
-            order[k] = u;
-            k++;
+            // take the ready vertex with the smallest number
+            Vertex u = ready.get(0);
+            for (Vertex x : ready) {
+                if (x.getIndex() < u.getIndex()) {
+                    u = x;
+                }
+            }
+            ready.remove(u);
+            order.add(u.getIndex());
             // removing u removes its outgoing edges, so its neighbours may become ready
-            for (Vertex w : byIndex[u].neighbors()) {
-                indeg[w.getIndex()]--;
-                if (indeg[w.getIndex()] == 0) {
-                    ready.add(w.getIndex());
+            for (Vertex w : u.neighbors()) {
+                indeg.put(w, indeg.get(w) - 1);
+                if (indeg.get(w) == 0) {
+                    ready.add(w);
                 }
             }
         }
         // if some vertices never became ready, there is a cycle
-        if (k == n) {
+        if (order.size() == G.size()) {
             return order;
         }
-        return new int[0];  // a cycle leaves vertices unprocessed
+        return new ArrayList<Integer>();
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -116,15 +117,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -163,21 +164,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}})}, new int[]{0, 1, 2, 3}},
-            {new Object[]{di(new int[][]{{1}, {0}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{}, {}, {}})}, new int[]{0, 1, 2}},
-            {new Object[]{di(new int[][]{{2}, {2}, {3}, {}})}, new int[]{0, 1, 2, 3}},
-            {new Object[]{di(new int[][]{{}, {}, {}, {0, 5}, {}, {0}})}, new int[]{1, 2, 3, 4, 5, 0}},
-            {new Object[]{di(new int[][]{{2}, {}, {}, {4}, {}, {0}, {4}})}, new int[]{1, 3, 5, 0, 2, 6, 4}},
-            {new Object[]{di(new int[][]{{}, {2, 4, 5}, {}, {0}, {}, {}})}, new int[]{1, 2, 3, 0, 4, 5}},
-            {new Object[]{di(new int[][]{{}, {4, 7}, {0, 6, 7}, {1, 2}, {5, 7}, {8}, {0}, {}, {}})}, new int[]{3, 1, 2, 4, 5, 6, 0, 7, 8}},
-            {new Object[]{di(new int[][]{{}, {0, 2, 3}, {0}, {}, {3}, {3}})}, new int[]{1, 2, 0, 4, 5, 3}},
-            {new Object[]{di(new int[][]{{}, {}, {}, {}, {2}, {2}, {0, 3}})}, new int[]{1, 4, 5, 2, 6, 0, 3}},
-            {new Object[]{di(new int[][]{{}, {2, 3}, {4}, {}, {}, {}})}, new int[]{0, 1, 2, 3, 4, 5}},
-            {new Object[]{di(new int[][]{{}, {4}, {}, {2}, {5}, {}, {3, 5}, {4}, {0, 1, 6}})}, new int[]{7, 8, 0, 1, 4, 6, 3, 2, 5}},
-            {new Object[]{di(new int[][]{{1, 2, 3}, {0, 3}, {}, {}, {1}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{2, 5}, {0, 3}, {3}, {}, {0}, {0, 3}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{}, {}, {1, 3}, {}})}, new int[]{0, 2, 1, 3}}
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3)},
+            {new Object[]{di(new int[][]{{1}, {0}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{}, {}, {}})}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{di(new int[][]{{2}, {2}, {3}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3)},
+            {new Object[]{di(new int[][]{{}, {}, {}, {0, 5}, {}, {0}})}, Arrays.<Integer>asList(1, 2, 3, 4, 5, 0)},
+            {new Object[]{di(new int[][]{{2}, {}, {}, {4}, {}, {0}, {4}})}, Arrays.<Integer>asList(1, 3, 5, 0, 2, 6, 4)},
+            {new Object[]{di(new int[][]{{}, {2, 4, 5}, {}, {0}, {}, {}})}, Arrays.<Integer>asList(1, 2, 3, 0, 4, 5)},
+            {new Object[]{di(new int[][]{{}, {4, 7}, {0, 6, 7}, {1, 2}, {5, 7}, {8}, {0}, {}, {}})}, Arrays.<Integer>asList(3, 1, 2, 4, 5, 6, 0, 7, 8)},
+            {new Object[]{di(new int[][]{{}, {0, 2, 3}, {0}, {}, {3}, {3}})}, Arrays.<Integer>asList(1, 2, 0, 4, 5, 3)},
+            {new Object[]{di(new int[][]{{}, {}, {}, {}, {2}, {2}, {0, 3}})}, Arrays.<Integer>asList(1, 4, 5, 2, 6, 0, 3)},
+            {new Object[]{di(new int[][]{{}, {2, 3}, {4}, {}, {}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3, 4, 5)},
+            {new Object[]{di(new int[][]{{}, {4}, {}, {2}, {5}, {}, {3, 5}, {4}, {0, 1, 6}})}, Arrays.<Integer>asList(7, 8, 0, 1, 4, 6, 3, 2, 5)},
+            {new Object[]{di(new int[][]{{1, 2, 3}, {0, 3}, {}, {}, {1}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{2, 5}, {0, 3}, {3}, {}, {0}, {0, 3}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{}, {}, {1, 3}, {}})}, Arrays.<Integer>asList(0, 2, 1, 3)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

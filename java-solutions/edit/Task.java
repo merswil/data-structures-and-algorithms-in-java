@@ -10,15 +10,18 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Edit distance.  Cost: O(n · m)
     static int editDistance(String a, String b) {
-        // d[i][j] = edit distance between the first i characters of a and the first j of b
-        int[][] d = new int[a.length() + 1][b.length() + 1];
+        // d.get(i).get(j) = edit distance between the first i characters of a and the first j of b
+        List<List<Integer>> d = new ArrayList<>();
+        for (int i = 0; i <= a.length(); i++) {
+            d.add(new ArrayList<Integer>(Collections.nCopies(b.length() + 1, 0)));
+        }
         for (int i = 0; i <= a.length(); i++) {
             // turning i characters into nothing: i deletions
-            d[i][0] = i;
+            d.get(i).set(0, i);
         }
         for (int j = 0; j <= b.length(); j++) {
             // nothing into j characters: j insertions
-            d[0][j] = j;
+            d.get(0).set(j, j);
         }
         for (int i = 1; i <= a.length(); i++) {
             for (int j = 1; j <= b.length(); j++) {
@@ -28,10 +31,13 @@ public class Task {
                     same = 0;
                 }
                 // delete, insert or replace, whichever is cheapest
-                d[i][j] = Math.min(Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + same);
+                int delete = d.get(i - 1).get(j) + 1;
+                int insert = d.get(i).get(j - 1) + 1;
+                int replace = d.get(i - 1).get(j - 1) + same;
+                d.get(i).set(j, Math.min(Math.min(delete, insert), replace));
             }
         }
-        return d[a.length()][b.length()];
+        return d.get(a.length()).get(b.length());
     }
     // ===== YOUR CODE ENDS HERE =====
 

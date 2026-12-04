@@ -10,38 +10,43 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Is the graph 2-connected.  Cost: O(n · (n + e))
     static boolean isBiconnected(Graph G) {
-        int n = G.size();
-        if (n < 3) {
+        if (G.size() < 3) {
             return false;
         }
-        Vertex[] byIndex = new Vertex[n];
-        for (Vertex v : G.vertices()) {
-            byIndex[v.getIndex()] = v;
+        // first plain connectivity (nothing removed) ...
+        if (!connectedWithout(G, null)) {
+            return false;
         }
-        // remove each vertex in turn (skip = -1: remove none)
-        for (int skip = -1; skip < n; skip++) {  // skip = -1: plain connectivity
-            for (Vertex v : G.vertices()) {
-                v.setColor(Graph.WHITE);
-            }
-            if (skip >= 0) {
-                byIndex[skip].setColor(Graph.BLACK);  // pretend this vertex is removed
-            }
-            int first = 0;
-            if (skip == 0) {
-                first = 1;
-            }
-            Vertex start = byIndex[first];
-            int count = reach(start);
-            // all remaining vertices must be reached
-            int expected = n - 1;
-            if (skip == -1) {
-                expected = n;
-            }
-            if (count != expected) {
+        // ... then connectivity after removing each vertex in turn
+        for (Vertex x : G.vertices()) {
+            if (!connectedWithout(G, x)) {
                 return false;
             }
         }
         return true;
+    }
+    // is the graph still connected when the vertex removed is taken away (null = nothing removed)?
+    static boolean connectedWithout(Graph G, Vertex removed) {
+        for (Vertex v : G.vertices()) {
+            v.setColor(Graph.WHITE);
+        }
+        int expected = G.size();
+        Vertex start = G.firstVertex();
+        if (removed != null) {
+            removed.setColor(Graph.BLACK);  // pretend this vertex is removed: no search enters it
+            expected = G.size() - 1;
+            // do not start the search in the removed vertex
+            if (start == removed) {
+                for (Vertex v : G.vertices()) {
+                    if (v != removed) {
+                        start = v;
+                        break;
+                    }
+                }
+            }
+        }
+        // all remaining vertices must be reached
+        return reach(start) == expected;
     }
     static int reach(Vertex v) {
         v.setColor(Graph.BLACK);
@@ -120,15 +125,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

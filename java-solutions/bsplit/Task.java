@@ -9,7 +9,7 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Count the splits during B-tree insertions.  Cost: O(log n)
-    static int btreeSplits(int t, int[] keys) {
+    static int btreeSplits(int t, List<Integer> keys) {
         Node root = new Node();
         int splits = 0;
         // insert the keys one by one
@@ -71,23 +71,23 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return btreeSplits((int) a[0], (int[]) a[1]);
+        return btreeSplits((int) a[0], (List<Integer>) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{2, new int[]{5, 8, 11, 3, 14, 20}}, 2},
-            {new Object[]{2, new int[]{1}}, 0},
-            {new Object[]{3, new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}, 2},
-            {new Object[]{3, new int[]{16, 5, 60, 26}}, 0},
-            {new Object[]{2, new int[]{23, 60}}, 0},
-            {new Object[]{3, new int[]{27, 7, 21, 13, 28, 2, 15, 16, 55, 46, 8, 12, 48, 9}}, 4},
-            {new Object[]{3, new int[]{42, 28, 33, 13, 27, 29, 55}}, 1},
-            {new Object[]{2, new int[]{60, 32, 36, 35, 8, 11, 24, 27, 7, 39, 9}}, 5},
-            {new Object[]{2, new int[]{5, 10, 16, 20, 31, 58, 12, 55, 29, 46}}, 5},
-            {new Object[]{3, new int[]{28, 57}}, 0},
-            {new Object[]{3, new int[]{1, 54, 59, 49}}, 0},
-            {new Object[]{3, new int[]{59, 12, 7, 35, 42, 60, 47, 36, 55, 17, 4, 37}}, 2}
+            {new Object[]{2, Arrays.<Integer>asList(5, 8, 11, 3, 14, 20)}, 2},
+            {new Object[]{2, Arrays.<Integer>asList(1)}, 0},
+            {new Object[]{3, Arrays.<Integer>asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)}, 2},
+            {new Object[]{3, Arrays.<Integer>asList(16, 5, 60, 26)}, 0},
+            {new Object[]{2, Arrays.<Integer>asList(23, 60)}, 0},
+            {new Object[]{3, Arrays.<Integer>asList(27, 7, 21, 13, 28, 2, 15, 16, 55, 46, 8, 12, 48, 9)}, 4},
+            {new Object[]{3, Arrays.<Integer>asList(42, 28, 33, 13, 27, 29, 55)}, 1},
+            {new Object[]{2, Arrays.<Integer>asList(60, 32, 36, 35, 8, 11, 24, 27, 7, 39, 9)}, 5},
+            {new Object[]{2, Arrays.<Integer>asList(5, 10, 16, 20, 31, 58, 12, 55, 29, 46)}, 5},
+            {new Object[]{3, Arrays.<Integer>asList(28, 57)}, 0},
+            {new Object[]{3, Arrays.<Integer>asList(1, 54, 59, 49)}, 0},
+            {new Object[]{3, Arrays.<Integer>asList(59, 12, 7, 35, 42, 60, 47, 36, 55, 17, 4, 37)}, 2}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

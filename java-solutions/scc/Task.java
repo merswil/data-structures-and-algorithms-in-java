@@ -22,14 +22,15 @@ public class Task {
         }
         // PASS 2: depth-first search on the REVERSED graph, starting from the vertex that finished last
         DiGraph R = reverseGraph(G);
-        Vertex[] inR = new Vertex[G.size()];  // inR[i] = vertex number i of R
+        // inR.get(i) = vertex number i of R
+        Map<Integer, Vertex> inR = new HashMap<>();
         for (Vertex v : R.vertices()) {
-            inR[v.getIndex()] = v;
+            inR.put(v.getIndex(), v);
             v.setColor(DiGraph.WHITE);
         }
         int count = 0;
         for (int i = order.size() - 1; i >= 0; i--) {
-            Vertex v = inR[order.get(i).getIndex()];
+            Vertex v = inR.get(order.get(i).getIndex());
             if (v.getColor() == DiGraph.WHITE) {
                 count++;  // an unvisited vertex starts a new component
                 mark(v);  // everything this search reaches belongs to that component
@@ -56,14 +57,15 @@ public class Task {
     }
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
-        Vertex[] copy = new Vertex[G.size()];
+        Map<Vertex, Vertex> copy = new HashMap<>();
         for (Vertex v : G.vertices()) {
-            copy[v.getIndex()] = R.addVertex(v.getLabel());
-            copy[v.getIndex()].setIndex(v.getIndex());
+            Vertex c = R.addVertex(v.getLabel());
+            c.setIndex(v.getIndex());
+            copy.put(v, c);
         }
         for (Edge e : G.edges()) {
-            Vertex u = copy[e.getStartPoint().getIndex()];
-            Vertex w = copy[e.getEndPoint().getIndex()];
+            Vertex u = copy.get(e.getStartPoint());
+            Vertex w = copy.get(e.getEndPoint());
             w.addEdge(u);  // the edge turned around
         }
         return R;
@@ -135,15 +137,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

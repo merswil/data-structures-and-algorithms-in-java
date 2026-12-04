@@ -9,62 +9,49 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Articulation points.  Cost: O(n + e)
-    static int[] articulationPoints(Graph G) {
-        int n = G.size();
-        // num = order of discovery (0 = not found yet), low = the earliest discovery number reachable from the subtree without using the parent edge
-        int[] num = new int[n];
-        int[] low = new int[n];
-        int[] clock = new int[1];
-        boolean[] isAp = new boolean[n];
+    static List<Integer> articulationPoints(Graph G) {
+        // num = order of discovery (a vertex not in the map is not found yet)
+        Map<Vertex, Integer> num = new HashMap<>();
+        // low = the earliest discovery number reachable from the subtree without using the parent edge
+        Map<Vertex, Integer> low = new HashMap<>();
+        // TreeSet keeps the numbers sorted
+        Set<Integer> result = new TreeSet<>();
         // search from every unvisited vertex
         for (Vertex v : G.vertices()) {
-            if (num[v.getIndex()] == 0) {
-                dfs(v, null, num, low, clock, isAp);
+            if (!num.containsKey(v)) {
+                dfs(v, null, num, low, result);
             }
         }
-        List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            if (isAp[i]) {
-                out.add(i);
-            }
-        }
-        int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++) {
-            r[i] = out.get(i);
-        }
-        return r;
+        return new ArrayList<Integer>(result);
     }
-    static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, boolean[] isAp) {
-        // vi = index of v
-        int vi = v.getIndex();
+    static void dfs(Vertex v, Vertex parent, Map<Vertex, Integer> num, Map<Vertex, Integer> low, Set<Integer> result) {
         int children = 0;
-        clock[0]++;
-        num[vi] = clock[0];
-        low[vi] = clock[0];
+        // v is discovered now: its number is the count of vertices found so far + 1
+        num.put(v, num.size() + 1);
+        low.put(v, num.get(v));
         for (Vertex w : v.neighbors()) {
-            int wi = w.getIndex();
             // do not walk back along the edge we came from
             if (w == parent) {
                 continue;
             }
-            // w is new: it becomes a child of v in the search tree
-            if (num[wi] == 0) {
+            if (!num.containsKey(w)) {
+                // w is new: it becomes a child of v in the search tree
                 children++;
-                dfs(w, v, num, low, clock, isAp);
-                // a child that can reach higher up lowers low[v]
-                low[vi] = Math.min(low[vi], low[wi]);
+                dfs(w, v, num, low, result);
+                // a child that can reach higher up lowers low of v
+                low.put(v, Math.min(low.get(v), low.get(w)));
                 // the subtree of w cannot get around v: v is an articulation point
-                if (parent != null && low[wi] >= num[vi]) {
-                    isAp[vi] = true;
+                if (parent != null && low.get(w) >= num.get(v)) {
+                    result.add(v.getIndex());
                 }
             } else {
                 // back edge to an already found vertex
-                low[vi] = Math.min(low[vi], num[wi]);
+                low.put(v, Math.min(low.get(v), num.get(w)));
             }
         }
         // the root is an articulation point only with two or more children
         if (parent == null && children > 1) {
-            isAp[vi] = true;
+            result.add(v.getIndex());
         }
     }
     // ===== YOUR CODE ENDS HERE =====
@@ -134,15 +121,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -181,22 +168,22 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{un(new int[][]{{1}, {0, 2}, {1}})}, new int[]{1}},
-            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{1, 2, 3}, {0}, {0}, {0}})}, new int[]{0}},
-            {new Object[]{un(new int[][]{{}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{}, {}, {}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{1}, {0}, {3}, {2}, {}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{1, 3}, {0}, {3, 4}, {0, 2}, {2}, {}})}, new int[]{0, 2, 3}},
-            {new Object[]{un(new int[][]{{}, {}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{3}, {}, {4}, {0, 5}, {2}, {3}})}, new int[]{3}},
-            {new Object[]{un(new int[][]{{6}, {3}, {4, 6}, {1, 7}, {2, 6}, {6}, {0, 2, 4, 5, 8}, {3}, {6}})}, new int[]{3, 6}},
-            {new Object[]{un(new int[][]{{}, {2, 4}, {1, 4}, {}, {1, 2}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{4}, {3, 6}, {3}, {1, 2, 7}, {0, 6}, {7}, {1, 4}, {3, 5}})}, new int[]{1, 3, 4, 6, 7}},
-            {new Object[]{un(new int[][]{{1, 8}, {0}, {7}, {6}, {6}, {}, {3, 4}, {2}, {0}})}, new int[]{0, 6}},
-            {new Object[]{un(new int[][]{{}, {4, 5}, {4, 5}, {4, 5, 6}, {1, 2, 3}, {1, 2, 3, 6}, {3, 5}})}, new int[]{}},
-            {new Object[]{un(new int[][]{{}, {2, 5}, {1, 3, 5, 7}, {2, 4, 6}, {3, 7}, {1, 2, 8}, {3}, {2, 4}, {5}})}, new int[]{2, 3, 5}},
-            {new Object[]{un(new int[][]{{}, {}, {}, {}})}, new int[]{}}
+            {new Object[]{un(new int[][]{{1}, {0, 2}, {1}})}, Arrays.<Integer>asList(1)},
+            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{1, 2, 3}, {0}, {0}, {0}})}, Arrays.<Integer>asList(0)},
+            {new Object[]{un(new int[][]{{}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{}, {}, {}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{1}, {0}, {3}, {2}, {}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{1, 3}, {0}, {3, 4}, {0, 2}, {2}, {}})}, Arrays.<Integer>asList(0, 2, 3)},
+            {new Object[]{un(new int[][]{{}, {}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{3}, {}, {4}, {0, 5}, {2}, {3}})}, Arrays.<Integer>asList(3)},
+            {new Object[]{un(new int[][]{{6}, {3}, {4, 6}, {1, 7}, {2, 6}, {6}, {0, 2, 4, 5, 8}, {3}, {6}})}, Arrays.<Integer>asList(3, 6)},
+            {new Object[]{un(new int[][]{{}, {2, 4}, {1, 4}, {}, {1, 2}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{4}, {3, 6}, {3}, {1, 2, 7}, {0, 6}, {7}, {1, 4}, {3, 5}})}, Arrays.<Integer>asList(1, 3, 4, 6, 7)},
+            {new Object[]{un(new int[][]{{1, 8}, {0}, {7}, {6}, {6}, {}, {3, 4}, {2}, {0}})}, Arrays.<Integer>asList(0, 6)},
+            {new Object[]{un(new int[][]{{}, {4, 5}, {4, 5}, {4, 5, 6}, {1, 2, 3}, {1, 2, 3, 6}, {3, 5}})}, new ArrayList<Integer>()},
+            {new Object[]{un(new int[][]{{}, {2, 5}, {1, 3, 5, 7}, {2, 4, 6}, {3, 7}, {1, 2, 8}, {3}, {2, 4}, {5}})}, Arrays.<Integer>asList(2, 3, 5)},
+            {new Object[]{un(new int[][]{{}, {}, {}, {}})}, new ArrayList<Integer>()}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

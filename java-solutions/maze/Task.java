@@ -9,61 +9,61 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Shortest way through a maze.  Cost: O(R · C)
-    static int mazeSteps(String[] grid) {
-        int R = grid.length;
-        int C = grid[0].length();
-        if (grid[0].charAt(0) == '#' || grid[R - 1].charAt(C - 1) == '#') {
+    static int mazeSteps(List<String> grid) {
+        int R = grid.size();
+        int C = grid.get(0).length();
+        if (grid.get(0).charAt(0) == '#' || grid.get(R - 1).charAt(C - 1) == '#') {
             return -1;
         }
-        // dist = steps from the start, -1 = not reached yet
-        int[][] dist = new int[R][C];
-        for (int[] row : dist) {
-            Arrays.fill(row, -1);
-        }
-        dist[0][0] = 0;
-        ArrayDeque<int[]> q = new ArrayDeque<>();
-        q.add(new int[] {0, 0});
+        // the cell in row r and column c has the number r * C + c
+        // dist.get(cell) = steps from the start, -1 = not reached yet
+        List<Integer> dist = new ArrayList<>(Collections.nCopies(R * C, -1));
+        dist.set(0, 0);
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        q.add(0);
         // the four directions: down, up, right, left
-        int[] dr = {1, -1, 0, 0};
-        int[] dc = {0, 0, 1, -1};
+        List<Integer> dr = Arrays.asList(1, -1, 0, 0);
+        List<Integer> dc = Arrays.asList(0, 0, 1, -1);
         while (!q.isEmpty()) {
-            int[] cur = q.remove();
+            int cur = q.remove();
+            int r = cur / C;
+            int c = cur % C;
             for (int d = 0; d < 4; d++) {
-                int nr = cur[0] + dr[d];
-                int nc = cur[1] + dc[d];
+                int nr = r + dr.get(d);
+                int nc = c + dc.get(d);
                 // outside the grid, a wall, or already reached: skip
-                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr].charAt(nc) == '#' || dist[nr][nc] != -1) {
+                if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid.get(nr).charAt(nc) == '#' || dist.get(nr * C + nc) != -1) {
                     continue;
                 }
-                dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
-                q.add(new int[] {nr, nc});
+                dist.set(nr * C + nc, dist.get(cur) + 1);
+                q.add(nr * C + nc);
             }
         }
-        return dist[R - 1][C - 1];
+        return dist.get(R * C - 1);
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
     static Object run(Object[] a) {
-        return mazeSteps((String[]) a[0]);
+        return mazeSteps((List<String>) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{new String[]{"..#", "#..", "..."}}, 4},
-            {new Object[]{new String[]{".#", "#."}}, -1},
-            {new Object[]{new String[]{"."}}, 0},
-            {new Object[]{new String[]{"....", "....", "###.", "#.##", "....", ".##."}}, -1},
-            {new Object[]{new String[]{".#", "..", "..", "..", "..", ".#"}}, -1},
-            {new Object[]{new String[]{"..#..", "##.#.", "#.#.#", "#....", ".....", "#...."}}, -1},
-            {new Object[]{new String[]{"##.", ".##"}}, -1},
-            {new Object[]{new String[]{".#", ".."}}, 2},
-            {new Object[]{new String[]{"....##", ".#....", "..##.#", "......"}}, 8},
-            {new Object[]{new String[]{".#...", ".#..#", "#..#.", "...#.", "..##."}}, -1},
-            {new Object[]{new String[]{"...", "...", "...", "##."}}, 5},
-            {new Object[]{new String[]{".#.", "#..", "..."}}, -1},
-            {new Object[]{new String[]{"..#..#", "..#..#", "##....", "....#.", "...#.."}}, -1},
-            {new Object[]{new String[]{"....#.", "#..#..", "#...##", "#.....", "....#.", "..##.."}}, 10}
+            {new Object[]{Arrays.<String>asList("..#", "#..", "...")}, 4},
+            {new Object[]{Arrays.<String>asList(".#", "#.")}, -1},
+            {new Object[]{Arrays.<String>asList(".")}, 0},
+            {new Object[]{Arrays.<String>asList("....", "....", "###.", "#.##", "....", ".##.")}, -1},
+            {new Object[]{Arrays.<String>asList(".#", "..", "..", "..", "..", ".#")}, -1},
+            {new Object[]{Arrays.<String>asList("..#..", "##.#.", "#.#.#", "#....", ".....", "#....")}, -1},
+            {new Object[]{Arrays.<String>asList("##.", ".##")}, -1},
+            {new Object[]{Arrays.<String>asList(".#", "..")}, 2},
+            {new Object[]{Arrays.<String>asList("....##", ".#....", "..##.#", "......")}, 8},
+            {new Object[]{Arrays.<String>asList(".#...", ".#..#", "#..#.", "...#.", "..##.")}, -1},
+            {new Object[]{Arrays.<String>asList("...", "...", "...", "##.")}, 5},
+            {new Object[]{Arrays.<String>asList(".#.", "#..", "...")}, -1},
+            {new Object[]{Arrays.<String>asList("..#..#", "..#..#", "##....", "....#.", "...#..")}, -1},
+            {new Object[]{Arrays.<String>asList("....#.", "#..#..", "#...##", "#.....", "....#.", "..##..")}, 10}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

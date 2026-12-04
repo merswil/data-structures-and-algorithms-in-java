@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int[] dijkstra(DiGraph G, Vertex src) {
+    static List<Integer> dijkstra(DiGraph G, Vertex src) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -126,21 +126,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{diE(3, new int[][]{{0, 1, 4}, {0, 2, 1}, {2, 1, 2}}), 0}, new int[]{0, 3, 1}},
-            {new Object[]{diE(1, new int[0][]), 0}, new int[]{0}},
-            {new Object[]{diE(4, new int[][]{{0, 1, 1}, {2, 3, 1}}), 0}, new int[]{0, 1, -1, -1}},
-            {new Object[]{diE(4, new int[][]{{3, 2, 2}, {3, 0, 2}, {0, 1, 1}, {2, 0, 1}, {1, 2, 3}}), 0}, new int[]{0, 1, 4, -1}},
-            {new Object[]{diE(7, new int[][]{{2, 0, 7}, {6, 4, 9}, {4, 5, 5}, {2, 3, 4}, {4, 3, 6}}), 3}, new int[]{-1, -1, -1, 0, -1, -1, -1}},
-            {new Object[]{diE(3, new int[][]{{1, 0, 5}, {2, 0, 4}, {2, 1, 8}, {1, 2, 4}, {0, 2, 9}, {0, 1, 5}}), 1}, new int[]{5, 0, 4}},
-            {new Object[]{diE(2, new int[][]{{0, 1, 8}, {1, 0, 8}}), 1}, new int[]{8, 0}},
-            {new Object[]{diE(8, new int[][]{{4, 2, 8}, {1, 5, 6}, {2, 6, 5}, {5, 2, 1}, {6, 5, 8}, {5, 3, 5}, {6, 0, 1}}), 4}, new int[]{14, -1, 8, 26, 0, 21, 13, -1}},
-            {new Object[]{diE(5, new int[][]{{2, 0, 8}, {0, 4, 6}, {4, 1, 2}, {3, 1, 1}, {2, 3, 7}, {1, 3, 9}}), 3}, new int[]{-1, 1, -1, 0, -1}},
-            {new Object[]{diE(6, new int[][]{{4, 1, 1}, {2, 4, 5}, {4, 0, 5}}), 5}, new int[]{-1, -1, -1, -1, -1, 0}},
-            {new Object[]{diE(7, new int[][]{{1, 2, 8}, {0, 5, 6}, {5, 6, 8}, {2, 4, 8}, {4, 3, 1}, {6, 1, 2}, {3, 6, 1}}), 2}, new int[]{-1, 12, 0, 9, 8, -1, 10}},
-            {new Object[]{diE(4, new int[][]{{2, 1, 9}, {1, 3, 9}, {3, 1, 3}, {3, 2, 6}, {2, 0, 7}, {0, 3, 5}}), 2}, new int[]{7, 9, 0, 12}},
-            {new Object[]{diE(4, new int[][]{{2, 1, 3}, {3, 2, 8}, {2, 0, 7}, {1, 0, 2}, {0, 3, 7}, {2, 3, 2}}), 1}, new int[]{2, 0, 17, 9}},
-            {new Object[]{diE(2, new int[][]{{0, 1, 7}, {1, 0, 8}}), 1}, new int[]{8, 0}},
-            {new Object[]{diE(4, new int[][]{{3, 2, 3}, {0, 2, 3}}), 3}, new int[]{-1, -1, 3, 0}}
+            {new Object[]{diE(3, new int[][]{{0, 1, 4}, {0, 2, 1}, {2, 1, 2}}), 0}, Arrays.<Integer>asList(0, 3, 1)},
+            {new Object[]{diE(1, new int[0][]), 0}, Arrays.<Integer>asList(0)},
+            {new Object[]{diE(4, new int[][]{{0, 1, 1}, {2, 3, 1}}), 0}, Arrays.<Integer>asList(0, 1, -1, -1)},
+            {new Object[]{diE(4, new int[][]{{3, 2, 2}, {3, 0, 2}, {0, 1, 1}, {2, 0, 1}, {1, 2, 3}}), 0}, Arrays.<Integer>asList(0, 1, 4, -1)},
+            {new Object[]{diE(7, new int[][]{{2, 0, 7}, {6, 4, 9}, {4, 5, 5}, {2, 3, 4}, {4, 3, 6}}), 3}, Arrays.<Integer>asList(-1, -1, -1, 0, -1, -1, -1)},
+            {new Object[]{diE(3, new int[][]{{1, 0, 5}, {2, 0, 4}, {2, 1, 8}, {1, 2, 4}, {0, 2, 9}, {0, 1, 5}}), 1}, Arrays.<Integer>asList(5, 0, 4)},
+            {new Object[]{diE(2, new int[][]{{0, 1, 8}, {1, 0, 8}}), 1}, Arrays.<Integer>asList(8, 0)},
+            {new Object[]{diE(8, new int[][]{{4, 2, 8}, {1, 5, 6}, {2, 6, 5}, {5, 2, 1}, {6, 5, 8}, {5, 3, 5}, {6, 0, 1}}), 4}, Arrays.<Integer>asList(14, -1, 8, 26, 0, 21, 13, -1)},
+            {new Object[]{diE(5, new int[][]{{2, 0, 8}, {0, 4, 6}, {4, 1, 2}, {3, 1, 1}, {2, 3, 7}, {1, 3, 9}}), 3}, Arrays.<Integer>asList(-1, 1, -1, 0, -1)},
+            {new Object[]{diE(6, new int[][]{{4, 1, 1}, {2, 4, 5}, {4, 0, 5}}), 5}, Arrays.<Integer>asList(-1, -1, -1, -1, -1, 0)},
+            {new Object[]{diE(7, new int[][]{{1, 2, 8}, {0, 5, 6}, {5, 6, 8}, {2, 4, 8}, {4, 3, 1}, {6, 1, 2}, {3, 6, 1}}), 2}, Arrays.<Integer>asList(-1, 12, 0, 9, 8, -1, 10)},
+            {new Object[]{diE(4, new int[][]{{2, 1, 9}, {1, 3, 9}, {3, 1, 3}, {3, 2, 6}, {2, 0, 7}, {0, 3, 5}}), 2}, Arrays.<Integer>asList(7, 9, 0, 12)},
+            {new Object[]{diE(4, new int[][]{{2, 1, 3}, {3, 2, 8}, {2, 0, 7}, {1, 0, 2}, {0, 3, 7}, {2, 3, 2}}), 1}, Arrays.<Integer>asList(2, 0, 17, 9)},
+            {new Object[]{diE(2, new int[][]{{0, 1, 7}, {1, 0, 8}}), 1}, Arrays.<Integer>asList(8, 0)},
+            {new Object[]{diE(4, new int[][]{{3, 2, 3}, {0, 2, 3}}), 3}, Arrays.<Integer>asList(-1, -1, 3, 0)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

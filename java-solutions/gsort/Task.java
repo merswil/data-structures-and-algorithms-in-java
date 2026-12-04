@@ -9,11 +9,12 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Sort the classes by growth.  Cost: O(k log k)
-    static String[] sortByGrowth(String[] names) {
+    static List<String> sortByGrowth(List<String> names) {
         // the ladder of classes, slowest growth first
         final List<String> ladder = Arrays.asList("1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "2^n", "n!");
-        String[] out = names.clone();
-        Arrays.sort(out, new Comparator<String>() {
+        // sort a copy, so the input list stays unchanged
+        List<String> out = new ArrayList<>(names);
+        Collections.sort(out, new Comparator<String>() {
             public int compare(String a, String b) {
                 return ladder.indexOf(a) - ladder.indexOf(b);
             }
@@ -24,21 +25,21 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return sortByGrowth((String[]) a[0]);
+        return sortByGrowth((List<String>) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{new String[]{"n^2", "1", "2^n", "n"}}, new String[]{"1", "n", "n^2", "2^n"}},
-            {new Object[]{new String[]{"1", "sqrt n", "n", "n^3", "n^2", "n!", "2^n"}}, new String[]{"1", "sqrt n", "n", "n^2", "n^3", "2^n", "n!"}},
-            {new Object[]{new String[]{"n", "n^2", "n^3", "n!"}}, new String[]{"n", "n^2", "n^3", "n!"}},
-            {new Object[]{new String[]{"n^3", "sqrt n", "1", "log n", "n", "2^n"}}, new String[]{"1", "log n", "sqrt n", "n", "n^3", "2^n"}},
-            {new Object[]{new String[]{"n!", "n^2", "n^3"}}, new String[]{"n^2", "n^3", "n!"}},
-            {new Object[]{new String[]{"log n", "n", "sqrt n", "n^2", "n log n", "1", "n!", "n^3", "2^n"}}, new String[]{"1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "2^n", "n!"}},
-            {new Object[]{new String[]{"sqrt n", "2^n", "n^2", "n log n", "n^3", "n!", "1"}}, new String[]{"1", "sqrt n", "n log n", "n^2", "n^3", "2^n", "n!"}},
-            {new Object[]{new String[]{"1", "n!", "n^3", "log n", "n log n", "n", "n^2", "sqrt n"}}, new String[]{"1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "n!"}},
-            {new Object[]{new String[]{"n!", "sqrt n", "1", "n^2", "n log n", "n"}}, new String[]{"1", "sqrt n", "n", "n log n", "n^2", "n!"}},
-            {new Object[]{new String[]{"1", "sqrt n", "2^n", "n^3", "log n", "n", "n!", "n log n"}}, new String[]{"1", "log n", "sqrt n", "n", "n log n", "n^3", "2^n", "n!"}}
+            {new Object[]{Arrays.<String>asList("n^2", "1", "2^n", "n")}, Arrays.<String>asList("1", "n", "n^2", "2^n")},
+            {new Object[]{Arrays.<String>asList("1", "sqrt n", "n", "n^3", "n^2", "n!", "2^n")}, Arrays.<String>asList("1", "sqrt n", "n", "n^2", "n^3", "2^n", "n!")},
+            {new Object[]{Arrays.<String>asList("n", "n^2", "n^3", "n!")}, Arrays.<String>asList("n", "n^2", "n^3", "n!")},
+            {new Object[]{Arrays.<String>asList("n^3", "sqrt n", "1", "log n", "n", "2^n")}, Arrays.<String>asList("1", "log n", "sqrt n", "n", "n^3", "2^n")},
+            {new Object[]{Arrays.<String>asList("n!", "n^2", "n^3")}, Arrays.<String>asList("n^2", "n^3", "n!")},
+            {new Object[]{Arrays.<String>asList("log n", "n", "sqrt n", "n^2", "n log n", "1", "n!", "n^3", "2^n")}, Arrays.<String>asList("1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "2^n", "n!")},
+            {new Object[]{Arrays.<String>asList("sqrt n", "2^n", "n^2", "n log n", "n^3", "n!", "1")}, Arrays.<String>asList("1", "sqrt n", "n log n", "n^2", "n^3", "2^n", "n!")},
+            {new Object[]{Arrays.<String>asList("1", "n!", "n^3", "log n", "n log n", "n", "n^2", "sqrt n")}, Arrays.<String>asList("1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "n!")},
+            {new Object[]{Arrays.<String>asList("n!", "sqrt n", "1", "n^2", "n log n", "n")}, Arrays.<String>asList("1", "sqrt n", "n", "n log n", "n^2", "n!")},
+            {new Object[]{Arrays.<String>asList("1", "sqrt n", "2^n", "n^3", "log n", "n", "n!", "n log n")}, Arrays.<String>asList("1", "log n", "sqrt n", "n", "n log n", "n^3", "2^n", "n!")}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

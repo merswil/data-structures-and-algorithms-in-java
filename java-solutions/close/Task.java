@@ -9,53 +9,44 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // The "close circle" (past exam, 10 p).  Cost: O(n² + e)
-    static int[] closeCircle(DiGraph G, Vertex v, int z) {
-        int n = G.size();
-        // INF = not reached yet
-        int INF = Integer.MAX_VALUE;
-        int[] dist = new int[n];
-        Arrays.fill(dist, INF);
-        // done[i]: dist[i] is final
-        boolean[] done = new boolean[n];
-        Vertex[] byIndex = new Vertex[n];
-        for (Vertex x : G.vertices()) {
-            byIndex[x.getIndex()] = x;
-        }
-        dist[v.getIndex()] = 0;
-        // Dijkstra: each round makes the closest unfinished vertex final
-        for (int round = 0; round < n; round++) {
-            // find the unfinished vertex with the smallest distance
-            int u = -1;
-            for (int i = 0; i < n; i++) {
-                if (!done[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])) {
-                    u = i;
-                }
-            }
-            if (u == -1) {
-                break;
-            }
-            done[u] = true;
-            // relax: can we reach the neighbour cheaper through u?
-            for (Edge e : byIndex[u].edges()) {
-                int w = e.getEndPoint().getIndex();
-                int cost = (int) e.getWeight();
-                if (dist[u] + cost < dist[w]) {
-                    dist[w] = dist[u] + cost;
-                }
-            }
-        }
+    static List<Integer> closeCircle(DiGraph G, Vertex v, int z) {
+        Map<Vertex, Integer> dist = distances(G, v);
         // collect the vertices within distance z
-        List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            if (dist[i] <= z) {
-                out.add(i);
+        List<Integer> result = new ArrayList<>();
+        for (Vertex x : G.vertices()) {
+            if (dist.containsKey(x) && dist.get(x) <= z) {
+                result.add(x.getIndex());
             }
         }
-        int[] r = new int[out.size()];
-        for (int i = 0; i < r.length; i++) {
-            r[i] = out.get(i);
+        return result;
+    }
+    // Dijkstra: shortest distance from src to every vertex it can reach
+    static Map<Vertex, Integer> distances(DiGraph G, Vertex src) {
+        // dist holds only the vertices reached so far; done = their distance is final
+        Map<Vertex, Integer> dist = new HashMap<>();
+        Set<Vertex> done = new HashSet<>();
+        dist.put(src, 0);
+        while (true) {
+            // find the unfinished vertex with the smallest distance
+            Vertex u = null;
+            for (Vertex x : dist.keySet()) {
+                if (!done.contains(x) && (u == null || dist.get(x) < dist.get(u))) {
+                    u = x;
+                }
+            }
+            if (u == null) {
+                return dist;
+            }
+            done.add(u);
+            // relax: can we reach the neighbour cheaper through u?
+            for (Edge e : u.edges()) {
+                Vertex w = e.getEndPoint();
+                int d = dist.get(u) + (int) e.getWeight();
+                if (!dist.containsKey(w) || d < dist.get(w)) {
+                    dist.put(w, d);
+                }
+            }
         }
-        return r;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -124,15 +115,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -171,21 +162,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{diE(4, new int[][]{{0, 1, 2}, {1, 2, 2}, {0, 3, 9}}), 0, 4}, new int[]{0, 1, 2}},
-            {new Object[]{diE(3, new int[0][]), 1, 0}, new int[]{1}},
-            {new Object[]{diE(3, new int[][]{{0, 1, 0}, {1, 2, 0}}), 0, 0}, new int[]{0, 1, 2}},
-            {new Object[]{diE(9, new int[][]{{6, 3, 3}, {5, 0, 5}, {6, 0, 4}, {1, 8, 0}}), 0, 2}, new int[]{0}},
-            {new Object[]{diE(3, new int[][]{{1, 0, 3}, {2, 1, 5}, {0, 1, 5}, {1, 2, 4}, {2, 0, 4}}), 2, 7}, new int[]{0, 1, 2}},
-            {new Object[]{diE(3, new int[][]{{2, 0, 3}, {1, 0, 1}, {0, 2, 1}}), 1, 10}, new int[]{0, 1, 2}},
-            {new Object[]{diE(8, new int[][]{{7, 1, 1}, {5, 7, 2}, {2, 7, 1}, {3, 0, 5}, {2, 5, 6}, {6, 5, 5}, {0, 7, 6}, {3, 5, 2}, {7, 6, 3}}), 3, 3}, new int[]{3, 5}},
-            {new Object[]{diE(6, new int[][]{{3, 4, 5}, {1, 2, 5}, {1, 0, 5}, {1, 4, 6}, {5, 2, 4}, {4, 1, 6}}), 2, 6}, new int[]{2}},
-            {new Object[]{diE(2, new int[][]{{1, 0, 5}}), 0, 6}, new int[]{0}},
-            {new Object[]{diE(4, new int[][]{{3, 0, 5}, {1, 2, 2}, {3, 2, 6}}), 1, 4}, new int[]{1, 2}},
-            {new Object[]{diE(4, new int[][]{{3, 1, 5}, {3, 0, 3}, {2, 0, 3}, {3, 2, 6}, {2, 3, 1}, {1, 0, 4}, {0, 3, 1}, {2, 1, 5}}), 2, 3}, new int[]{0, 2, 3}},
-            {new Object[]{diE(2, new int[][]{{1, 0, 1}, {0, 1, 1}}), 1, 9}, new int[]{0, 1}},
-            {new Object[]{diE(4, new int[][]{{0, 2, 5}, {0, 3, 4}, {3, 1, 4}, {3, 0, 2}, {0, 1, 3}}), 1, 8}, new int[]{1}},
-            {new Object[]{diE(7, new int[][]{{0, 6, 6}, {5, 6, 0}, {6, 4, 6}}), 0, 1}, new int[]{0}},
-            {new Object[]{diE(9, new int[][]{{4, 1, 4}, {7, 8, 6}, {0, 5, 4}, {1, 3, 1}, {8, 1, 1}, {3, 4, 0}, {2, 7, 1}}), 0, 4}, new int[]{0, 5}}
+            {new Object[]{diE(4, new int[][]{{0, 1, 2}, {1, 2, 2}, {0, 3, 9}}), 0, 4}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{diE(3, new int[0][]), 1, 0}, Arrays.<Integer>asList(1)},
+            {new Object[]{diE(3, new int[][]{{0, 1, 0}, {1, 2, 0}}), 0, 0}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{diE(9, new int[][]{{6, 3, 3}, {5, 0, 5}, {6, 0, 4}, {1, 8, 0}}), 0, 2}, Arrays.<Integer>asList(0)},
+            {new Object[]{diE(3, new int[][]{{1, 0, 3}, {2, 1, 5}, {0, 1, 5}, {1, 2, 4}, {2, 0, 4}}), 2, 7}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{diE(3, new int[][]{{2, 0, 3}, {1, 0, 1}, {0, 2, 1}}), 1, 10}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{diE(8, new int[][]{{7, 1, 1}, {5, 7, 2}, {2, 7, 1}, {3, 0, 5}, {2, 5, 6}, {6, 5, 5}, {0, 7, 6}, {3, 5, 2}, {7, 6, 3}}), 3, 3}, Arrays.<Integer>asList(3, 5)},
+            {new Object[]{diE(6, new int[][]{{3, 4, 5}, {1, 2, 5}, {1, 0, 5}, {1, 4, 6}, {5, 2, 4}, {4, 1, 6}}), 2, 6}, Arrays.<Integer>asList(2)},
+            {new Object[]{diE(2, new int[][]{{1, 0, 5}}), 0, 6}, Arrays.<Integer>asList(0)},
+            {new Object[]{diE(4, new int[][]{{3, 0, 5}, {1, 2, 2}, {3, 2, 6}}), 1, 4}, Arrays.<Integer>asList(1, 2)},
+            {new Object[]{diE(4, new int[][]{{3, 1, 5}, {3, 0, 3}, {2, 0, 3}, {3, 2, 6}, {2, 3, 1}, {1, 0, 4}, {0, 3, 1}, {2, 1, 5}}), 2, 3}, Arrays.<Integer>asList(0, 2, 3)},
+            {new Object[]{diE(2, new int[][]{{1, 0, 1}, {0, 1, 1}}), 1, 9}, Arrays.<Integer>asList(0, 1)},
+            {new Object[]{diE(4, new int[][]{{0, 2, 5}, {0, 3, 4}, {3, 1, 4}, {3, 0, 2}, {0, 1, 3}}), 1, 8}, Arrays.<Integer>asList(1)},
+            {new Object[]{diE(7, new int[][]{{0, 6, 6}, {5, 6, 0}, {6, 4, 6}}), 0, 1}, Arrays.<Integer>asList(0)},
+            {new Object[]{diE(9, new int[][]{{4, 1, 4}, {7, 8, 6}, {0, 5, 4}, {1, 3, 1}, {8, 1, 1}, {3, 4, 0}, {2, 7, 1}}), 0, 4}, Arrays.<Integer>asList(0, 5)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

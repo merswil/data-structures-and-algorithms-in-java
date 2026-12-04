@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int[] bfsDistances(DiGraph G, Vertex start) {
+    static List<Integer> bfsDistances(DiGraph G, Vertex start) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -126,21 +126,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}, {}}), 0}, new int[]{0, 1, 1, 2, -1}},
-            {new Object[]{di(new int[][]{{1}, {2}, {0}}), 1}, new int[]{2, 0, 1}},
-            {new Object[]{di(new int[][]{{}}), 0}, new int[]{0}},
-            {new Object[]{di(new int[][]{{3}, {0}, {}, {1, 2}}), 3}, new int[]{2, 1, 1, 0}},
-            {new Object[]{di(new int[][]{{}, {0}, {1}, {0, 2}}), 1}, new int[]{1, 0, -1, -1}},
-            {new Object[]{di(new int[][]{{4, 5}, {4}, {0}, {0}, {6}, {0, 4}, {1, 2}}), 1}, new int[]{4, 0, 3, -1, 1, 5, 2}},
-            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1}, {0, 1, 2}}), 4}, new int[]{1, 1, 1, -1, 0}},
-            {new Object[]{di(new int[][]{{}, {0}, {}}), 1}, new int[]{1, 0, -1}},
-            {new Object[]{di(new int[][]{{}, {2}, {1, 3}, {}, {}, {1, 3}}), 1}, new int[]{-1, 0, 1, 2, -1, -1}},
-            {new Object[]{di(new int[][]{{}, {}}), 0}, new int[]{0, -1}},
-            {new Object[]{di(new int[][]{{1}, {2, 5}, {3, 5}, {}, {5}, {1, 3, 4}}), 0}, new int[]{0, 1, 2, 3, 3, 2}},
-            {new Object[]{di(new int[][]{{}, {}}), 0}, new int[]{0, -1}},
-            {new Object[]{di(new int[][]{{4}, {}, {3}, {}, {}, {}}), 4}, new int[]{-1, -1, -1, -1, 0, -1}},
-            {new Object[]{di(new int[][]{{}, {}, {0, 1}}), 0}, new int[]{0, -1, -1}},
-            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1, 2}, {}, {0, 1, 4}}), 3}, new int[]{-1, 1, 1, 0, 2, -1}}
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}, {}}), 0}, Arrays.<Integer>asList(0, 1, 1, 2, -1)},
+            {new Object[]{di(new int[][]{{1}, {2}, {0}}), 1}, Arrays.<Integer>asList(2, 0, 1)},
+            {new Object[]{di(new int[][]{{}}), 0}, Arrays.<Integer>asList(0)},
+            {new Object[]{di(new int[][]{{3}, {0}, {}, {1, 2}}), 3}, Arrays.<Integer>asList(2, 1, 1, 0)},
+            {new Object[]{di(new int[][]{{}, {0}, {1}, {0, 2}}), 1}, Arrays.<Integer>asList(1, 0, -1, -1)},
+            {new Object[]{di(new int[][]{{4, 5}, {4}, {0}, {0}, {6}, {0, 4}, {1, 2}}), 1}, Arrays.<Integer>asList(4, 0, 3, -1, 1, 5, 2)},
+            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1}, {0, 1, 2}}), 4}, Arrays.<Integer>asList(1, 1, 1, -1, 0)},
+            {new Object[]{di(new int[][]{{}, {0}, {}}), 1}, Arrays.<Integer>asList(1, 0, -1)},
+            {new Object[]{di(new int[][]{{}, {2}, {1, 3}, {}, {}, {1, 3}}), 1}, Arrays.<Integer>asList(-1, 0, 1, 2, -1, -1)},
+            {new Object[]{di(new int[][]{{}, {}}), 0}, Arrays.<Integer>asList(0, -1)},
+            {new Object[]{di(new int[][]{{1}, {2, 5}, {3, 5}, {}, {5}, {1, 3, 4}}), 0}, Arrays.<Integer>asList(0, 1, 2, 3, 3, 2)},
+            {new Object[]{di(new int[][]{{}, {}}), 0}, Arrays.<Integer>asList(0, -1)},
+            {new Object[]{di(new int[][]{{4}, {}, {3}, {}, {}, {}}), 4}, Arrays.<Integer>asList(-1, -1, -1, -1, 0, -1)},
+            {new Object[]{di(new int[][]{{}, {}, {0, 1}}), 0}, Arrays.<Integer>asList(0, -1, -1)},
+            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1, 2}, {}, {0, 1, 4}}), 3}, Arrays.<Integer>asList(-1, 1, 1, 0, 2, -1)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

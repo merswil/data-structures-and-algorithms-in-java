@@ -11,49 +11,55 @@ public class Task {
     // Maximum flow (Edmonds–Karp).  Cost: O(n · e²)
     static int maxFlow(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
-        // cap[u][v] = remaining capacity from u to v (the residual graph)
-        int[][] cap = new int[n][n];
+        // cap.get(u).get(v) = remaining capacity from u to v (the residual graph)
+        List<List<Integer>> cap = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            cap.add(new ArrayList<Integer>(Collections.nCopies(n, 0)));
+        }
         for (Edge e : G.edges()) {
-            cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] += (int) e.getWeight();
+            change(cap, e.getStartPoint().getIndex(), e.getEndPoint().getIndex(), (int) e.getWeight());
         }
         int src = s.getIndex();
         int snk = t.getIndex();
         int total = 0;
         // Edmonds-Karp: repeat while an augmenting path exists
         while (true) {
-            // BFS from the source; pred[v] = the vertex we came from
-            int[] pred = new int[n];
-            Arrays.fill(pred, -1);
-            pred[src] = src;
+            // BFS from the source; pred.get(v) = the vertex we came from
+            Map<Integer, Integer> pred = new HashMap<>();
+            pred.put(src, src);
             // queue of vertices waiting to be processed
             LinkedQueue<Integer> queue = new LinkedQueue<>();
             queue.add(src);
-            while (!queue.isEmpty() && pred[snk] == -1) {
+            while (!queue.isEmpty() && !pred.containsKey(snk)) {
                 int u = queue.remove();
                 for (int v = 0; v < n; v++) {
-                    if (pred[v] == -1 && cap[u][v] > 0) {
-                        pred[v] = u;
+                    if (!pred.containsKey(v) && cap.get(u).get(v) > 0) {
+                        pred.put(v, u);
                         queue.add(v);
                     }
                 }
             }
             // no path left to the sink: the flow is maximum
-            if (pred[snk] == -1) {
+            if (!pred.containsKey(snk)) {
                 return total;
             }
             // the bottleneck: the smallest capacity along the path
             int push = Integer.MAX_VALUE;
-            for (int v = snk; v != src; v = pred[v]) {
-                push = Math.min(push, cap[pred[v]][v]);
+            for (int v = snk; v != src; v = pred.get(v)) {
+                push = Math.min(push, cap.get(pred.get(v)).get(v));
             }
-            for (int v = snk; v != src; v = pred[v]) {
+            for (int v = snk; v != src; v = pred.get(v)) {
                 // use up capacity forwards, give it back backwards
-                cap[pred[v]][v] -= push;
-                cap[v][pred[v]] += push;
+                change(cap, pred.get(v), v, -push);
+                change(cap, v, pred.get(v), push);
             }
             // the path carries push more units
             total += push;
         }
+    }
+    // adds x to the capacity from u to v
+    static void change(List<List<Integer>> cap, int u, int v, int x) {
+        cap.get(u).set(v, cap.get(u).get(v) + x);
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -122,15 +128,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }

@@ -1,17 +1,23 @@
 /* builds the single-file Java task for an exercise; used in the page and by the packaging script */
+/* the learner works with lists, not arrays: every array type in a method signature becomes a List */
+function jt(t) {
+  return t === 'int[]' ? 'List<Integer>' : t === 'int[][]' ? 'List<List<Integer>>' : t === 'String[]' ? 'List<String>' : t;
+}
 function jLit(v, t) {
   if (v === null) return 'Integer.MAX_VALUE';
-  if (t === 'int[] or String') t = typeof v === 'string' ? 'String' : 'int[]';
+  if (t === 'int[] or String') t = typeof v === 'string' ? 'String' : 'List<Integer>';
   if (t === 'int' && typeof v === 'boolean') return v ? '1' : '0';
   if (t === 'String[]') return 'new String[]{' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + '}';
   if (t === 'int' || t === 'boolean') return String(v);
   if (t === 'String') return JSON.stringify(v);
   if (t === 'int[]') return 'new int[]{' + v.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}';
   if (t === 'int[][]') return v.length ? 'new int[][]{' + v.map(function (r) { return '{' + r.map(function (x) { return jLit(x, 'int'); }).join(', ') + '}'; }).join(', ') + '}' : 'new int[0][]';
-  if (t === 'List<List<Integer>>') return v.length ? 'Arrays.asList(' + v.map(function (r) { return 'Arrays.asList(' + r.join(', ') + ')'; }).join(', ') + ')' : 'new ArrayList<List<Integer>>()';
+  if (t === 'List<Integer>') return v.length ? 'Arrays.<Integer>asList(' + v.map(function (x) { return jLit(x, 'int'); }).join(', ') + ')' : 'new ArrayList<Integer>()';
+  if (t === 'List<String>') return v.length ? 'Arrays.<String>asList(' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + ')' : 'new ArrayList<String>()';
+  if (t === 'List<List<Integer>>') return v.length ? 'Arrays.<List<Integer>>asList(' + v.map(function (r) { return jLit(r, 'List<Integer>'); }).join(', ') + ')' : 'new ArrayList<List<Integer>>()';
   throw new Error('unsupported type ' + t);
 }
-function jRet(ex) { return ex.tra && ex.tra.ret ? ex.tra.ret : ex.ret === 'int[] or String' ? 'Object' : ex.ret; }
+function jRet(ex) { return jt(ex.tra && ex.tra.ret ? ex.tra.ret : ex.ret === 'int[] or String' ? 'Object' : ex.ret); }
 /* graph exercises: the method receives a course-library graph (fi.uef.cs.tra) instead of arrays */
 function traParams(ex) {
   var T = ex.tra, gt = T.g === 'D' ? 'DiGraph' : 'Graph', vs = T.vs || [], out = [{ t: gt, n: 'G', graph: true }];
@@ -34,7 +40,7 @@ function traArgs(ex, t) {
   P.forEach(function (p) {
     if (p.graph) lit.push(g);
     else if (p.n === 'L' || p.n === 'n' && T.k === 'perf') lit.push(String(v.adj.length));
-    else lit.push(jLit(v[p.n], p.orig || p.t === 'Vertex' ? (p.orig || 'int') : p.t));
+    else lit.push(jLit(v[p.n], jt(p.orig || p.t === 'Vertex' ? (p.orig || 'int') : p.t)));
   });
   return lit;
 }
@@ -104,15 +110,15 @@ var TRA_HELPERS = [
   '        if (!(o instanceof AbstractGraph))',
   '            return o;',
   '        AbstractGraph g = (AbstractGraph) o;',
-  '        int[][] r = new int[g.size()][];',
+  '        List<List<Integer>> r = new ArrayList<List<Integer>>();',
   '        for (Vertex v : g.vertices()) {',
   '            List<Integer> l = new ArrayList<Integer>();',
   '            for (Vertex w : v.neighbors())',
   '                l.add(w.getIndex());',
   '            Collections.sort(l);',
-  '            r[v.getIndex()] = new int[l.size()];',
-  '            for (int i = 0; i < r[v.getIndex()].length; i++)',
-  '                r[v.getIndex()][i] = l.get(i);',
+  '            while (r.size() <= v.getIndex())',
+  '                r.add(null);',
+  '            r.set(v.getIndex(), l);',
   '        }',
   '        return r;',
   '    }',
@@ -149,12 +155,12 @@ var TRA_HELPERS = [
 function javaStarter(ex) {
   var dflt = { 'int': '0', 'boolean': 'false' };
   var ps = ex.tra ? traParams(ex) : ex.params;
-  return 'static ' + jRet(ex) + ' ' + ex.name + '(' + ps.map(function (p) { return p.t + ' ' + p.n; }).join(', ') + ') {\n    // TODO: write your solution here\n    throw new UnsupportedOperationException("TODO");\n}';
+  return 'static ' + jRet(ex) + ' ' + ex.name + '(' + ps.map(function (p) { return jt(p.t) + ' ' + p.n; }).join(', ') + ') {\n    // TODO: write your solution here\n    throw new UnsupportedOperationException("TODO");\n}';
 }
 function javaTask(ex, code) {
   var tra = !!ex.tra, ps = tra ? traParams(ex) : ex.params;
-  var tests = ex.tests.map(function (t) { return '            {new Object[]{' + (tra ? traArgs(ex, t) : t.a.map(function (x, i) { return jLit(x, ex.params[i].t); })).join(', ') + '}, ' + jLit(t.e, ex.ret) + '}'; }).join(',\n');
-  var call = ex.name + '(' + ps.map(function (p, i) { return p.t === 'Vertex' ? 'vx((AbstractGraph) a[0], (Integer) a[' + i + '])' : '(' + p.t + ') a[' + i + ']'; }).join(', ') + ')';
+  var tests = ex.tests.map(function (t) { return '            {new Object[]{' + (tra ? traArgs(ex, t) : t.a.map(function (x, i) { return jLit(x, jt(ex.params[i].t)); })).join(', ') + '}, ' + jLit(t.e, jt(ex.ret)) + '}'; }).join(',\n');
+  var call = ex.name + '(' + ps.map(function (p, i) { return p.t === 'Vertex' ? 'vx((AbstractGraph) a[0], (Integer) a[' + i + '])' : '(' + jt(p.t) + ') a[' + i + ']'; }).join(', ') + ')';
   var body = code.split('\n').map(function (l) { return l ? '    ' + l : l; }).join('\n');
   return [
     'import java.util.*;',

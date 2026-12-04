@@ -10,18 +10,21 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Longest common subsequence.  Cost: O(n · m)
     static int lcsLength(String a, String b) {
-        // L[i][j] = length of the longest common subsequence of the first i and j characters
-        int[][] L = new int[a.length() + 1][b.length() + 1];
+        // L.get(i).get(j) = length of the longest common subsequence of the first i and j characters
+        List<List<Integer>> L = new ArrayList<>();
+        for (int i = 0; i <= a.length(); i++) {
+            L.add(new ArrayList<Integer>(Collections.nCopies(b.length() + 1, 0)));
+        }
         for (int i = 1; i <= a.length(); i++) {
             for (int j = 1; j <= b.length(); j++) {
                 if (a.charAt(i - 1) == b.charAt(j - 1)) {
-                    L[i][j] = L[i - 1][j - 1] + 1;
+                    L.get(i).set(j, L.get(i - 1).get(j - 1) + 1);
                 } else {
-                    L[i][j] = Math.max(L[i - 1][j], L[i][j - 1]);
+                    L.get(i).set(j, Math.max(L.get(i - 1).get(j), L.get(i).get(j - 1)));
                 }
             }
         }
-        return L[a.length()][b.length()];
+        return L.get(a.length()).get(b.length());
     }
     // ===== YOUR CODE ENDS HERE =====
 

@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int[] loopCounts(int n) {
+    static List<Integer> loopCounts(int n) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -21,15 +21,15 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{16}, new int[]{80, 31, 120}},
-            {new Object[]{1}, new int[]{1, 1, 0}},
-            {new Object[]{2}, new int[]{4, 3, 1}},
-            {new Object[]{7}, new int[]{21, 11, 21}},
-            {new Object[]{8}, new int[]{32, 15, 28}},
-            {new Object[]{10}, new int[]{40, 18, 45}},
-            {new Object[]{33}, new int[]{198, 64, 528}},
-            {new Object[]{64}, new int[]{448, 127, 2016}},
-            {new Object[]{100}, new int[]{700, 197, 4950}}
+            {new Object[]{16}, Arrays.<Integer>asList(80, 31, 120)},
+            {new Object[]{1}, Arrays.<Integer>asList(1, 1, 0)},
+            {new Object[]{2}, Arrays.<Integer>asList(4, 3, 1)},
+            {new Object[]{7}, Arrays.<Integer>asList(21, 11, 21)},
+            {new Object[]{8}, Arrays.<Integer>asList(32, 15, 28)},
+            {new Object[]{10}, Arrays.<Integer>asList(40, 18, 45)},
+            {new Object[]{33}, Arrays.<Integer>asList(198, 64, 528)},
+            {new Object[]{64}, Arrays.<Integer>asList(448, 127, 2016)},
+            {new Object[]{100}, Arrays.<Integer>asList(700, 197, 4950)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

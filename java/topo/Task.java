@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int[] topoOrder(DiGraph G) {
+    static List<Integer> topoOrder(DiGraph G) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -126,21 +126,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}})}, new int[]{0, 1, 2, 3}},
-            {new Object[]{di(new int[][]{{1}, {0}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{}, {}, {}})}, new int[]{0, 1, 2}},
-            {new Object[]{di(new int[][]{{2}, {2}, {3}, {}})}, new int[]{0, 1, 2, 3}},
-            {new Object[]{di(new int[][]{{}, {}, {}, {0, 5}, {}, {0}})}, new int[]{1, 2, 3, 4, 5, 0}},
-            {new Object[]{di(new int[][]{{2}, {}, {}, {4}, {}, {0}, {4}})}, new int[]{1, 3, 5, 0, 2, 6, 4}},
-            {new Object[]{di(new int[][]{{}, {2, 4, 5}, {}, {0}, {}, {}})}, new int[]{1, 2, 3, 0, 4, 5}},
-            {new Object[]{di(new int[][]{{}, {4, 7}, {0, 6, 7}, {1, 2}, {5, 7}, {8}, {0}, {}, {}})}, new int[]{3, 1, 2, 4, 5, 6, 0, 7, 8}},
-            {new Object[]{di(new int[][]{{}, {0, 2, 3}, {0}, {}, {3}, {3}})}, new int[]{1, 2, 0, 4, 5, 3}},
-            {new Object[]{di(new int[][]{{}, {}, {}, {}, {2}, {2}, {0, 3}})}, new int[]{1, 4, 5, 2, 6, 0, 3}},
-            {new Object[]{di(new int[][]{{}, {2, 3}, {4}, {}, {}, {}})}, new int[]{0, 1, 2, 3, 4, 5}},
-            {new Object[]{di(new int[][]{{}, {4}, {}, {2}, {5}, {}, {3, 5}, {4}, {0, 1, 6}})}, new int[]{7, 8, 0, 1, 4, 6, 3, 2, 5}},
-            {new Object[]{di(new int[][]{{1, 2, 3}, {0, 3}, {}, {}, {1}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{2, 5}, {0, 3}, {3}, {}, {0}, {0, 3}})}, new int[]{}},
-            {new Object[]{di(new int[][]{{}, {}, {1, 3}, {}})}, new int[]{0, 2, 1, 3}}
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3)},
+            {new Object[]{di(new int[][]{{1}, {0}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{}, {}, {}})}, Arrays.<Integer>asList(0, 1, 2)},
+            {new Object[]{di(new int[][]{{2}, {2}, {3}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3)},
+            {new Object[]{di(new int[][]{{}, {}, {}, {0, 5}, {}, {0}})}, Arrays.<Integer>asList(1, 2, 3, 4, 5, 0)},
+            {new Object[]{di(new int[][]{{2}, {}, {}, {4}, {}, {0}, {4}})}, Arrays.<Integer>asList(1, 3, 5, 0, 2, 6, 4)},
+            {new Object[]{di(new int[][]{{}, {2, 4, 5}, {}, {0}, {}, {}})}, Arrays.<Integer>asList(1, 2, 3, 0, 4, 5)},
+            {new Object[]{di(new int[][]{{}, {4, 7}, {0, 6, 7}, {1, 2}, {5, 7}, {8}, {0}, {}, {}})}, Arrays.<Integer>asList(3, 1, 2, 4, 5, 6, 0, 7, 8)},
+            {new Object[]{di(new int[][]{{}, {0, 2, 3}, {0}, {}, {3}, {3}})}, Arrays.<Integer>asList(1, 2, 0, 4, 5, 3)},
+            {new Object[]{di(new int[][]{{}, {}, {}, {}, {2}, {2}, {0, 3}})}, Arrays.<Integer>asList(1, 4, 5, 2, 6, 0, 3)},
+            {new Object[]{di(new int[][]{{}, {2, 3}, {4}, {}, {}, {}})}, Arrays.<Integer>asList(0, 1, 2, 3, 4, 5)},
+            {new Object[]{di(new int[][]{{}, {4}, {}, {2}, {5}, {}, {3, 5}, {4}, {0, 1, 6}})}, Arrays.<Integer>asList(7, 8, 0, 1, 4, 6, 3, 2, 5)},
+            {new Object[]{di(new int[][]{{1, 2, 3}, {0, 3}, {}, {}, {1}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{2, 5}, {0, 3}, {3}, {}, {0}, {0, 3}})}, new ArrayList<Integer>()},
+            {new Object[]{di(new int[][]{{}, {}, {1, 3}, {}})}, Arrays.<Integer>asList(0, 2, 1, 3)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -9,11 +9,10 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // BFS distances.  Cost: O(n + e)
-    static int[] bfsDistances(DiGraph G, Vertex start) {
-        // dist[v] = number of edges from start to v, -1 = not reached yet
-        int[] dist = new int[G.size()];
-        Arrays.fill(dist, -1);
-        dist[start.getIndex()] = 0;
+    static List<Integer> bfsDistances(DiGraph G, Vertex start) {
+        // dist = number of edges from start; a vertex that is not in the map is not reached yet
+        Map<Vertex, Integer> dist = new HashMap<>();
+        dist.put(start, 0);
         // queue of vertices waiting to be processed
         LinkedQueue<Vertex> queue = new LinkedQueue<>();
         queue.add(start);
@@ -22,13 +21,22 @@ public class Task {
             Vertex v = queue.remove();
             for (Vertex w : v.neighbors()) {
                 // w is new: one step further than v
-                if (dist[w.getIndex()] == -1) {
-                    dist[w.getIndex()] = dist[v.getIndex()] + 1;
+                if (!dist.containsKey(w)) {
+                    dist.put(w, dist.get(v) + 1);
                     queue.add(w);
                 }
             }
         }
-        return dist;
+        // the answer in vertex order, -1 for vertices that were not reached
+        List<Integer> result = new ArrayList<>();
+        for (Vertex v : G.vertices()) {
+            if (dist.containsKey(v)) {
+                result.add(dist.get(v));
+            } else {
+                result.add(-1);
+            }
+        }
+        return result;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -97,15 +105,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -144,21 +152,21 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}, {}}), 0}, new int[]{0, 1, 1, 2, -1}},
-            {new Object[]{di(new int[][]{{1}, {2}, {0}}), 1}, new int[]{2, 0, 1}},
-            {new Object[]{di(new int[][]{{}}), 0}, new int[]{0}},
-            {new Object[]{di(new int[][]{{3}, {0}, {}, {1, 2}}), 3}, new int[]{2, 1, 1, 0}},
-            {new Object[]{di(new int[][]{{}, {0}, {1}, {0, 2}}), 1}, new int[]{1, 0, -1, -1}},
-            {new Object[]{di(new int[][]{{4, 5}, {4}, {0}, {0}, {6}, {0, 4}, {1, 2}}), 1}, new int[]{4, 0, 3, -1, 1, 5, 2}},
-            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1}, {0, 1, 2}}), 4}, new int[]{1, 1, 1, -1, 0}},
-            {new Object[]{di(new int[][]{{}, {0}, {}}), 1}, new int[]{1, 0, -1}},
-            {new Object[]{di(new int[][]{{}, {2}, {1, 3}, {}, {}, {1, 3}}), 1}, new int[]{-1, 0, 1, 2, -1, -1}},
-            {new Object[]{di(new int[][]{{}, {}}), 0}, new int[]{0, -1}},
-            {new Object[]{di(new int[][]{{1}, {2, 5}, {3, 5}, {}, {5}, {1, 3, 4}}), 0}, new int[]{0, 1, 2, 3, 3, 2}},
-            {new Object[]{di(new int[][]{{}, {}}), 0}, new int[]{0, -1}},
-            {new Object[]{di(new int[][]{{4}, {}, {3}, {}, {}, {}}), 4}, new int[]{-1, -1, -1, -1, 0, -1}},
-            {new Object[]{di(new int[][]{{}, {}, {0, 1}}), 0}, new int[]{0, -1, -1}},
-            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1, 2}, {}, {0, 1, 4}}), 3}, new int[]{-1, 1, 1, 0, 2, -1}}
+            {new Object[]{di(new int[][]{{1, 2}, {3}, {3}, {}, {}}), 0}, Arrays.<Integer>asList(0, 1, 1, 2, -1)},
+            {new Object[]{di(new int[][]{{1}, {2}, {0}}), 1}, Arrays.<Integer>asList(2, 0, 1)},
+            {new Object[]{di(new int[][]{{}}), 0}, Arrays.<Integer>asList(0)},
+            {new Object[]{di(new int[][]{{3}, {0}, {}, {1, 2}}), 3}, Arrays.<Integer>asList(2, 1, 1, 0)},
+            {new Object[]{di(new int[][]{{}, {0}, {1}, {0, 2}}), 1}, Arrays.<Integer>asList(1, 0, -1, -1)},
+            {new Object[]{di(new int[][]{{4, 5}, {4}, {0}, {0}, {6}, {0, 4}, {1, 2}}), 1}, Arrays.<Integer>asList(4, 0, 3, -1, 1, 5, 2)},
+            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1}, {0, 1, 2}}), 4}, Arrays.<Integer>asList(1, 1, 1, -1, 0)},
+            {new Object[]{di(new int[][]{{}, {0}, {}}), 1}, Arrays.<Integer>asList(1, 0, -1)},
+            {new Object[]{di(new int[][]{{}, {2}, {1, 3}, {}, {}, {1, 3}}), 1}, Arrays.<Integer>asList(-1, 0, 1, 2, -1, -1)},
+            {new Object[]{di(new int[][]{{}, {}}), 0}, Arrays.<Integer>asList(0, -1)},
+            {new Object[]{di(new int[][]{{1}, {2, 5}, {3, 5}, {}, {5}, {1, 3, 4}}), 0}, Arrays.<Integer>asList(0, 1, 2, 3, 3, 2)},
+            {new Object[]{di(new int[][]{{}, {}}), 0}, Arrays.<Integer>asList(0, -1)},
+            {new Object[]{di(new int[][]{{4}, {}, {3}, {}, {}, {}}), 4}, Arrays.<Integer>asList(-1, -1, -1, -1, 0, -1)},
+            {new Object[]{di(new int[][]{{}, {}, {0, 1}}), 0}, Arrays.<Integer>asList(0, -1, -1)},
+            {new Object[]{di(new int[][]{{1, 4}, {}, {4}, {1, 2}, {}, {0, 1, 4}}), 3}, Arrays.<Integer>asList(-1, 1, 1, 0, 2, -1)}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

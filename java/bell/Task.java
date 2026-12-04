@@ -79,15 +79,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -126,18 +126,18 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{diE(3, new int[][]{{0, 1, 4}, {0, 2, 5}, {2, 1, -3}}), 0}, new int[]{0, 2, 5}},
+            {new Object[]{diE(3, new int[][]{{0, 1, 4}, {0, 2, 5}, {2, 1, -3}}), 0}, Arrays.<Integer>asList(0, 2, 5)},
             {new Object[]{diE(3, new int[][]{{0, 1, 1}, {1, 2, -2}, {2, 1, 1}}), 0}, "negative cycle"},
-            {new Object[]{diE(5, new int[][]{{2, 0, 4}, {1, 0, 4}, {0, 3, 4}, {4, 3, 5}, {0, 4, 2}, {2, 3, 1}, {3, 2, 5}, {4, 1, 0}, {0, 2, -1}}), 4}, new int[]{4, 0, 3, 4, 0}},
-            {new Object[]{diE(7, new int[][]{{4, 5, 4}, {4, 2, 0}, {2, 1, -1}, {3, 4, 2}, {1, 4, 1}, {0, 6, 5}, {0, 5, 5}}), 4}, new int[]{Integer.MAX_VALUE, -1, 0, Integer.MAX_VALUE, 0, 4, Integer.MAX_VALUE}},
-            {new Object[]{diE(5, new int[][]{{1, 0, 0}, {3, 0, 5}}), 2}, new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE}},
-            {new Object[]{diE(5, new int[][]{{2, 1, 4}, {3, 0, -2}, {3, 2, 0}, {2, 3, 5}, {2, 0, 6}, {2, 4, 4}, {4, 1, 1}}), 0}, new int[]{0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}},
-            {new Object[]{diE(3, new int[][]{{0, 2, 2}, {1, 0, -1}, {1, 2, 3}}), 1}, new int[]{-1, 0, 1}},
-            {new Object[]{diE(3, new int[][]{{0, 2, 6}, {1, 0, 2}, {2, 1, 1}}), 0}, new int[]{0, 7, 6}},
-            {new Object[]{diE(6, new int[][]{{1, 3, 5}, {2, 3, 4}, {1, 0, 0}, {2, 1, 4}, {1, 4, -2}, {0, 2, 6}, {4, 2, -2}, {5, 4, 6}}), 0}, new int[]{0, 10, 6, 10, 8, Integer.MAX_VALUE}},
-            {new Object[]{diE(5, new int[][]{{1, 3, 6}, {0, 4, 3}, {1, 0, 4}, {3, 2, 5}}), 2}, new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE}},
-            {new Object[]{diE(2, new int[][]{{0, 1, 5}, {1, 0, 1}}), 0}, new int[]{0, 5}},
-            {new Object[]{diE(6, new int[][]{{1, 0, 2}, {3, 5, -1}, {1, 4, 1}, {2, 0, 1}, {2, 3, 4}, {3, 0, 4}, {5, 4, 0}, {0, 3, 3}, {5, 3, 3}, {1, 3, -1}, {0, 5, -2}}), 2}, new int[]{1, Integer.MAX_VALUE, 0, 2, -1, -1}},
+            {new Object[]{diE(5, new int[][]{{2, 0, 4}, {1, 0, 4}, {0, 3, 4}, {4, 3, 5}, {0, 4, 2}, {2, 3, 1}, {3, 2, 5}, {4, 1, 0}, {0, 2, -1}}), 4}, Arrays.<Integer>asList(4, 0, 3, 4, 0)},
+            {new Object[]{diE(7, new int[][]{{4, 5, 4}, {4, 2, 0}, {2, 1, -1}, {3, 4, 2}, {1, 4, 1}, {0, 6, 5}, {0, 5, 5}}), 4}, Arrays.<Integer>asList(Integer.MAX_VALUE, -1, 0, Integer.MAX_VALUE, 0, 4, Integer.MAX_VALUE)},
+            {new Object[]{diE(5, new int[][]{{1, 0, 0}, {3, 0, 5}}), 2}, Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE)},
+            {new Object[]{diE(5, new int[][]{{2, 1, 4}, {3, 0, -2}, {3, 2, 0}, {2, 3, 5}, {2, 0, 6}, {2, 4, 4}, {4, 1, 1}}), 0}, Arrays.<Integer>asList(0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE)},
+            {new Object[]{diE(3, new int[][]{{0, 2, 2}, {1, 0, -1}, {1, 2, 3}}), 1}, Arrays.<Integer>asList(-1, 0, 1)},
+            {new Object[]{diE(3, new int[][]{{0, 2, 6}, {1, 0, 2}, {2, 1, 1}}), 0}, Arrays.<Integer>asList(0, 7, 6)},
+            {new Object[]{diE(6, new int[][]{{1, 3, 5}, {2, 3, 4}, {1, 0, 0}, {2, 1, 4}, {1, 4, -2}, {0, 2, 6}, {4, 2, -2}, {5, 4, 6}}), 0}, Arrays.<Integer>asList(0, 10, 6, 10, 8, Integer.MAX_VALUE)},
+            {new Object[]{diE(5, new int[][]{{1, 3, 6}, {0, 4, 3}, {1, 0, 4}, {3, 2, 5}}), 2}, Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE)},
+            {new Object[]{diE(2, new int[][]{{0, 1, 5}, {1, 0, 1}}), 0}, Arrays.<Integer>asList(0, 5)},
+            {new Object[]{diE(6, new int[][]{{1, 0, 2}, {3, 5, -1}, {1, 4, 1}, {2, 0, 1}, {2, 3, 4}, {3, 0, 4}, {5, 4, 0}, {0, 3, 3}, {5, 3, 3}, {1, 3, -1}, {0, 5, -2}}), 2}, Arrays.<Integer>asList(1, Integer.MAX_VALUE, 0, 2, -1, -1)},
             {new Object[]{diE(4, new int[][]{{2, 0, -1}, {3, 1, 0}, {2, 1, -1}, {1, 2, 0}}), 2}, "negative cycle"},
             {new Object[]{diE(5, new int[][]{{0, 1, 3}, {2, 1, 4}, {3, 1, -2}, {1, 3, -2}}), 3}, "negative cycle"}
         };

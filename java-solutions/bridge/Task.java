@@ -9,48 +9,46 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Find the bridges.  Cost: O(n + e)
-    static int[][] findBridges(Graph G) {
-        int n = G.size();
+    static List<List<Integer>> findBridges(Graph G) {
         // num = order of discovery, low = earliest vertex reachable from the subtree without the parent edge
-        int[] num = new int[n];
-        int[] low = new int[n];
-        int[] clock = new int[1];
-        List<int[]> out = new ArrayList<>();
+        Map<Vertex, Integer> num = new HashMap<>();
+        Map<Vertex, Integer> low = new HashMap<>();
+        List<List<Integer>> result = new ArrayList<>();
         for (Vertex v : G.vertices()) {
-            if (num[v.getIndex()] == 0) {
-                dfs(v, null, num, low, clock, out);
+            if (!num.containsKey(v)) {
+                dfs(v, null, num, low, result);
             }
         }
-        Collections.sort(out, new Comparator<int[]>() {
-            public int compare(int[] a, int[] b) {
-                if (a[0] != b[0]) {
-                    return a[0] - b[0];
+        // smallest bridge first
+        Collections.sort(result, new Comparator<List<Integer>>() {
+            public int compare(List<Integer> a, List<Integer> b) {
+                if (!a.get(0).equals(b.get(0))) {
+                    return a.get(0) - b.get(0);
                 }
-                return a[1] - b[1];
+                return a.get(1) - b.get(1);
             }
         });
-        return out.toArray(new int[0][]);
+        return result;
     }
-    static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, List<int[]> out) {
-        int vi = v.getIndex();
-        clock[0]++;
-        num[vi] = clock[0];
-        low[vi] = clock[0];
+    static void dfs(Vertex v, Vertex parent, Map<Vertex, Integer> num, Map<Vertex, Integer> low, List<List<Integer>> result) {
+        num.put(v, num.size() + 1);
+        low.put(v, num.get(v));
         for (Vertex w : v.neighbors()) {
-            int wi = w.getIndex();
             // do not walk back along the edge we came from
             if (w == parent) {
                 continue;
             }
-            if (num[wi] == 0) {
-                dfs(w, v, num, low, clock, out);
-                low[vi] = Math.min(low[vi], low[wi]);
+            if (!num.containsKey(w)) {
+                dfs(w, v, num, low, result);
+                low.put(v, Math.min(low.get(v), low.get(w)));
                 // nothing below w reaches v or higher up: removing the edge v-w disconnects the graph
-                if (low[wi] > num[vi]) {
-                    out.add(new int[] {Math.min(vi, wi), Math.max(vi, wi)});
+                if (low.get(w) > num.get(v)) {
+                    int a = Math.min(v.getIndex(), w.getIndex());
+                    int b = Math.max(v.getIndex(), w.getIndex());
+                    result.add(Arrays.asList(a, b));
                 }
             } else {
-                low[vi] = Math.min(low[vi], num[wi]);
+                low.put(v, Math.min(low.get(v), num.get(w)));
             }
         }
     }
@@ -121,15 +119,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -168,19 +166,19 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3}, {2}})}, new int[][]{{0, 1}, {1, 2}, {2, 3}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new int[0][]},
-            {new Object[]{un(new int[][]{{1}, {0, 7, 8}, {}, {}, {5, 7}, {4}, {}, {1, 4}, {1}})}, new int[][]{{0, 1}, {1, 7}, {1, 8}, {4, 5}, {4, 7}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0}, {0}, {}, {}})}, new int[][]{{0, 1}, {0, 2}}},
-            {new Object[]{un(new int[][]{{3}, {2}, {1}, {0, 5}, {}, {3}})}, new int[][]{{0, 3}, {1, 2}, {3, 5}}},
-            {new Object[]{un(new int[][]{{1, 2}, {0, 2, 4}, {0, 1}, {}, {1}})}, new int[][]{{1, 4}}},
-            {new Object[]{un(new int[][]{{1, 2, 3, 5}, {0, 4}, {0, 5}, {0}, {1, 5}, {0, 2, 4, 6}, {5}})}, new int[][]{{0, 3}, {5, 6}}},
-            {new Object[]{un(new int[][]{{3}, {}, {3, 6}, {0, 2}, {}, {7}, {2}, {5}})}, new int[][]{{0, 3}, {2, 3}, {2, 6}, {5, 7}}},
-            {new Object[]{un(new int[][]{{1}, {0}, {}})}, new int[][]{{0, 1}}},
-            {new Object[]{un(new int[][]{{}, {4, 6, 7}, {5}, {4}, {1, 3, 6, 8}, {2}, {1, 4}, {1}, {4}})}, new int[][]{{1, 7}, {2, 5}, {3, 4}, {4, 8}}},
-            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3, 4}, {2}, {2}})}, new int[][]{{0, 1}, {1, 2}, {2, 3}, {2, 4}}},
-            {new Object[]{un(new int[][]{{}, {4}, {}, {}, {1}})}, new int[][]{{1, 4}}},
-            {new Object[]{un(new int[][]{{2}, {}, {0}, {}})}, new int[][]{{0, 2}}}
+            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3}, {2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(2, 3))},
+            {new Object[]{un(new int[][]{{1, 2}, {0, 2}, {0, 1}})}, new ArrayList<List<Integer>>()},
+            {new Object[]{un(new int[][]{{1}, {0, 7, 8}, {}, {}, {5, 7}, {4}, {}, {1, 4}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 7), Arrays.<Integer>asList(1, 8), Arrays.<Integer>asList(4, 5), Arrays.<Integer>asList(4, 7))},
+            {new Object[]{un(new int[][]{{1, 2}, {0}, {0}, {}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(0, 2))},
+            {new Object[]{un(new int[][]{{3}, {2}, {1}, {0, 5}, {}, {3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(3, 5))},
+            {new Object[]{un(new int[][]{{1, 2}, {0, 2, 4}, {0, 1}, {}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 4))},
+            {new Object[]{un(new int[][]{{1, 2, 3, 5}, {0, 4}, {0, 5}, {0}, {1, 5}, {0, 2, 4, 6}, {5}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(5, 6))},
+            {new Object[]{un(new int[][]{{3}, {}, {3, 6}, {0, 2}, {}, {7}, {2}, {5}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(2, 6), Arrays.<Integer>asList(5, 7))},
+            {new Object[]{un(new int[][]{{1}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1))},
+            {new Object[]{un(new int[][]{{}, {4, 6, 7}, {5}, {4}, {1, 3, 6, 8}, {2}, {1, 4}, {1}, {4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 7), Arrays.<Integer>asList(2, 5), Arrays.<Integer>asList(3, 4), Arrays.<Integer>asList(4, 8))},
+            {new Object[]{un(new int[][]{{1}, {0, 2}, {1, 3, 4}, {2}, {2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(1, 2), Arrays.<Integer>asList(2, 3), Arrays.<Integer>asList(2, 4))},
+            {new Object[]{un(new int[][]{{}, {4}, {}, {}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 4))},
+            {new Object[]{un(new int[][]{{2}, {}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2))}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

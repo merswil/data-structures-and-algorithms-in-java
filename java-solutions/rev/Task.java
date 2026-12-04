@@ -11,16 +11,18 @@ public class Task {
     // Reverse a directed graph.  Cost: O(n + e)
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
-        Vertex[] copy = new Vertex[G.size()];  // copy[i] = the vertex of R that matches vertex i of G
+        // copy.get(v) = the vertex of R that matches vertex v of G
+        Map<Vertex, Vertex> copy = new HashMap<>();
         // Same vertices, same numbers
         for (Vertex v : G.vertices()) {
-            copy[v.getIndex()] = R.addVertex(v.getLabel());
-            copy[v.getIndex()].setIndex(v.getIndex());
+            Vertex c = R.addVertex(v.getLabel());
+            c.setIndex(v.getIndex());
+            copy.put(v, c);
         }
         // Every edge turned around: u -> w in G becomes w -> u in R
         for (Edge e : G.edges()) {
-            Vertex u = copy[e.getStartPoint().getIndex()];
-            Vertex w = copy[e.getEndPoint().getIndex()];
+            Vertex u = copy.get(e.getStartPoint());
+            Vertex w = copy.get(e.getEndPoint());
             w.addEdge(u);
         }
         return R;
@@ -92,15 +94,15 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        int[][] r = new int[g.size()][];
+        List<List<Integer>> r = new ArrayList<List<Integer>>();
         for (Vertex v : g.vertices()) {
             List<Integer> l = new ArrayList<Integer>();
             for (Vertex w : v.neighbors())
                 l.add(w.getIndex());
             Collections.sort(l);
-            r[v.getIndex()] = new int[l.size()];
-            for (int i = 0; i < r[v.getIndex()].length; i++)
-                r[v.getIndex()][i] = l.get(i);
+            while (r.size() <= v.getIndex())
+                r.add(null);
+            r.set(v.getIndex(), l);
         }
         return r;
     }
@@ -139,17 +141,17 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, new int[][]{{}, {0}, {0, 1}}},
-            {new Object[]{di(new int[][]{{2}, {}, {}, {0}})}, new int[][]{{3}, {}, {0}, {}}},
-            {new Object[]{di(new int[][]{{1, 3}, {2}, {1, 3}, {}})}, new int[][]{{}, {0, 2}, {1}, {0, 2}}},
-            {new Object[]{di(new int[][]{{}, {0}})}, new int[][]{{1}, {}}},
-            {new Object[]{di(new int[][]{{1, 2}, {}, {1}, {1}})}, new int[][]{{}, {0, 2, 3}, {0}, {}}},
-            {new Object[]{di(new int[][]{{}, {0}, {0}})}, new int[][]{{1, 2}, {}, {}}},
-            {new Object[]{di(new int[][]{{1}, {3, 4, 5}, {1}, {}, {3}, {1, 3}})}, new int[][]{{}, {0, 2, 5}, {}, {1, 4, 5}, {1}, {1}}},
-            {new Object[]{di(new int[][]{{1}, {0}})}, new int[][]{{1}, {0}}},
-            {new Object[]{di(new int[][]{{1, 2, 4}, {}, {0, 4, 6}, {6}, {1, 5}, {1, 6}, {}})}, new int[][]{{2}, {0, 4, 5}, {0}, {}, {0, 2}, {4}, {2, 3, 5}}},
-            {new Object[]{di(new int[][]{{}, {}})}, new int[][]{{}, {}}},
-            {new Object[]{di(new int[][]{{}})}, new int[][]{{}}}
+            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>(), Arrays.<Integer>asList(0), Arrays.<Integer>asList(0, 1))},
+            {new Object[]{di(new int[][]{{2}, {}, {}, {0}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(3), new ArrayList<Integer>(), Arrays.<Integer>asList(0), new ArrayList<Integer>())},
+            {new Object[]{di(new int[][]{{1, 3}, {2}, {1, 3}, {}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>(), Arrays.<Integer>asList(0, 2), Arrays.<Integer>asList(1), Arrays.<Integer>asList(0, 2))},
+            {new Object[]{di(new int[][]{{}, {0}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1), new ArrayList<Integer>())},
+            {new Object[]{di(new int[][]{{1, 2}, {}, {1}, {1}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>(), Arrays.<Integer>asList(0, 2, 3), Arrays.<Integer>asList(0), new ArrayList<Integer>())},
+            {new Object[]{di(new int[][]{{}, {0}, {0}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 2), new ArrayList<Integer>(), new ArrayList<Integer>())},
+            {new Object[]{di(new int[][]{{1}, {3, 4, 5}, {1}, {}, {3}, {1, 3}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>(), Arrays.<Integer>asList(0, 2, 5), new ArrayList<Integer>(), Arrays.<Integer>asList(1, 4, 5), Arrays.<Integer>asList(1), Arrays.<Integer>asList(1))},
+            {new Object[]{di(new int[][]{{1}, {0}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1), Arrays.<Integer>asList(0))},
+            {new Object[]{di(new int[][]{{1, 2, 4}, {}, {0, 4, 6}, {6}, {1, 5}, {1, 6}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2), Arrays.<Integer>asList(0, 4, 5), Arrays.<Integer>asList(0), new ArrayList<Integer>(), Arrays.<Integer>asList(0, 2), Arrays.<Integer>asList(4), Arrays.<Integer>asList(2, 3, 5))},
+            {new Object[]{di(new int[][]{{}, {}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>(), new ArrayList<Integer>())},
+            {new Object[]{di(new int[][]{{}})}, Arrays.<List<Integer>>asList(new ArrayList<Integer>())}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -10,23 +10,26 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // DP from the exam: f(n,k) = f(n−k,k) + f(n,k+1).  Cost: O(n²)
     static int countPartitions(int n) {
-        // f[m][k] = number of ways to write m as a sum of parts that are all at least k
-        int[][] f = new int[n + 1][n + 2];
+        // f.get(m).get(k) = number of ways to write m as a sum of parts that are all at least k
+        List<List<Integer>> f = new ArrayList<>();
+        for (int m = 0; m <= n; m++) {
+            f.add(new ArrayList<Integer>(Collections.nCopies(n + 2, 0)));
+        }
         for (int k = n; k >= 1; k--) {
             for (int m = 1; m <= n; m++) {
-                // no part can be that large
                 if (k > m) {
-                    f[m][k] = 0;
-                // just the single part m
+                    // no part can be that large
+                    f.get(m).set(k, 0);
                 } else if (k == m) {
-                    f[m][k] = 1;
+                    // just the single part m
+                    f.get(m).set(k, 1);
                 } else {
                     // use a part k (then parts of at least k again) or do not use k (parts of at least k + 1)
-                    f[m][k] = f[m - k][k] + f[m][k + 1];
+                    f.get(m).set(k, f.get(m - k).get(k) + f.get(m).get(k + 1));
                 }
             }
         }
-        return f[n][1];
+        return f.get(n).get(1);
     }
     // ===== YOUR CODE ENDS HERE =====
 
