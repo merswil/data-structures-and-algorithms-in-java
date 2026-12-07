@@ -10,25 +10,24 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Topological order (smallest first).  Cost: O(n² + e)
     static List<Integer> topoOrder(DiGraph G) {
-        // indeg = number of edges coming into each vertex
-        Map<Vertex, Integer> indeg = new HashMap<>();
+        // the weight of a vertex counts the edges that still come into it
         for (Vertex v : G.vertices()) {
-            indeg.put(v, 0);
+            v.setWeight(0);
         }
         for (Edge e : G.edges()) {
-            indeg.put(e.getEndPoint(), indeg.get(e.getEndPoint()) + 1);
+            e.getEndPoint().setWeight(e.getEndPoint().getWeight() + 1);
         }
         // ready = vertices with no unprocessed incoming edge
-        List<Vertex> ready = new ArrayList<>();
+        LinkedList<Vertex> ready = new LinkedList<Vertex>();
         for (Vertex v : G.vertices()) {
-            if (indeg.get(v) == 0) {
+            if (v.getWeight() == 0) {
                 ready.add(v);
             }
         }
-        List<Integer> order = new ArrayList<>();
+        LinkedList<Integer> order = new LinkedList<Integer>();
         while (!ready.isEmpty()) {
             // take the ready vertex with the smallest number
-            Vertex u = ready.get(0);
+            Vertex u = ready.getFirst();
             for (Vertex x : ready) {
                 if (x.getIndex() < u.getIndex()) {
                     u = x;
@@ -38,8 +37,8 @@ public class Task {
             order.add(u.getIndex());
             // removing u removes its outgoing edges, so its neighbours may become ready
             for (Vertex w : u.neighbors()) {
-                indeg.put(w, indeg.get(w) - 1);
-                if (indeg.get(w) == 0) {
+                w.setWeight(w.getWeight() - 1);
+                if (w.getWeight() == 0) {
                     ready.add(w);
                 }
             }
@@ -48,7 +47,7 @@ public class Task {
         if (order.size() == G.size()) {
             return order;
         }
-        return new ArrayList<Integer>();
+        return new LinkedList<Integer>();
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -117,15 +116,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

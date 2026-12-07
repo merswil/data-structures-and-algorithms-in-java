@@ -10,22 +10,22 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // List all paths in a DAG.  Cost: O(number of paths · path length)
     static List<List<Integer>> allPaths(DiGraph G, Vertex s, Vertex t) {
-        List<List<Integer>> result = new ArrayList<List<Integer>>();  // the finished paths
-        List<Integer> path = new ArrayList<Integer>();  // the path we are building now
+        LinkedList<List<Integer>> result = new LinkedList<List<Integer>>();  // the finished paths
+        LinkedList<Integer> path = new LinkedList<Integer>();  // the path we are building now
         path.add(s.getIndex());
         extend(s, t, path, result);
         return result;
     }
-    static void extend(Vertex v, Vertex t, List<Integer> path, List<List<Integer>> result) {
+    static void extend(Vertex v, Vertex t, LinkedList<Integer> path, LinkedList<List<Integer>> result) {
         if (v == t) {
             // Reached t: store a COPY of the path (the list keeps changing afterwards)
-            result.add(new ArrayList<Integer>(path));
+            result.add(new LinkedList<Integer>(path));
             return;
         }
         for (Vertex w : v.neighbors()) {
             path.add(w.getIndex());  // step to w
             extend(w, t, path, result);
-            path.remove(path.size() - 1);  // step back (backtracking), then try the next neighbour
+            path.removeLast();  // step back (backtracking), then try the next neighbour
         }
     }
     // ===== YOUR CODE ENDS HERE =====
@@ -95,15 +95,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

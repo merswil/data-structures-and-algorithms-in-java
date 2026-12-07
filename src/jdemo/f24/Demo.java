@@ -28,17 +28,17 @@ public class Demo {
     public static void main(String[] args) {
         int n = 6;
         int[][] edges = {{0, 1}, {1, 2}, {2, 0}, {1, 3}, {3, 4}, {4, 3}, {4, 5}};
-        List<List<Integer>> g = new ArrayList<>(), gr = new ArrayList<>();
+        List<List<Integer>> g = new LinkedList<>(), gr = new LinkedList<>();
         for (int i = 0; i < n; i++) {
-            g.add(new ArrayList<>());
-            gr.add(new ArrayList<>());
+            g.add(new LinkedList<>());
+            gr.add(new LinkedList<>());
         }
         for (int[] e : edges) {
             g.get(e[0]).add(e[1]);
             gr.get(e[1]).add(e[0]);
         }  // gr = all edges reversed
 
-        Deque<Integer> finished = new ArrayDeque<>();
+        Deque<Integer> finished = new LinkedList<>();
         boolean[] seen = new boolean[n];
         for (int v = 0; v < n; v++)
             if (!seen[v])
@@ -53,7 +53,7 @@ public class Demo {
         for (int v : finished) {  // iterating a stack from the top = decreasing finishing time
             if (seen[v])
                 continue;
-            List<Integer> comp = new ArrayList<>();
+            List<Integer> comp = new LinkedList<>();
             dfs2(gr, v, seen, comp);
             StringBuilder sb = new StringBuilder();
             for (int x : comp)

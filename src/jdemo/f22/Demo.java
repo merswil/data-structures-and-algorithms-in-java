@@ -13,9 +13,9 @@ public class Demo {
         int[][] edges = {{0, 1, 4}, {1, 2, 3}, {0, 2, 7}, {0, 3, 2}};  // {u, v, weight}
 
         // 1) Adjacency LIST: for each vertex only its real neighbours. Memory Θ(V + E).
-        List<List<int[]>> adj = new ArrayList<>();
+        List<List<int[]>> adj = new LinkedList<>();
         for (int i = 0; i < N; i++)
-            adj.add(new ArrayList<>());
+            adj.add(new LinkedList<>());
         for (int[] e : edges) {
             adj.get(e[0]).add(new int[] {e[1], e[2]});
             adj.get(e[1]).add(new int[] {e[0], e[2]});

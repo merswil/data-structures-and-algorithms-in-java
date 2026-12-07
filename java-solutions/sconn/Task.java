@@ -39,15 +39,14 @@ public class Task {
     }
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
-        Map<Vertex, Vertex> copy = new HashMap<>();
+        Vertex[] copy = new Vertex[G.size()];
         for (Vertex v : G.vertices()) {
-            Vertex c = R.addVertex(v.getLabel());
-            c.setIndex(v.getIndex());
-            copy.put(v, c);
+            copy[v.getIndex()] = R.addVertex(v.getLabel());
+            copy[v.getIndex()].setIndex(v.getIndex());
         }
         for (Edge e : G.edges()) {
-            Vertex u = copy.get(e.getStartPoint());
-            Vertex w = copy.get(e.getEndPoint());
+            Vertex u = copy[e.getStartPoint().getIndex()];
+            Vertex w = copy[e.getEndPoint().getIndex()];
             w.addEdge(u);  // the edge turned around
         }
         return R;
@@ -119,15 +118,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

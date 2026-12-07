@@ -9,9 +9,9 @@ public class Demo {
         String names = "sabcdefg";
         int n = 8;
         int[][] edges = {{0, 1}, {0, 2}, {0, 3}, {1, 4}, {3, 5}, {4, 6}, {5, 7}, {2, 4}, {2, 5}, {1, 2}};
-        List<List<Integer>> adj = new ArrayList<>();
+        List<List<Integer>> adj = new LinkedList<>();
         for (int i = 0; i < n; i++)
-            adj.add(new ArrayList<>());
+            adj.add(new LinkedList<>());
         for (int[] e : edges) {
             adj.get(e[0]).add(e[1]);
             adj.get(e[1]).add(e[0]);
@@ -20,7 +20,7 @@ public class Demo {
         int[] level = new int[n], pred = new int[n];
         Arrays.fill(level, -1);  // -1 = not discovered yet (WHITE)
         Arrays.fill(pred, -1);
-        Deque<Integer> queue = new ArrayDeque<>();
+        Deque<Integer> queue = new LinkedList<>();
         level[0] = 0;  // colour the start when it ENTERS the queue
         queue.add(0);
 

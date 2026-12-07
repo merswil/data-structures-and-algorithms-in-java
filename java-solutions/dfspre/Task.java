@@ -13,17 +13,17 @@ public class Task {
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
         }
-        List<Integer> order = new ArrayList<>();
-        visit(start, order);
+        LinkedList<Integer> order = new LinkedList<Integer>();
+        dfs(start, order);
         return order;
     }
-    static void visit(Vertex v, List<Integer> order) {
+    static void dfs(Vertex v, LinkedList<Integer> order) {
         v.setColor(DiGraph.GRAY);
         // first visit: pre-order
         order.add(v.getIndex());
         for (Vertex w : v.neighbors()) {
             if (w.getColor() == DiGraph.WHITE) {
-                visit(w, order);
+                dfs(w, order);
             }
         }
         v.setColor(DiGraph.BLACK);
@@ -95,15 +95,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

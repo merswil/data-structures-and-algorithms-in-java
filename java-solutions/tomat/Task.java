@@ -9,15 +9,12 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Adjacency list to adjacency matrix.  Cost: O(n²)
-    static List<List<Integer>> toMatrix(DiGraph G) {
+    static int[][] toMatrix(DiGraph G) {
         int n = G.size();
-        // m.get(u).get(v) = 1 when there is an edge from u to v
-        List<List<Integer>> m = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            m.add(new ArrayList<Integer>(Collections.nCopies(n, 0)));
-        }
+        // m[u][v] = 1 when there is an edge from u to v
+        int[][] m = new int[n][n];
         for (Edge e : G.edges()) {
-            m.get(e.getStartPoint().getIndex()).set(e.getEndPoint().getIndex(), 1);
+            m[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()] = 1;
         }
         return m;
     }
@@ -88,15 +85,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }
@@ -135,18 +134,18 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 1), Arrays.<Integer>asList(0, 0, 1), Arrays.<Integer>asList(0, 0, 0))},
-            {new Object[]{di(new int[][]{{}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0))},
-            {new Object[]{di(new int[][]{{}, {0, 3}, {1}, {1, 2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0, 0), Arrays.<Integer>asList(1, 0, 0, 1), Arrays.<Integer>asList(0, 1, 0, 0), Arrays.<Integer>asList(0, 1, 1, 0))},
-            {new Object[]{di(new int[][]{{1}, {0}, {1}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 0), Arrays.<Integer>asList(1, 0, 0, 0), Arrays.<Integer>asList(0, 1, 0, 0), Arrays.<Integer>asList(0, 0, 0, 0))},
-            {new Object[]{di(new int[][]{{}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0), Arrays.<Integer>asList(1, 0, 0), Arrays.<Integer>asList(0, 0, 0))},
-            {new Object[]{di(new int[][]{{3, 4}, {3}, {3, 4, 6}, {1, 6}, {3, 5, 6}, {1, 2}, {1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0, 1, 1, 0, 0), Arrays.<Integer>asList(0, 0, 0, 1, 0, 0, 0), Arrays.<Integer>asList(0, 0, 0, 1, 1, 0, 1), Arrays.<Integer>asList(0, 1, 0, 0, 0, 0, 1), Arrays.<Integer>asList(0, 0, 0, 1, 0, 1, 1), Arrays.<Integer>asList(0, 1, 1, 0, 0, 0, 0), Arrays.<Integer>asList(0, 1, 0, 0, 0, 0, 0))},
-            {new Object[]{di(new int[][]{{}, {0}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0), Arrays.<Integer>asList(1, 0, 0), Arrays.<Integer>asList(0, 0, 0))},
-            {new Object[]{di(new int[][]{{}, {2, 4}, {}, {}, {3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 0, 1, 0, 1), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 0, 0, 1, 0))},
-            {new Object[]{di(new int[][]{{}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0))},
-            {new Object[]{di(new int[][]{{1}, {4}, {0, 1, 4, 5, 6}, {5, 6}, {3, 6}, {0, 6}, {0, 1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 0, 0, 0, 1, 0, 0), Arrays.<Integer>asList(1, 1, 0, 0, 1, 1, 1), Arrays.<Integer>asList(0, 0, 0, 0, 0, 1, 1), Arrays.<Integer>asList(0, 0, 0, 1, 0, 0, 1), Arrays.<Integer>asList(1, 0, 0, 0, 0, 0, 1), Arrays.<Integer>asList(1, 1, 0, 0, 0, 0, 0))},
-            {new Object[]{di(new int[][]{{1, 4}, {0, 4}, {0, 3}, {}, {2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 0, 1), Arrays.<Integer>asList(1, 0, 0, 0, 1), Arrays.<Integer>asList(1, 0, 0, 1, 0), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 0, 1, 0, 0))},
-            {new Object[]{di(new int[][]{{}, {0}, {0, 4}, {}, {0, 2, 3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(1, 0, 0, 0, 0), Arrays.<Integer>asList(1, 0, 0, 0, 1), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(1, 0, 1, 1, 0))}
+            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, new int[][]{{0, 1, 1}, {0, 0, 1}, {0, 0, 0}}},
+            {new Object[]{di(new int[][]{{}})}, new int[][]{{0}}},
+            {new Object[]{di(new int[][]{{}, {0, 3}, {1}, {1, 2}})}, new int[][]{{0, 0, 0, 0}, {1, 0, 0, 1}, {0, 1, 0, 0}, {0, 1, 1, 0}}},
+            {new Object[]{di(new int[][]{{1}, {0}, {1}, {}})}, new int[][]{{0, 1, 0, 0}, {1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 0}}},
+            {new Object[]{di(new int[][]{{}, {0}, {}})}, new int[][]{{0, 0, 0}, {1, 0, 0}, {0, 0, 0}}},
+            {new Object[]{di(new int[][]{{3, 4}, {3}, {3, 4, 6}, {1, 6}, {3, 5, 6}, {1, 2}, {1}})}, new int[][]{{0, 0, 0, 1, 1, 0, 0}, {0, 0, 0, 1, 0, 0, 0}, {0, 0, 0, 1, 1, 0, 1}, {0, 1, 0, 0, 0, 0, 1}, {0, 0, 0, 1, 0, 1, 1}, {0, 1, 1, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0, 0}}},
+            {new Object[]{di(new int[][]{{}, {0}, {}})}, new int[][]{{0, 0, 0}, {1, 0, 0}, {0, 0, 0}}},
+            {new Object[]{di(new int[][]{{}, {2, 4}, {}, {}, {3}})}, new int[][]{{0, 0, 0, 0, 0}, {0, 0, 1, 0, 1}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 1, 0}}},
+            {new Object[]{di(new int[][]{{}})}, new int[][]{{0}}},
+            {new Object[]{di(new int[][]{{1}, {4}, {0, 1, 4, 5, 6}, {5, 6}, {3, 6}, {0, 6}, {0, 1}})}, new int[][]{{0, 1, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 1, 0, 0}, {1, 1, 0, 0, 1, 1, 1}, {0, 0, 0, 0, 0, 1, 1}, {0, 0, 0, 1, 0, 0, 1}, {1, 0, 0, 0, 0, 0, 1}, {1, 1, 0, 0, 0, 0, 0}}},
+            {new Object[]{di(new int[][]{{1, 4}, {0, 4}, {0, 3}, {}, {2}})}, new int[][]{{0, 1, 0, 0, 1}, {1, 0, 0, 0, 1}, {1, 0, 0, 1, 0}, {0, 0, 0, 0, 0}, {0, 0, 1, 0, 0}}},
+            {new Object[]{di(new int[][]{{}, {0}, {0, 4}, {}, {0, 2, 3}})}, new int[][]{{0, 0, 0, 0, 0}, {1, 0, 0, 0, 0}, {1, 0, 0, 0, 1}, {0, 0, 0, 0, 0}, {1, 0, 1, 1, 0}}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

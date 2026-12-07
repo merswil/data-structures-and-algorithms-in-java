@@ -10,19 +10,19 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // DP from the exam: f(n) = 1 + min{ f(n−1), f(n/2), f(n/3) }.  Cost: O(n)
     static int stepsToOne(int n) {
-        // f.get(i) = fewest steps from i to 1
-        List<Integer> f = new ArrayList<>(Collections.nCopies(n + 1, 0));
+        // f[i] = fewest steps from i to 1
+        int[] f = new int[n + 1];  // f[1] = 0
         for (int i = 2; i <= n; i++) {
-            int best = f.get(i - 1);
+            int best = f[i - 1];
             if (i % 2 == 0) {
-                best = Math.min(best, f.get(i / 2));
+                best = Math.min(best, f[i / 2]);
             }
             if (i % 3 == 0) {
-                best = Math.min(best, f.get(i / 3));
+                best = Math.min(best, f[i / 3]);
             }
-            f.set(i, 1 + best);
+            f[i] = 1 + best;
         }
-        return f.get(n);
+        return f[n];
     }
     // ===== YOUR CODE ENDS HERE =====
 

@@ -12,9 +12,9 @@ module.exports = function (h) {
 
   /* ---------------- complexity ---------------- */
   X('gsort', 'f12', 1, 'Sort the classes by growth', 'sortByGrowth', 'names:String[]', 'String[]',
-    'The list holds some of these class names: <code>"1"</code>, <code>"log n"</code>, <code>"sqrt n"</code>, <code>"n"</code>, <code>"n log n"</code>, <code>"n^2"</code>, <code>"n^3"</code>, <code>"2^n"</code>, <code>"n!"</code>. Return them sorted from the slowest growing to the fastest growing (the ladder of classes).',
+    'The array holds some of these class names: <code>"1"</code>, <code>"log n"</code>, <code>"sqrt n"</code>, <code>"n"</code>, <code>"n log n"</code>, <code>"n^2"</code>, <code>"n^3"</code>, <code>"2^n"</code>, <code>"n!"</code>. Return them sorted from the slowest growing to the fastest growing (the ladder of classes).',
     'sortByGrowth(["n^2","1","2^n","n"])  →  ["1","n","n^2","2^n"]',
-    ['Write the ladder once, as a list, in the correct order.', 'Sort by the position of each name in that list.'],
+    ['Write the ladder once, as an array, in the correct order.', 'Sort by the position of each name in that array.'],
     'function sortByGrowth(names) {\n  const ladder = ["1", "log n", "sqrt n", "n", "n log n", "n^2", "n^3", "2^n", "n!"];\n  return names.slice().sort((a, b) => ladder.indexOf(a) - ladder.indexOf(b));\n}',
     'O(k log k)', function (r) { return [[['n^2', '1', '2^n', 'n']]].concat(many(9, function () { return [pick(r, ri(r, 3, 9))]; })); });
 
@@ -47,7 +47,7 @@ module.exports = function (h) {
     'best O(1), worst O(n)', function (r) { return [[[4, 8, 15, 16], 15], [[4, 8, 15, 16], 99], [[], 1], [[7], 7]].concat(many(10, function () { var a = intArr(r, ri(r, 1, 10), 1, 20); return [a, r() < 0.7 ? a[ri(r, 0, a.length - 1)] : 99]; })); });
 
   X('bin', 'f15', 2, 'Comparisons of binary search', 'binarySearchCost', 'arr:int[], key:int', 'int',
-    'The list is sorted. Binary search keeps lo = 0, hi = n − 1 and repeats: mid = floor((lo+hi)/2); this round counts as <b>one</b> comparison; if arr[mid] == key stop, if arr[mid] &lt; key then lo = mid + 1, else hi = mid − 1. Return the number of rounds executed (0 for an empty list).',
+    'The array is sorted. Binary search keeps lo = 0, hi = n − 1 and repeats: mid = floor((lo+hi)/2); this round counts as <b>one</b> comparison; if arr[mid] == key stop, if arr[mid] &lt; key then lo = mid + 1, else hi = mid − 1. Return the number of rounds executed (0 for an empty array).',
     'binarySearchCost([1,3,5,7,9,11,13], 13)  →  3      binarySearchCost([1,3,5,7,9,11,13], 4)  →  3',
     ['Write the loop exactly as described and count the rounds.', 'Worst case is about log₂(n) + 1 rounds.'],
     'function binarySearchCost(arr, key) {\n  let lo = 0, hi = arr.length - 1, rounds = 0;\n  while (lo <= hi) {\n    rounds++;\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === key) return rounds;\n    if (arr[mid] < key) lo = mid + 1; else hi = mid - 1;\n  }\n  return rounds;\n}',
@@ -71,7 +71,7 @@ module.exports = function (h) {
   X('fibc', 'f21', 2, 'How many calls does naive Fibonacci make?', 'fibCalls', 'n:int', 'int',
     'The function <code>fib(n) { if (n &lt; 2) return n; return fib(n−1) + fib(n−2); }</code> calls itself recursively. Return the total number of calls (including the first one) made by <code>fib(n)</code>. Do not simulate for big n: use the recurrence calls(n) = 1 + calls(n−1) + calls(n−2).',
     'fibCalls(5)  →  15      fibCalls(10)  →  177',
-    ['calls(0) = calls(1) = 1.', 'Fill a list bottom-up: it is exactly the idea of dynamic programming.'],
+    ['calls(0) = calls(1) = 1.', 'Fill an array bottom-up: it is exactly the idea of dynamic programming.'],
     'function fibCalls(n) {\n  const c = [1, 1];\n  for (let i = 2; i <= n; i++) c.push(1 + c[i - 1] + c[i - 2]);\n  return c[n];\n}',
     'O(n) (the answer itself grows exponentially)', function () { return [[0], [1], [2], [5], [10], [20], [30]]; });
 
@@ -79,12 +79,12 @@ module.exports = function (h) {
   X('tomat', 'f22', 1, 'Adjacency list to adjacency matrix', 'toMatrix', 'adj:int[][]', 'int[][]',
     'Convert a directed graph given as adjacency lists into an adjacency matrix: <code>m[u][v] = 1</code> if there is an edge u → v, otherwise 0.',
     'toMatrix([[1,2],[2],[]])  →  [[0,1,1],[0,0,1],[0,0,0]]',
-    ['Create an n × n list of lists, filled with zeros.', 'For every u and every w in adj[u] set m[u][w] = 1.'],
+    ['Create an n × n array of zeros.', 'For every u and every w in adj[u] set m[u][w] = 1.'],
     'function toMatrix(adj) {\n  const n = adj.length;\n  const m = Array.from({ length: n }, () => new Array(n).fill(0));\n  for (let u = 0; u < n; u++) for (const w of adj[u]) m[u][w] = 1;\n  return m;\n}',
     'O(V²)', function (r) { return [[[[1, 2], [2], []]], [[[]]]].concat(many(10, function () { return [dirAdj(r, ri(r, 1, 7), 0.3)]; })); });
 
   X('indeg', 'f22', 1, 'In-degrees and out-degrees', 'degrees', 'adj:int[][]', 'int[][]',
-    'Return <code>[inDeg, outDeg]</code>: two lists where <code>inDeg[v]</code> is the number of edges that end in v and <code>outDeg[v]</code> the number of edges that start in v (directed graph).',
+    'Return <code>[inDeg, outDeg]</code>: two arrays where <code>inDeg[v]</code> is the number of edges that end in v and <code>outDeg[v]</code> the number of edges that start in v (directed graph).',
     'degrees([[1,2],[2],[]])  →  [[0,1,2],[2,1,0]]',
     ['outDeg[v] is just adj[v].length.', 'Count in-degrees by looking at every edge once.'],
     'function degrees(adj) {\n  const inDeg = new Array(adj.length).fill(0);\n  for (const row of adj) for (const w of row) inDeg[w]++;\n  return [inDeg, adj.map(row => row.length)];\n}',
@@ -108,7 +108,7 @@ module.exports = function (h) {
   X('path', 'f23', 1, 'Is there a path from s to t?', 'hasPath', 'adj:int[][], s:int, t:int', 'boolean',
     'Directed graph as adjacency lists. Return <code>true</code> if t can be reached from s (every vertex reaches itself).',
     'hasPath([[1],[2],[],[0]], 0, 2)  →  true      hasPath([[1],[2],[],[0]], 0, 3)  →  false',
-    ['Run a DFS or BFS from s with a seen set.', 'Return seen[t].'],
+    ['Run a DFS or BFS from s with a seen array.', 'Return seen[t].'],
     'function hasPath(adj, s, t) {\n  const seen = new Array(adj.length).fill(false);\n  (function dfs(v) { seen[v] = true; for (const w of adj[v]) if (!seen[w]) dfs(w); })(s);\n  return seen[t];\n}',
     'O(V + E)', function (r) { return [[[[1], [2], [], [0]], 0, 2], [[[1], [2], [], [0]], 0, 3]].concat(many(11, function () { var n = ri(r, 2, 9); return [dirAdj(r, n, 0.18), ri(r, 0, n - 1), ri(r, 0, n - 1)]; })); });
 
@@ -181,7 +181,7 @@ module.exports = function (h) {
 
   /* ---------------- BFS ---------------- */
   X('maze', 'f34', 2, 'Shortest way through a maze', 'mazeSteps', 'grid:String[]', 'int',
-    'The maze is a list of strings; <code>#</code> is a wall, <code>.</code> a free cell. Moving one step up, down, left or right costs 1. Return the fewest steps from the top-left cell to the bottom-right cell, or −1 if there is no way. (BFS on a grid: the cells are the vertices.)',
+    'The maze is an array of strings; <code>#</code> is a wall, <code>.</code> a free cell. Moving one step up, down, left or right costs 1. Return the fewest steps from the top-left cell to the bottom-right cell, or −1 if there is no way. (BFS on a grid: the cells are the vertices.)',
     'mazeSteps(["..#","#..","..."])  →  4',
     ['Store (row, col) pairs in the queue and a dist grid filled with −1.', 'Look at the four neighbours; skip cells outside the grid, walls and cells already seen.'],
     'function mazeSteps(grid) {\n  const R = grid.length, C = grid[0].length;\n  if (grid[0][0] === "#" || grid[R - 1][C - 1] === "#") return -1;\n  const dist = grid.map(row => new Array(C).fill(-1));\n  dist[0][0] = 0;\n  const q = [[0, 0]];\n  for (let h = 0; h < q.length; h++) {\n    const [r, c] = q[h];\n    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const nr = r + dr, nc = c + dc;\n      if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr][nc] === "#" || dist[nr][nc] !== -1) continue;\n      dist[nr][nc] = dist[r][c] + 1;\n      q.push([nr, nc]);\n    }\n  }\n  return dist[R - 1][C - 1];\n}',
@@ -235,14 +235,14 @@ module.exports = function (h) {
   X('knap', 'f43', 3, '0/1 knapsack', 'knapsack', 'weights:int[], values:int[], cap:int', 'int',
     'Item i has weight weights[i] and value values[i]. Each item can be taken at most once. Return the largest total value whose total weight is at most cap. Dynamic programming: best[c] = best value with capacity c; for each item go through c from cap down to its weight.',
     'knapsack([1,3,4,5], [1,4,5,7], 7)  →  9      (items of weight 3 and 4)',
-    ['best = list of cap + 1 zeros.', 'For every item, loop c from cap down to weights[i]: best[c] = max(best[c], best[c − w] + v). Going downwards uses every item once.'],
+    ['best = array of cap + 1 zeros.', 'For every item, loop c from cap down to weights[i]: best[c] = max(best[c], best[c − w] + v). Going downwards uses every item once.'],
     'function knapsack(weights, values, cap) {\n  const best = new Array(cap + 1).fill(0);\n  for (let i = 0; i < weights.length; i++)\n    for (let c = cap; c >= weights[i]; c--)\n      best[c] = Math.max(best[c], best[c - weights[i]] + values[i]);\n  return best[cap];\n}',
     'O(n · cap)', function (r) { return [[[1, 3, 4, 5], [1, 4, 5, 7], 7], [[], [], 5]].concat(many(11, function () { var n = ri(r, 1, 7); return [intArr(r, n, 1, 8), intArr(r, n, 1, 20), ri(r, 0, 20)]; })); });
 
   X('lis', 'f43', 2, 'Longest increasing subsequence', 'lisLength', 'arr:int[]', 'int',
     'Return the length of the longest strictly increasing subsequence (elements need not be next to each other, but keep their order). DP: len[i] = 1 + max(len[j]) over all j &lt; i with arr[j] &lt; arr[i].',
     'lisLength([10,9,2,5,3,7,101,18])  →  4      (2, 3, 7, 18)',
-    ['len[i] is the best subsequence that ENDS at position i.', 'The answer is the largest len[i] (0 for an empty list).'],
+    ['len[i] is the best subsequence that ENDS at position i.', 'The answer is the largest len[i] (0 for an empty array).'],
     'function lisLength(arr) {\n  const len = [];\n  let best = 0;\n  for (let i = 0; i < arr.length; i++) {\n    len[i] = 1;\n    for (let j = 0; j < i; j++) if (arr[j] < arr[i]) len[i] = Math.max(len[i], len[j] + 1);\n    best = Math.max(best, len[i]);\n  }\n  return best;\n}',
     'O(n²)', function (r) { return [[[10, 9, 2, 5, 3, 7, 101, 18]], [[]], [[5, 4, 3]]].concat(many(10, function () { return [intArr(r, ri(r, 1, 12), 1, 30)]; })); });
 
@@ -283,7 +283,7 @@ module.exports = function (h) {
     'O(n)', function (r) { return [['abcabcab'], ['abcd'], ['aaaa'], ['a']].concat(many(9, function () { return [rstr(r, ri(r, 1, 12), 'ab')]; })); });
 
   X('lcp', 'f52', 3, 'LCP array of a suffix array', 'lcpArray', 's:String', 'int[]',
-    'Build the suffix array SA of s. Return the list lcp where <code>lcp[0] = 0</code> and, for i ≥ 1, lcp[i] is the length of the longest common prefix of the suffixes starting at SA[i−1] and SA[i]. It tells how far neighbouring suffixes agree.',
+    'Build the suffix array SA of s. Return the array lcp where <code>lcp[0] = 0</code> and, for i ≥ 1, lcp[i] is the length of the longest common prefix of the suffixes starting at SA[i−1] and SA[i]. It tells how far neighbouring suffixes agree.',
     'lcpArray("banana")  →  [0, 1, 3, 0, 0, 2]',
     ['SA for banana is [5, 3, 1, 0, 4, 2]: suffixes a, ana, anana, banana, na, nana.', 'Compare neighbouring suffixes character by character.'],
     'function lcpArray(s) {\n  const sa = [];\n  for (let i = 0; i < s.length; i++) sa.push(i);\n  sa.sort((i, j) => (s.slice(i) < s.slice(j) ? -1 : 1));\n  const lcp = [0];\n  for (let k = 1; k < sa.length; k++) {\n    let a = sa[k - 1], b = sa[k], len = 0;\n    while (a + len < s.length && b + len < s.length && s[a + len] === s[b + len]) len++;\n    lcp.push(len);\n  }\n  return s.length ? lcp : [];\n}',

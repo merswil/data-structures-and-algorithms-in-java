@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static List<Integer> prefixFunction(String p) {
+    static int[] prefixFunction(String p) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -21,20 +21,20 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{"ababc"}, Arrays.<Integer>asList(0, 0, 1, 2, 0)},
-            {new Object[]{"aaaa"}, Arrays.<Integer>asList(0, 1, 2, 3)},
-            {new Object[]{"abcdef"}, Arrays.<Integer>asList(0, 0, 0, 0, 0, 0)},
-            {new Object[]{"abcabcabc"}, Arrays.<Integer>asList(0, 0, 0, 1, 2, 3, 4, 5, 6)},
-            {new Object[]{"a"}, Arrays.<Integer>asList(0)},
-            {new Object[]{"abbaabaaaaab"}, Arrays.<Integer>asList(0, 0, 0, 1, 1, 2, 1, 1, 1, 1, 1, 2)},
-            {new Object[]{"bababbbab"}, Arrays.<Integer>asList(0, 0, 1, 2, 3, 1, 1, 2, 3)},
-            {new Object[]{"baababbbaabaaa"}, Arrays.<Integer>asList(0, 0, 0, 1, 2, 1, 1, 1, 2, 3, 4, 5, 3, 0)},
-            {new Object[]{"baa"}, Arrays.<Integer>asList(0, 0, 0)},
-            {new Object[]{"aaaaabbb"}, Arrays.<Integer>asList(0, 1, 2, 3, 4, 0, 0, 0)},
-            {new Object[]{"baababaaabaab"}, Arrays.<Integer>asList(0, 0, 0, 1, 2, 1, 2, 3, 0, 1, 2, 3, 4)},
-            {new Object[]{"ababaabaa"}, Arrays.<Integer>asList(0, 0, 1, 2, 3, 1, 2, 3, 1)},
-            {new Object[]{"aababaaaabb"}, Arrays.<Integer>asList(0, 1, 0, 1, 0, 1, 2, 2, 2, 3, 0)},
-            {new Object[]{"abaaab"}, Arrays.<Integer>asList(0, 0, 1, 1, 1, 2)}
+            {new Object[]{"ababc"}, new int[]{0, 0, 1, 2, 0}},
+            {new Object[]{"aaaa"}, new int[]{0, 1, 2, 3}},
+            {new Object[]{"abcdef"}, new int[]{0, 0, 0, 0, 0, 0}},
+            {new Object[]{"abcabcabc"}, new int[]{0, 0, 0, 1, 2, 3, 4, 5, 6}},
+            {new Object[]{"a"}, new int[]{0}},
+            {new Object[]{"abbaabaaaaab"}, new int[]{0, 0, 0, 1, 1, 2, 1, 1, 1, 1, 1, 2}},
+            {new Object[]{"bababbbab"}, new int[]{0, 0, 1, 2, 3, 1, 1, 2, 3}},
+            {new Object[]{"baababbbaabaaa"}, new int[]{0, 0, 0, 1, 2, 1, 1, 1, 2, 3, 4, 5, 3, 0}},
+            {new Object[]{"baa"}, new int[]{0, 0, 0}},
+            {new Object[]{"aaaaabbb"}, new int[]{0, 1, 2, 3, 4, 0, 0, 0}},
+            {new Object[]{"baababaaabaab"}, new int[]{0, 0, 0, 1, 2, 1, 2, 3, 0, 1, 2, 3, 4}},
+            {new Object[]{"ababaabaa"}, new int[]{0, 0, 1, 2, 3, 1, 2, 3, 1}},
+            {new Object[]{"aababaaaabb"}, new int[]{0, 1, 0, 1, 0, 1, 2, 2, 2, 3, 0}},
+            {new Object[]{"abaaab"}, new int[]{0, 0, 1, 1, 1, 2}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

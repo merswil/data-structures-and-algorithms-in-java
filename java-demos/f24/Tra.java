@@ -30,7 +30,7 @@ public class Demo {
             r[e[1]].addEdge(r[e[0]]);
         }  // r is G reversed
 
-        List<Vertex> finish = new ArrayList<>();
+        List<Vertex> finish = new LinkedList<>();
         for (Vertex v : G.vertices())
             v.setColor(DiGraph.WHITE);
         for (Vertex v : G.vertices())
@@ -48,7 +48,7 @@ public class Demo {
             Vertex v = r[Arrays.asList(names).indexOf(finish.get(i).getLabel())];
             if (v.getColor() != DiGraph.WHITE)
                 continue;
-            List<Vertex> tree = new ArrayList<>();
+            List<Vertex> tree = new LinkedList<>();
             dfs(v, tree);
             StringBuilder t = new StringBuilder();
             for (Vertex u : tree)

@@ -14,7 +14,7 @@ public class Task {
         for (Vertex v : G.vertices()) {
             v.setColor(DiGraph.WHITE);
         }
-        List<Vertex> order = new ArrayList<Vertex>();
+        List<Vertex> order = new LinkedList<Vertex>();
         for (Vertex v : G.vertices()) {
             if (v.getColor() == DiGraph.WHITE) {
                 finish(v, order);
@@ -22,15 +22,14 @@ public class Task {
         }
         // PASS 2: depth-first search on the REVERSED graph, starting from the vertex that finished last
         DiGraph R = reverseGraph(G);
-        // inR.get(i) = vertex number i of R
-        Map<Integer, Vertex> inR = new HashMap<>();
+        Vertex[] inR = new Vertex[G.size()];  // inR[i] = vertex number i of R
         for (Vertex v : R.vertices()) {
-            inR.put(v.getIndex(), v);
+            inR[v.getIndex()] = v;
             v.setColor(DiGraph.WHITE);
         }
         int count = 0;
         for (int i = order.size() - 1; i >= 0; i--) {
-            Vertex v = inR.get(order.get(i).getIndex());
+            Vertex v = inR[order.get(i).getIndex()];
             if (v.getColor() == DiGraph.WHITE) {
                 count++;  // an unvisited vertex starts a new component
                 mark(v);  // everything this search reaches belongs to that component
@@ -57,15 +56,14 @@ public class Task {
     }
     static DiGraph reverseGraph(DiGraph G) {
         DiGraph R = new DiGraph();
-        Map<Vertex, Vertex> copy = new HashMap<>();
+        Vertex[] copy = new Vertex[G.size()];
         for (Vertex v : G.vertices()) {
-            Vertex c = R.addVertex(v.getLabel());
-            c.setIndex(v.getIndex());
-            copy.put(v, c);
+            copy[v.getIndex()] = R.addVertex(v.getLabel());
+            copy[v.getIndex()].setIndex(v.getIndex());
         }
         for (Edge e : G.edges()) {
-            Vertex u = copy.get(e.getStartPoint());
-            Vertex w = copy.get(e.getEndPoint());
+            Vertex u = copy[e.getStartPoint().getIndex()];
+            Vertex w = copy[e.getEndPoint().getIndex()];
             w.addEdge(u);  // the edge turned around
         }
         return R;
@@ -137,15 +135,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

@@ -9,7 +9,7 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // How many nodes does the trie have.  Cost: O(total length of the keys)
-    static int trieNodes(List<String> keys) {
+    static int trieNodes(String[] keys) {
         // every different prefix of every key is one node
         Set<String> prefixes = new HashSet<>();
         // the root
@@ -25,23 +25,23 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return trieNodes((List<String>) a[0]);
+        return trieNodes((String[]) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<String>asList("he", "she", "his", "hers")}, 10},
-            {new Object[]{new ArrayList<String>()}, 1},
-            {new Object[]{Arrays.<String>asList("ababb", "a", "aba", "aa", "bbb")}, 10},
-            {new Object[]{Arrays.<String>asList("aba", "bbaab", "aaaa")}, 12},
-            {new Object[]{Arrays.<String>asList("ab", "ababa")}, 6},
-            {new Object[]{Arrays.<String>asList("a")}, 2},
-            {new Object[]{Arrays.<String>asList("ab", "b", "aba", "aaabb", "a")}, 9},
-            {new Object[]{Arrays.<String>asList("a", "abbba")}, 6},
-            {new Object[]{Arrays.<String>asList("a", "aaa", "aabb")}, 6},
-            {new Object[]{Arrays.<String>asList("ab", "ab", "a", "bbab")}, 7},
-            {new Object[]{Arrays.<String>asList("b", "bba", "aba", "bba")}, 7},
-            {new Object[]{Arrays.<String>asList("bbba")}, 5}
+            {new Object[]{new String[]{"he", "she", "his", "hers"}}, 10},
+            {new Object[]{new String[]{}}, 1},
+            {new Object[]{new String[]{"ababb", "a", "aba", "aa", "bbb"}}, 10},
+            {new Object[]{new String[]{"aba", "bbaab", "aaaa"}}, 12},
+            {new Object[]{new String[]{"ab", "ababa"}}, 6},
+            {new Object[]{new String[]{"a"}}, 2},
+            {new Object[]{new String[]{"ab", "b", "aba", "aaabb", "a"}}, 9},
+            {new Object[]{new String[]{"a", "abbba"}}, 6},
+            {new Object[]{new String[]{"a", "aaa", "aabb"}}, 6},
+            {new Object[]{new String[]{"ab", "ab", "a", "bbab"}}, 7},
+            {new Object[]{new String[]{"b", "bba", "aba", "bba"}}, 7},
+            {new Object[]{new String[]{"bbba"}}, 5}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

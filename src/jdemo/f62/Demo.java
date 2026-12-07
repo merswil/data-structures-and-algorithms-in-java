@@ -8,8 +8,8 @@ import java.util.*;
 public class Demo {
     static final int T = 2;
     static class Node {
-        List<Integer> keys = new ArrayList<>();
-        List<Node> kids = new ArrayList<>();
+        List<Integer> keys = new LinkedList<>();
+        List<Node> kids = new LinkedList<>();
         boolean leaf() {
             return kids.isEmpty();
         }
@@ -49,9 +49,9 @@ public class Demo {
         if (!c.leaf())
             right.kids.addAll(c.kids.subList(mid + 1, c.kids.size()));
         int up = c.keys.get(mid);
-        c.keys = new ArrayList<>(c.keys.subList(0, mid));
+        c.keys = new LinkedList<>(c.keys.subList(0, mid));
         if (!c.leaf())
-            c.kids = new ArrayList<>(c.kids.subList(0, mid + 1));
+            c.kids = new LinkedList<>(c.kids.subList(0, mid + 1));
         parent.keys.add(i, up);
         parent.kids.add(i + 1, right);
         System.out.println("      split: key " + up + " moves up");

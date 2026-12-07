@@ -9,7 +9,7 @@ import java.util.*;
  * Flipping the edges along it makes the matching one edge bigger.
  */
 public class Demo {
-    static List<List<Integer>> adj = new ArrayList<>();
+    static List<List<Integer>> adj = new LinkedList<>();
     static int[] matchY = {-1, -1, -1};  // matchY[y] = the x currently matched to y, or -1 if y is free
 
     /**
@@ -32,7 +32,7 @@ public class Demo {
 
     public static void main(String[] args) {
         for (int i = 0; i < 3; i++)
-            adj.add(new ArrayList<>());
+            adj.add(new LinkedList<>());
         adj.get(0).add(0);
         adj.get(0).add(2);  // x1 - y1, x1 - y3
         adj.get(1).add(1);  // x2 - y2

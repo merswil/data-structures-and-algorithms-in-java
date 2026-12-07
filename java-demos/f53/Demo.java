@@ -33,7 +33,7 @@ public class Demo {
         System.out.println("edit distance = " + d[n][m]);
 
         // walk back from the corner and read off one cheapest edit script
-        List<String> script = new ArrayList<>();
+        List<String> script = new LinkedList<>();
         int i = n, j = m;
         while (i > 0 || j > 0) {
             if (i > 0 && j > 0 && d[i][j] == d[i - 1][j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1)) {

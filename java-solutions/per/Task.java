@@ -10,19 +10,19 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Smallest period of a string.  Cost: O(n)
     static int smallestPeriod(String s) {
-        List<Integer> f = new ArrayList<>(Collections.nCopies(s.length(), 0));
+        int[] f = new int[s.length()];
         int k = 0;
         for (int i = 1; i < s.length(); i++) {
             while (k > 0 && s.charAt(i) != s.charAt(k)) {
-                k = f.get(k - 1);
+                k = f[k - 1];
             }
             if (s.charAt(i) == s.charAt(k)) {
                 k++;
             }
-            f.set(i, k);
+            f[i] = k;
         }
         // the smallest period = length minus the longest border
-        return s.length() - f.get(s.length() - 1);
+        return s.length() - f[s.length() - 1];
     }
     // ===== YOUR CODE ENDS HERE =====
 

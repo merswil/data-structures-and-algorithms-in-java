@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int coinWays(List<Integer> coins, int sum) {
+    static int coinWays(int[] coins, int sum) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,24 +16,24 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return coinWays((List<Integer>) a[0], (int) a[1]);
+        return coinWays((int[]) a[0], (int) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<Integer>asList(1, 2, 5), 5}, 4},
-            {new Object[]{Arrays.<Integer>asList(2), 3}, 0},
-            {new Object[]{Arrays.<Integer>asList(3, 1), 0}, 1},
-            {new Object[]{Arrays.<Integer>asList(2, 1, 5), 22}, 34},
-            {new Object[]{Arrays.<Integer>asList(9, 5, 2, 3), 4}, 1},
-            {new Object[]{Arrays.<Integer>asList(6, 8), 1}, 0},
-            {new Object[]{Arrays.<Integer>asList(8, 9), 17}, 1},
-            {new Object[]{Arrays.<Integer>asList(5, 1, 2, 3), 6}, 8},
-            {new Object[]{Arrays.<Integer>asList(8, 5), 30}, 1},
-            {new Object[]{Arrays.<Integer>asList(8, 7), 16}, 1},
-            {new Object[]{Arrays.<Integer>asList(4, 3, 1), 8}, 6},
-            {new Object[]{Arrays.<Integer>asList(1, 3, 8), 18}, 12},
-            {new Object[]{Arrays.<Integer>asList(1, 3, 5), 12}, 9}
+            {new Object[]{new int[]{1, 2, 5}, 5}, 4},
+            {new Object[]{new int[]{2}, 3}, 0},
+            {new Object[]{new int[]{3, 1}, 0}, 1},
+            {new Object[]{new int[]{2, 1, 5}, 22}, 34},
+            {new Object[]{new int[]{9, 5, 2, 3}, 4}, 1},
+            {new Object[]{new int[]{6, 8}, 1}, 0},
+            {new Object[]{new int[]{8, 9}, 17}, 1},
+            {new Object[]{new int[]{5, 1, 2, 3}, 6}, 8},
+            {new Object[]{new int[]{8, 5}, 30}, 1},
+            {new Object[]{new int[]{8, 7}, 16}, 1},
+            {new Object[]{new int[]{4, 3, 1}, 8}, 6},
+            {new Object[]{new int[]{1, 3, 8}, 18}, 12},
+            {new Object[]{new int[]{1, 3, 5}, 12}, 9}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

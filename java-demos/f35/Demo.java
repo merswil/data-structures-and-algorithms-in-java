@@ -35,9 +35,9 @@ public class Demo {
 
     static void run(String title, int[][] edges) {
         int n = 4;
-        adj = new ArrayList<>();
+        adj = new LinkedList<>();
         for (int i = 0; i < n; i++)
-            adj.add(new ArrayList<>());
+            adj.add(new LinkedList<>());
         for (int[] e : edges) {
             adj.get(e[0]).add(e[1]);
             adj.get(e[1]).add(e[0]);

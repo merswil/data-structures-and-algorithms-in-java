@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int lightestCrossing(Graph G, List<Integer> S) {
+    static int lightestCrossing(Graph G, int[] S) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }
@@ -121,23 +123,23 @@ public class Task {
         return sb.toString();
     }
     static Object run(Object[] a) {
-        return lightestCrossing((Graph) a[0], (List<Integer>) a[1]);
+        return lightestCrossing((Graph) a[0], (int[]) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{unE(3, new int[][]{{0, 1, 5}, {1, 2, 2}, {0, 2, 7}}), Arrays.<Integer>asList(0, 1)}, 2},
-            {new Object[]{unE(8, new int[][]{{1, 4, 3}, {6, 3, 8}, {7, 0, 2}, {1, 2, 7}}), Arrays.<Integer>asList(5, 2, 0, 1, 7, 3, 6)}, 3},
-            {new Object[]{unE(6, new int[][]{{5, 2, 6}, {3, 1, 4}, {4, 3, 5}, {5, 3, 5}, {5, 1, 7}, {2, 4, 3}, {0, 3, 5}, {0, 5, 4}, {5, 4, 6}, {1, 0, 2}, {4, 1, 7}, {2, 3, 3}}), Arrays.<Integer>asList(3, 4, 1, 2, 5)}, 2},
-            {new Object[]{unE(3, new int[][]{{1, 2, 9}, {2, 0, 9}}), Arrays.<Integer>asList(0)}, 9},
-            {new Object[]{unE(3, new int[][]{{2, 0, 6}, {1, 2, 6}}), Arrays.<Integer>asList(0, 1)}, 6},
-            {new Object[]{unE(5, new int[][]{{3, 2, 9}, {0, 3, 6}, {3, 1, 6}, {0, 4, 9}, {2, 4, 3}, {1, 4, 7}, {4, 3, 6}, {1, 2, 1}, {0, 1, 4}, {2, 0, 1}}), Arrays.<Integer>asList(4, 0)}, 1},
-            {new Object[]{unE(6, new int[][]{{5, 2, 9}, {0, 5, 7}, {2, 3, 2}, {2, 1, 3}, {0, 3, 4}, {4, 0, 6}, {3, 4, 7}, {1, 3, 6}, {1, 0, 7}, {1, 4, 9}}), Arrays.<Integer>asList(0, 1, 2, 5, 4)}, 2},
-            {new Object[]{unE(5, new int[][]{{1, 2, 5}, {2, 4, 3}, {4, 1, 3}}), Arrays.<Integer>asList(1)}, 3},
-            {new Object[]{unE(9, new int[][]{{2, 0, 7}, {4, 2, 8}, {5, 6, 1}, {2, 8, 7}, {1, 5, 8}, {6, 0, 9}, {0, 3, 6}, {4, 5, 9}, {7, 2, 6}, {1, 3, 9}, {6, 4, 9}, {7, 1, 2}, {7, 3, 5}, {2, 3, 5}, {8, 4, 9}, {2, 6, 4}, {5, 0, 4}, {7, 8, 9}}), Arrays.<Integer>asList(0, 1, 2, 6)}, 1},
-            {new Object[]{unE(9, new int[][]{{8, 1, 3}, {2, 5, 3}, {4, 6, 8}, {8, 5, 9}, {1, 6, 3}, {7, 8, 5}}), Arrays.<Integer>asList(1, 0, 8)}, 3},
-            {new Object[]{unE(4, new int[][]{{3, 2, 7}, {0, 3, 4}, {3, 1, 2}, {0, 2, 7}}), Arrays.<Integer>asList(0, 2, 1)}, 2},
-            {new Object[]{unE(5, new int[][]{{0, 3, 6}, {3, 2, 3}, {3, 4, 7}, {4, 0, 2}, {1, 2, 4}, {4, 1, 5}, {4, 2, 4}, {0, 2, 3}, {3, 1, 2}, {0, 1, 1}}), Arrays.<Integer>asList(2)}, 3}
+            {new Object[]{unE(3, new int[][]{{0, 1, 5}, {1, 2, 2}, {0, 2, 7}}), new int[]{0, 1}}, 2},
+            {new Object[]{unE(8, new int[][]{{1, 4, 3}, {6, 3, 8}, {7, 0, 2}, {1, 2, 7}}), new int[]{5, 2, 0, 1, 7, 3, 6}}, 3},
+            {new Object[]{unE(6, new int[][]{{5, 2, 6}, {3, 1, 4}, {4, 3, 5}, {5, 3, 5}, {5, 1, 7}, {2, 4, 3}, {0, 3, 5}, {0, 5, 4}, {5, 4, 6}, {1, 0, 2}, {4, 1, 7}, {2, 3, 3}}), new int[]{3, 4, 1, 2, 5}}, 2},
+            {new Object[]{unE(3, new int[][]{{1, 2, 9}, {2, 0, 9}}), new int[]{0}}, 9},
+            {new Object[]{unE(3, new int[][]{{2, 0, 6}, {1, 2, 6}}), new int[]{0, 1}}, 6},
+            {new Object[]{unE(5, new int[][]{{3, 2, 9}, {0, 3, 6}, {3, 1, 6}, {0, 4, 9}, {2, 4, 3}, {1, 4, 7}, {4, 3, 6}, {1, 2, 1}, {0, 1, 4}, {2, 0, 1}}), new int[]{4, 0}}, 1},
+            {new Object[]{unE(6, new int[][]{{5, 2, 9}, {0, 5, 7}, {2, 3, 2}, {2, 1, 3}, {0, 3, 4}, {4, 0, 6}, {3, 4, 7}, {1, 3, 6}, {1, 0, 7}, {1, 4, 9}}), new int[]{0, 1, 2, 5, 4}}, 2},
+            {new Object[]{unE(5, new int[][]{{1, 2, 5}, {2, 4, 3}, {4, 1, 3}}), new int[]{1}}, 3},
+            {new Object[]{unE(9, new int[][]{{2, 0, 7}, {4, 2, 8}, {5, 6, 1}, {2, 8, 7}, {1, 5, 8}, {6, 0, 9}, {0, 3, 6}, {4, 5, 9}, {7, 2, 6}, {1, 3, 9}, {6, 4, 9}, {7, 1, 2}, {7, 3, 5}, {2, 3, 5}, {8, 4, 9}, {2, 6, 4}, {5, 0, 4}, {7, 8, 9}}), new int[]{0, 1, 2, 6}}, 1},
+            {new Object[]{unE(9, new int[][]{{8, 1, 3}, {2, 5, 3}, {4, 6, 8}, {8, 5, 9}, {1, 6, 3}, {7, 8, 5}}), new int[]{1, 0, 8}}, 3},
+            {new Object[]{unE(4, new int[][]{{3, 2, 7}, {0, 3, 4}, {3, 1, 2}, {0, 2, 7}}), new int[]{0, 2, 1}}, 2},
+            {new Object[]{unE(5, new int[][]{{0, 3, 6}, {3, 2, 3}, {3, 4, 7}, {4, 0, 2}, {1, 2, 4}, {4, 1, 5}, {4, 2, 4}, {0, 2, 3}, {3, 1, 2}, {0, 1, 1}}), new int[]{2}}, 3}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

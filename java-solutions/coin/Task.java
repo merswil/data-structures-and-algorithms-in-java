@@ -9,48 +9,49 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Fewest coins (dynamic programming).  Cost: O(sum · k)
-    static int coinChange(List<Integer> coins, int sum) {
+    static int coinChange(int[] coins, int sum) {
         int INF = Integer.MAX_VALUE;
-        // best.get(s) = fewest coins that make the sum s
-        List<Integer> best = new ArrayList<>(Collections.nCopies(sum + 1, INF));
+        // best[s] = fewest coins that make the sum s
+        int[] best = new int[sum + 1];
+        Arrays.fill(best, INF);
         // the sum 0 needs no coins
-        best.set(0, 0);
+        best[0] = 0;
         for (int s = 1; s <= sum; s++) {
             for (int c : coins) {
                 // use coin c on top of the best way to make s - c
-                if (c <= s && best.get(s - c) != INF && best.get(s - c) + 1 < best.get(s)) {
-                    best.set(s, best.get(s - c) + 1);
+                if (c <= s && best[s - c] != INF && best[s - c] + 1 < best[s]) {
+                    best[s] = best[s - c] + 1;
                 }
             }
         }
-        if (best.get(sum) == INF) {
+        if (best[sum] == INF) {
             return -1;  // the sum cannot be made
         }
-        return best.get(sum);
+        return best[sum];
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
     static Object run(Object[] a) {
-        return coinChange((List<Integer>) a[0], (int) a[1]);
+        return coinChange((int[]) a[0], (int) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<Integer>asList(1, 3, 4), 6}, 2},
-            {new Object[]{Arrays.<Integer>asList(2), 3}, -1},
-            {new Object[]{Arrays.<Integer>asList(5), 0}, 0},
-            {new Object[]{Arrays.<Integer>asList(1, 5, 10, 25), 63}, 6},
-            {new Object[]{Arrays.<Integer>asList(9, 6, 5, 1), 11}, 2},
-            {new Object[]{Arrays.<Integer>asList(9, 8, 8, 5), 37}, 5},
-            {new Object[]{Arrays.<Integer>asList(4, 5, 5), 13}, 3},
-            {new Object[]{Arrays.<Integer>asList(3, 9), 32}, -1},
-            {new Object[]{Arrays.<Integer>asList(7), 39}, -1},
-            {new Object[]{Arrays.<Integer>asList(5, 9, 7, 3), 4}, -1},
-            {new Object[]{Arrays.<Integer>asList(7), 26}, -1},
-            {new Object[]{Arrays.<Integer>asList(2, 7), 30}, 5},
-            {new Object[]{Arrays.<Integer>asList(7, 9, 7), 23}, 3},
-            {new Object[]{Arrays.<Integer>asList(1, 7, 13), 500}, 44}
+            {new Object[]{new int[]{1, 3, 4}, 6}, 2},
+            {new Object[]{new int[]{2}, 3}, -1},
+            {new Object[]{new int[]{5}, 0}, 0},
+            {new Object[]{new int[]{1, 5, 10, 25}, 63}, 6},
+            {new Object[]{new int[]{9, 6, 5, 1}, 11}, 2},
+            {new Object[]{new int[]{9, 8, 8, 5}, 37}, 5},
+            {new Object[]{new int[]{4, 5, 5}, 13}, 3},
+            {new Object[]{new int[]{3, 9}, 32}, -1},
+            {new Object[]{new int[]{7}, 39}, -1},
+            {new Object[]{new int[]{5, 9, 7, 3}, 4}, -1},
+            {new Object[]{new int[]{7}, 26}, -1},
+            {new Object[]{new int[]{2, 7}, 30}, 5},
+            {new Object[]{new int[]{7, 9, 7}, 23}, 3},
+            {new Object[]{new int[]{1, 7, 13}, 500}, 44}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

@@ -12,46 +12,40 @@ public class Task {
     static int edgeDisjointPaths(DiGraph G, Vertex s, Vertex t) {
         int n = G.size();
         // every edge has capacity 1 (parallel edges add up)
-        List<List<Integer>> cap = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            cap.add(new ArrayList<Integer>(Collections.nCopies(n, 0)));
-        }
+        int[][] cap = new int[n][n];
         for (Edge e : G.edges()) {
-            change(cap, e.getStartPoint().getIndex(), e.getEndPoint().getIndex(), 1);
+            cap[e.getStartPoint().getIndex()][e.getEndPoint().getIndex()]++;
         }
         int src = s.getIndex();
         int snk = t.getIndex();
         int flow = 0;
         // max flow with augmenting paths found by BFS
         while (true) {
-            Map<Integer, Integer> pred = new HashMap<>();
-            pred.put(src, src);
+            int[] pred = new int[n];
+            Arrays.fill(pred, -1);
+            pred[src] = src;
             LinkedQueue<Integer> queue = new LinkedQueue<>();
             queue.add(src);
-            while (!queue.isEmpty() && !pred.containsKey(snk)) {
+            while (!queue.isEmpty() && pred[snk] == -1) {
                 int u = queue.remove();
                 for (int v = 0; v < n; v++) {
-                    if (!pred.containsKey(v) && cap.get(u).get(v) > 0) {
-                        pred.put(v, u);
+                    if (pred[v] == -1 && cap[u][v] > 0) {
+                        pred[v] = u;
                         queue.add(v);
                     }
                 }
             }
             // no path left: every extra path would share an edge
-            if (!pred.containsKey(snk)) {
+            if (pred[snk] == -1) {
                 return flow;
             }
-            for (int v = snk; v != src; v = pred.get(v)) {
-                change(cap, pred.get(v), v, -1);
-                change(cap, v, pred.get(v), 1);
+            for (int v = snk; v != src; v = pred[v]) {
+                cap[pred[v]][v]--;
+                cap[v][pred[v]]++;
             }
             // one more edge-disjoint path
             flow++;
         }
-    }
-    // adds x to the capacity from u to v
-    static void change(List<List<Integer>> cap, int u, int v, int x) {
-        cap.get(u).set(v, cap.get(u).get(v) + x);
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -120,15 +114,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

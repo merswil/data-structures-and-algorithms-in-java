@@ -9,7 +9,11 @@ import java.util.*;
 public class Demo {
     static int time = 0;
     static Map<Vertex, Integer> disc = new HashMap<>(), low = new HashMap<>();
-    static Set<String> cut = new TreeSet<>();
+    static LinkedList<String> cut = new LinkedList<>();
+    static void markCut(String label) {
+        if (!cut.contains(label))
+            cut.add(label);
+    }
 
     static void dfs(Vertex v, Vertex parent) {
         v.setColor(Graph.GRAY);
@@ -24,13 +28,13 @@ public class Demo {
                 dfs(w, v);
                 low.put(v, Math.min(low.get(v), low.get(w)));
                 if (parent != null && low.get(w) >= disc.get(v))
-                    cut.add(v.getLabel());
+                    markCut(v.getLabel());
             } else {
                 low.put(v, Math.min(low.get(v), disc.get(w)));  // back edge
             }
         }
         if (parent == null && children >= 2)
-            cut.add(v.getLabel());
+            markCut(v.getLabel());
         v.setColor(Graph.BLACK);
     }
 
@@ -47,6 +51,7 @@ public class Demo {
         dfs(v[0], null);
         for (Vertex u : G.vertices())
             System.out.println(u.getLabel() + ": disc " + disc.get(u) + ", low " + low.get(u));
+        Collections.sort(cut);
         System.out.println("articulation points: " + cut);
     }
 }

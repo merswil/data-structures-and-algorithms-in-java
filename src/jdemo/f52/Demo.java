@@ -36,7 +36,7 @@ public class Demo {
         String pat = "ana";
         int from = bound(t, sa, pat, true), to = bound(t, sa, pat, false);
         System.out.println("pattern " + pat + ": rows " + from + " to " + (to - 1) + " of the sorted list start with it");
-        List<Integer> pos = new ArrayList<>();
+        List<Integer> pos = new LinkedList<>();
         for (int i = from; i < to; i++)
             pos.add(sa[i]);
         Collections.sort(pos);

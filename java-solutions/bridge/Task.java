@@ -10,13 +10,15 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Find the bridges.  Cost: O(n + e)
     static List<List<Integer>> findBridges(Graph G) {
+        int n = G.size();
         // num = order of discovery, low = earliest vertex reachable from the subtree without the parent edge
-        Map<Vertex, Integer> num = new HashMap<>();
-        Map<Vertex, Integer> low = new HashMap<>();
-        List<List<Integer>> result = new ArrayList<>();
+        int[] num = new int[n];
+        int[] low = new int[n];
+        int[] clock = new int[1];
+        LinkedList<List<Integer>> result = new LinkedList<List<Integer>>();
         for (Vertex v : G.vertices()) {
-            if (!num.containsKey(v)) {
-                dfs(v, null, num, low, result);
+            if (num[v.getIndex()] == 0) {
+                dfs(v, null, num, low, clock, result);
             }
         }
         // smallest bridge first
@@ -30,25 +32,29 @@ public class Task {
         });
         return result;
     }
-    static void dfs(Vertex v, Vertex parent, Map<Vertex, Integer> num, Map<Vertex, Integer> low, List<List<Integer>> result) {
-        num.put(v, num.size() + 1);
-        low.put(v, num.get(v));
+    static void dfs(Vertex v, Vertex parent, int[] num, int[] low, int[] clock, LinkedList<List<Integer>> result) {
+        int vi = v.getIndex();
+        clock[0]++;
+        num[vi] = clock[0];
+        low[vi] = clock[0];
         for (Vertex w : v.neighbors()) {
+            int wi = w.getIndex();
             // do not walk back along the edge we came from
             if (w == parent) {
                 continue;
             }
-            if (!num.containsKey(w)) {
-                dfs(w, v, num, low, result);
-                low.put(v, Math.min(low.get(v), low.get(w)));
+            if (num[wi] == 0) {
+                dfs(w, v, num, low, clock, result);
+                low[vi] = Math.min(low[vi], low[wi]);
                 // nothing below w reaches v or higher up: removing the edge v-w disconnects the graph
-                if (low.get(w) > num.get(v)) {
-                    int a = Math.min(v.getIndex(), w.getIndex());
-                    int b = Math.max(v.getIndex(), w.getIndex());
-                    result.add(Arrays.asList(a, b));
+                if (low[wi] > num[vi]) {
+                    LinkedList<Integer> bridge = new LinkedList<Integer>();
+                    bridge.add(Math.min(vi, wi));
+                    bridge.add(Math.max(vi, wi));
+                    result.add(bridge);
                 }
             } else {
-                low.put(v, Math.min(low.get(v), num.get(w)));
+                low[vi] = Math.min(low[vi], num[wi]);
             }
         }
     }
@@ -119,15 +125,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

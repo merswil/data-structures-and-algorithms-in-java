@@ -283,16 +283,25 @@ function buildHome() {
 function defBox(key) {
   var L = (typeof DEFS !== 'undefined' && DEFS[key]) || null; if (!L) return null;
   var d = document.createElement('div'); d.className = 'defbox';
-  d.innerHTML = '<div class="deft"><b>Definitions</b><span>' + L.length + ' terms you must be able to state</span></div><dl>' + L.map(function (x) {
-    return '<dt>' + x[0] + '</dt><dd>' + x[1] + (x[2] ? '<div class="defex"><b>Example</b> ' + x[2] + '</div>' : '') + '</dd>';
-  }).join('') + '</dl>';
+  var ci = (parseInt(String(key).charAt(1), 10) || 1) % 6;
+  d.style.setProperty('--dc', 'var(--c' + ci + ')');
+  d.innerHTML = '<div class="deft"><span class="defico">Aa</span><div><b>Definitions</b><span>' + L.length + ' terms, each with a picture</span></div></div><div class="defgrid">' + L.map(function (x, i) {
+    var plain = x[0].replace(/<[^>]*>/g, '');
+    var ill = (typeof renderIll === 'function') ? renderIll(key, i, plain) : '';
+    return '<article class="defcard"><header><span class="defn">' + (i + 1) + '</span><h4>' + x[0] + '</h4></header>' +
+      (ill ? '<figure class="defill">' + ill + '</figure>' : '') +
+      '<p class="defd">' + x[1] + '</p>' + (x[2] ? '<p class="defex"><b>Example</b>' + x[2] + '</p>' : '') + '</article>';
+  }).join('') + '</div>';
   return d;
 }
 /* key facts and formulas */
 function factBox(key) {
   var L = (typeof FACTS !== 'undefined' && FACTS[key]) || null; if (!L) return null;
   var d = document.createElement('div'); d.className = 'defbox factbox';
-  d.innerHTML = '<div class="deft"><b>Key facts and formulas</b><span>the rules the exam relies on</span></div><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  d.innerHTML = '<div class="deft"><span class="defico">&Sigma;</span><div><b>Key facts and formulas</b><span>' + L.length + ' rules the exam relies on</span></div></div><div class="factgrid">' + L.map(function (x, i) {
+    var m = x.match(/^<b>([\s\S]*?)<\/b>\s*([\s\S]*)$/), ti = m ? m[1].replace(/[.:\s]+$/, '') : 'Remember', bo = m ? m[2] : x;
+    return '<article class="factcard"><header><span class="defn">' + (i + 1) + '</span><h4>' + ti + '</h4></header><p>' + bo + '</p></article>';
+  }).join('') + '</div>';
   return d;
 }
 function buildGlossary() {

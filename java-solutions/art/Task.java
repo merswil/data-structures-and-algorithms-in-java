@@ -10,48 +10,55 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Articulation points.  Cost: O(n + e)
     static List<Integer> articulationPoints(Graph G) {
-        // num = order of discovery (a vertex not in the map is not found yet)
-        Map<Vertex, Integer> num = new HashMap<>();
-        // low = the earliest discovery number reachable from the subtree without using the parent edge
-        Map<Vertex, Integer> low = new HashMap<>();
-        // TreeSet keeps the numbers sorted
-        Set<Integer> result = new TreeSet<>();
+        int n = G.size();
+        // dfnumber = order of discovery (0 = not found yet), low = see the lecture
+        int[] dfnumber = new int[n];
+        int[] low = new int[n];
+        int[] clock = new int[1];
+        boolean[] isCut = new boolean[n];
         // search from every unvisited vertex
         for (Vertex v : G.vertices()) {
-            if (!num.containsKey(v)) {
-                dfs(v, null, num, low, result);
+            if (dfnumber[v.getIndex()] == 0) {
+                dfs(v, null, dfnumber, low, clock, isCut);
             }
         }
-        return new ArrayList<Integer>(result);
+        LinkedList<Integer> result = new LinkedList<Integer>();
+        for (int i = 0; i < n; i++) {
+            if (isCut[i]) {
+                result.add(i);
+            }
+        }
+        return result;
     }
-    static void dfs(Vertex v, Vertex parent, Map<Vertex, Integer> num, Map<Vertex, Integer> low, Set<Integer> result) {
+    static void dfs(Vertex v, Vertex parent, int[] dfnumber, int[] low, int[] clock, boolean[] isCut) {
+        int vi = v.getIndex();
         int children = 0;
-        // v is discovered now: its number is the count of vertices found so far + 1
-        num.put(v, num.size() + 1);
-        low.put(v, num.get(v));
+        clock[0]++;
+        dfnumber[vi] = clock[0];
+        low[vi] = clock[0];
         for (Vertex w : v.neighbors()) {
+            int wi = w.getIndex();
             // do not walk back along the edge we came from
             if (w == parent) {
                 continue;
             }
-            if (!num.containsKey(w)) {
+            if (dfnumber[wi] == 0) {
                 // w is new: it becomes a child of v in the search tree
                 children++;
-                dfs(w, v, num, low, result);
-                // a child that can reach higher up lowers low of v
-                low.put(v, Math.min(low.get(v), low.get(w)));
-                // the subtree of w cannot get around v: v is an articulation point
-                if (parent != null && low.get(w) >= num.get(v)) {
-                    result.add(v.getIndex());
+                dfs(w, v, dfnumber, low, clock, isCut);
+                low[vi] = Math.min(low[vi], low[wi]);
+                // v (not the root) is a cut vertex if a child w has low[w] >= dfnumber[v]
+                if (parent != null && low[wi] >= dfnumber[vi]) {
+                    isCut[vi] = true;
                 }
             } else {
                 // back edge to an already found vertex
-                low.put(v, Math.min(low.get(v), num.get(w)));
+                low[vi] = Math.min(low[vi], dfnumber[wi]);
             }
         }
-        // the root is an articulation point only with two or more children
+        // the root is a cut vertex if and only if it has at least two children
         if (parent == null && children > 1) {
-            result.add(v.getIndex());
+            isCut[vi] = true;
         }
     }
     // ===== YOUR CODE ENDS HERE =====
@@ -121,15 +128,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

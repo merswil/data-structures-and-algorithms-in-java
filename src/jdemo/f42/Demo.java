@@ -24,7 +24,7 @@ public class Demo {
             int[] pred = new int[n];
             Arrays.fill(pred, -1);
             pred[s] = s;
-            Deque<Integer> q = new ArrayDeque<>();
+            Deque<Integer> q = new LinkedList<>();
             q.add(s);
             while (!q.isEmpty() && pred[t] == -1) {
                 int u = q.remove();
@@ -57,7 +57,7 @@ public class Demo {
 
         // Max-flow min-cut: the vertices still reachable from s in the final residual graph form side S of a minimum cut.
         boolean[] reach = new boolean[n];
-        Deque<Integer> q = new ArrayDeque<>();
+        Deque<Integer> q = new LinkedList<>();
         q.add(s);
         reach[s] = true;
         while (!q.isEmpty()) {

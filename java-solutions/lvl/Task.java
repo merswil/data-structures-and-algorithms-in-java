@@ -10,28 +10,35 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // How many vertices on each BFS level.  Cost: O(n + e)
     static List<Integer> levelSizes(DiGraph G, Vertex start) {
-        // dist = number of edges from start; a vertex that is not in the map is not reached yet
-        Map<Vertex, Integer> dist = new HashMap<>();
-        dist.put(start, 0);
-        LinkedQueue<Vertex> queue = new LinkedQueue<>();
-        queue.add(start);
-        while (!queue.isEmpty()) {
-            Vertex v = queue.remove();
+        // BFS: the weight of a vertex holds its distance (= level) from start
+        for (Vertex v : G.vertices()) {
+            v.setColor(DiGraph.WHITE);
+        }
+        LinkedQueue<Vertex> vQ = new LinkedQueue<Vertex>();
+        vQ.add(start);
+        start.setColor(DiGraph.GRAY);
+        start.setWeight(0);
+        while (!vQ.isEmpty()) {
+            Vertex v = vQ.remove();
             for (Vertex w : v.neighbors()) {
-                if (!dist.containsKey(w)) {
-                    dist.put(w, dist.get(v) + 1);
-                    queue.add(w);
+                if (w.getColor() != DiGraph.GRAY) {
+                    w.setColor(DiGraph.GRAY);
+                    w.setWeight(v.getWeight() + 1);
+                    vQ.add(w);
                 }
             }
         }
-        // sizes.get(d) = number of vertices at distance d
-        List<Integer> sizes = new ArrayList<>();
-        for (int d : dist.values()) {
-            // open new levels until level d exists
-            while (sizes.size() <= d) {
-                sizes.add(0);
+        // sizes.get(d) = number of vertices at level d
+        LinkedList<Integer> sizes = new LinkedList<Integer>();
+        for (Vertex v : G.vertices()) {
+            if (v.getColor() == DiGraph.GRAY) {
+                int d = (int) v.getWeight();
+                // open new levels until level d exists
+                while (sizes.size() <= d) {
+                    sizes.add(0);
+                }
+                sizes.set(d, sizes.get(d) + 1);
             }
-            sizes.set(d, sizes.get(d) + 1);
         }
         return sizes;
     }
@@ -102,15 +109,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

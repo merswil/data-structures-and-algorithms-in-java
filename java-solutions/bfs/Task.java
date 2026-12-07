@@ -10,28 +10,30 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // BFS distances.  Cost: O(n + e)
     static List<Integer> bfsDistances(DiGraph G, Vertex start) {
-        // dist = number of edges from start; a vertex that is not in the map is not reached yet
-        Map<Vertex, Integer> dist = new HashMap<>();
-        dist.put(start, 0);
-        // queue of vertices waiting to be processed
-        LinkedQueue<Vertex> queue = new LinkedQueue<>();
-        queue.add(start);
-        while (!queue.isEmpty()) {
-            // take the first vertex in the queue
-            Vertex v = queue.remove();
+        // WHITE = not reached yet; the weight of a vertex holds its distance from start
+        for (Vertex v : G.vertices()) {
+            v.setColor(DiGraph.WHITE);
+        }
+        LinkedQueue<Vertex> vQ = new LinkedQueue<Vertex>();
+        vQ.add(start);
+        start.setColor(DiGraph.GRAY);  // GRAY = added to the queue
+        start.setWeight(0);
+        while (!vQ.isEmpty()) {
+            Vertex v = vQ.remove();
             for (Vertex w : v.neighbors()) {
-                // w is new: one step further than v
-                if (!dist.containsKey(w)) {
-                    dist.put(w, dist.get(v) + 1);
-                    queue.add(w);
+                // an unprocessed neighbour is one step further than v
+                if (w.getColor() != DiGraph.GRAY) {
+                    w.setColor(DiGraph.GRAY);
+                    w.setWeight(v.getWeight() + 1);
+                    vQ.add(w);
                 }
             }
         }
         // the answer in vertex order, -1 for vertices that were not reached
-        List<Integer> result = new ArrayList<>();
+        LinkedList<Integer> result = new LinkedList<Integer>();
         for (Vertex v : G.vertices()) {
-            if (dist.containsKey(v)) {
-                result.add(dist.get(v));
+            if (v.getColor() == DiGraph.GRAY) {
+                result.add((int) v.getWeight());
             } else {
                 result.add(-1);
             }
@@ -105,15 +107,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

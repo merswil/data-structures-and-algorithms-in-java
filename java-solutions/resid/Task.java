@@ -9,41 +9,41 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Residual capacities.  Cost: O(n²)
-    static List<List<Integer>> residualEdges(List<List<Integer>> cap, List<List<Integer>> flow) {
-        int n = cap.size();
-        List<List<Integer>> out = new ArrayList<>();
+    static int[][] residualEdges(int[][] cap, int[][] flow) {
+        int n = cap.length;
+        List<int[]> out = new LinkedList<>();
         for (int u = 0; u < n; u++) {
             for (int v = 0; v < n; v++) {
                 // forward capacity left plus the flow that can be cancelled
-                int r = cap.get(u).get(v) - flow.get(u).get(v) + flow.get(v).get(u);
+                int r = cap[u][v] - flow[u][v] + flow[v][u];
                 // keep only edges with something left
                 if (u != v && r > 0) {
-                    out.add(Arrays.asList(u, v, r));
+                    out.add(new int[] {u, v, r});
                 }
             }
         }
-        return out;
+        return out.toArray(new int[0][]);
     }
     // ===== YOUR CODE ENDS HERE =====
 
 
     static Object run(Object[] a) {
-        return residualEdges((List<List<Integer>>) a[0], (List<List<Integer>>) a[1]);
+        return residualEdges((int[][]) a[0], (int[][]) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1), Arrays.<Integer>asList(0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 2), Arrays.<Integer>asList(1, 0, 1))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 6), Arrays.<Integer>asList(5, 0, 0), Arrays.<Integer>asList(5, 1, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 1), Arrays.<Integer>asList(3, 0, 0), Arrays.<Integer>asList(3, 1, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 3), Arrays.<Integer>asList(0, 2, 8), Arrays.<Integer>asList(1, 0, 2), Arrays.<Integer>asList(1, 2, 1), Arrays.<Integer>asList(2, 0, 3))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 5, 0, 3), Arrays.<Integer>asList(2, 0, 1, 3), Arrays.<Integer>asList(0, 6, 0, 4), Arrays.<Integer>asList(3, 5, 0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3, 0, 0), Arrays.<Integer>asList(2, 0, 0, 2), Arrays.<Integer>asList(0, 4, 0, 4), Arrays.<Integer>asList(0, 2, 0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 4), Arrays.<Integer>asList(0, 3, 3), Arrays.<Integer>asList(1, 0, 3), Arrays.<Integer>asList(1, 2, 5), Arrays.<Integer>asList(1, 3, 3), Arrays.<Integer>asList(2, 1, 2), Arrays.<Integer>asList(3, 0, 3), Arrays.<Integer>asList(3, 1, 5), Arrays.<Integer>asList(3, 2, 4))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 6), Arrays.<Integer>asList(3, 0, 0), Arrays.<Integer>asList(3, 0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0, 5), Arrays.<Integer>asList(0, 0, 0), Arrays.<Integer>asList(0, 0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2, 1), Arrays.<Integer>asList(1, 0, 3), Arrays.<Integer>asList(2, 0, 8))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3, 2, 5, 3), Arrays.<Integer>asList(0, 0, 5, 0, 5), Arrays.<Integer>asList(0, 3, 0, 4, 0), Arrays.<Integer>asList(0, 2, 0, 0, 0), Arrays.<Integer>asList(4, 0, 0, 0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2, 2, 2, 1), Arrays.<Integer>asList(0, 0, 2, 0, 5), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 1, 0, 0, 0), Arrays.<Integer>asList(1, 0, 0, 0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 1), Arrays.<Integer>asList(0, 3, 3), Arrays.<Integer>asList(0, 4, 3), Arrays.<Integer>asList(1, 0, 2), Arrays.<Integer>asList(1, 2, 3), Arrays.<Integer>asList(1, 3, 1), Arrays.<Integer>asList(2, 0, 2), Arrays.<Integer>asList(2, 1, 5), Arrays.<Integer>asList(2, 3, 4), Arrays.<Integer>asList(3, 0, 2), Arrays.<Integer>asList(3, 1, 1), Arrays.<Integer>asList(4, 0, 4), Arrays.<Integer>asList(4, 1, 5))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0), Arrays.<Integer>asList(1, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0), Arrays.<Integer>asList(1, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 1))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 4, 5, 6), Arrays.<Integer>asList(6, 0, 5, 4), Arrays.<Integer>asList(0, 0, 0, 2), Arrays.<Integer>asList(2, 2, 1, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 4, 0, 6), Arrays.<Integer>asList(5, 0, 1, 0), Arrays.<Integer>asList(0, 0, 0, 2), Arrays.<Integer>asList(2, 1, 1, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 5), Arrays.<Integer>asList(0, 2, 5), Arrays.<Integer>asList(0, 3, 2), Arrays.<Integer>asList(1, 0, 5), Arrays.<Integer>asList(1, 2, 4), Arrays.<Integer>asList(1, 3, 5), Arrays.<Integer>asList(2, 1, 1), Arrays.<Integer>asList(2, 3, 1), Arrays.<Integer>asList(3, 0, 6), Arrays.<Integer>asList(3, 1, 1), Arrays.<Integer>asList(3, 2, 2))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2, 0), Arrays.<Integer>asList(5, 0, 0), Arrays.<Integer>asList(3, 0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0), Arrays.<Integer>asList(0, 0, 0), Arrays.<Integer>asList(0, 0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 1), Arrays.<Integer>asList(1, 0, 6), Arrays.<Integer>asList(2, 0, 3))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 6), Arrays.<Integer>asList(6, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3), Arrays.<Integer>asList(4, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 7), Arrays.<Integer>asList(1, 0, 5))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2, 0), Arrays.<Integer>asList(6, 0, 2), Arrays.<Integer>asList(0, 0, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0), Arrays.<Integer>asList(1, 0, 2), Arrays.<Integer>asList(0, 0, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 2), Arrays.<Integer>asList(1, 0, 6), Arrays.<Integer>asList(2, 1, 2))},
-            {new Object[]{Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 0, 6), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(6, 6, 0, 6, 0), Arrays.<Integer>asList(6, 3, 0, 0, 2), Arrays.<Integer>asList(0, 5, 6, 5, 0)), Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 0, 3), Arrays.<Integer>asList(0, 0, 0, 0, 0), Arrays.<Integer>asList(0, 4, 0, 1, 0), Arrays.<Integer>asList(5, 0, 0, 0, 0), Arrays.<Integer>asList(0, 4, 4, 1, 0))}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3, 5), Arrays.<Integer>asList(0, 4, 3), Arrays.<Integer>asList(1, 0, 1), Arrays.<Integer>asList(1, 2, 4), Arrays.<Integer>asList(1, 4, 4), Arrays.<Integer>asList(2, 0, 6), Arrays.<Integer>asList(2, 1, 2), Arrays.<Integer>asList(2, 3, 5), Arrays.<Integer>asList(2, 4, 4), Arrays.<Integer>asList(3, 0, 1), Arrays.<Integer>asList(3, 1, 3), Arrays.<Integer>asList(3, 2, 1), Arrays.<Integer>asList(3, 4, 3), Arrays.<Integer>asList(4, 0, 3), Arrays.<Integer>asList(4, 1, 1), Arrays.<Integer>asList(4, 2, 2), Arrays.<Integer>asList(4, 3, 4))}
+            {new Object[]{new int[][]{{0, 3}, {0, 0}}, new int[][]{{0, 1}, {0, 0}}}, new int[][]{{0, 1, 2}, {1, 0, 1}}},
+            {new Object[]{new int[][]{{0, 0, 6}, {5, 0, 0}, {5, 1, 0}}, new int[][]{{0, 0, 1}, {3, 0, 0}, {3, 1, 0}}}, new int[][]{{0, 1, 3}, {0, 2, 8}, {1, 0, 2}, {1, 2, 1}, {2, 0, 3}}},
+            {new Object[]{new int[][]{{0, 5, 0, 3}, {2, 0, 1, 3}, {0, 6, 0, 4}, {3, 5, 0, 0}}, new int[][]{{0, 3, 0, 0}, {2, 0, 0, 2}, {0, 4, 0, 4}, {0, 2, 0, 0}}}, new int[][]{{0, 1, 4}, {0, 3, 3}, {1, 0, 3}, {1, 2, 5}, {1, 3, 3}, {2, 1, 2}, {3, 0, 3}, {3, 1, 5}, {3, 2, 4}}},
+            {new Object[]{new int[][]{{0, 0, 6}, {3, 0, 0}, {3, 0, 0}}, new int[][]{{0, 0, 5}, {0, 0, 0}, {0, 0, 0}}}, new int[][]{{0, 2, 1}, {1, 0, 3}, {2, 0, 8}}},
+            {new Object[]{new int[][]{{0, 3, 2, 5, 3}, {0, 0, 5, 0, 5}, {0, 3, 0, 4, 0}, {0, 2, 0, 0, 0}, {4, 0, 0, 0, 0}}, new int[][]{{0, 2, 2, 2, 1}, {0, 0, 2, 0, 5}, {0, 0, 0, 0, 0}, {0, 1, 0, 0, 0}, {1, 0, 0, 0, 0}}}, new int[][]{{0, 1, 1}, {0, 3, 3}, {0, 4, 3}, {1, 0, 2}, {1, 2, 3}, {1, 3, 1}, {2, 0, 2}, {2, 1, 5}, {2, 3, 4}, {3, 0, 2}, {3, 1, 1}, {4, 0, 4}, {4, 1, 5}}},
+            {new Object[]{new int[][]{{0, 0}, {1, 0}}, new int[][]{{0, 0}, {1, 0}}}, new int[][]{{0, 1, 1}}},
+            {new Object[]{new int[][]{{0, 4, 5, 6}, {6, 0, 5, 4}, {0, 0, 0, 2}, {2, 2, 1, 0}}, new int[][]{{0, 4, 0, 6}, {5, 0, 1, 0}, {0, 0, 0, 2}, {2, 1, 1, 0}}}, new int[][]{{0, 1, 5}, {0, 2, 5}, {0, 3, 2}, {1, 0, 5}, {1, 2, 4}, {1, 3, 5}, {2, 1, 1}, {2, 3, 1}, {3, 0, 6}, {3, 1, 1}, {3, 2, 2}}},
+            {new Object[]{new int[][]{{0, 2, 0}, {5, 0, 0}, {3, 0, 0}}, new int[][]{{0, 1, 0}, {0, 0, 0}, {0, 0, 0}}}, new int[][]{{0, 1, 1}, {1, 0, 6}, {2, 0, 3}}},
+            {new Object[]{new int[][]{{0, 6}, {6, 0}}, new int[][]{{0, 3}, {4, 0}}}, new int[][]{{0, 1, 7}, {1, 0, 5}}},
+            {new Object[]{new int[][]{{0, 2, 0}, {6, 0, 2}, {0, 0, 0}}, new int[][]{{0, 1, 0}, {1, 0, 2}, {0, 0, 0}}}, new int[][]{{0, 1, 2}, {1, 0, 6}, {2, 1, 2}}},
+            {new Object[]{new int[][]{{0, 1, 0, 0, 6}, {0, 0, 0, 0, 0}, {6, 6, 0, 6, 0}, {6, 3, 0, 0, 2}, {0, 5, 6, 5, 0}}, new int[][]{{0, 1, 0, 0, 3}, {0, 0, 0, 0, 0}, {0, 4, 0, 1, 0}, {5, 0, 0, 0, 0}, {0, 4, 4, 1, 0}}}, new int[][]{{0, 3, 5}, {0, 4, 3}, {1, 0, 1}, {1, 2, 4}, {1, 4, 4}, {2, 0, 6}, {2, 1, 2}, {2, 3, 5}, {2, 4, 4}, {3, 0, 1}, {3, 1, 3}, {3, 2, 1}, {3, 4, 3}, {4, 0, 3}, {4, 1, 1}, {4, 2, 2}, {4, 3, 4}}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

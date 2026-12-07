@@ -12,11 +12,11 @@ public class Task {
     static int countOccurrences(final String s, String p) {
         int n = s.length();
         // suffix array: suffixes in alphabetical order
-        List<Integer> sa = new ArrayList<>();
+        Integer[] sa = new Integer[n];
         for (int i = 0; i < n; i++) {
-            sa.add(i);
+            sa[i] = i;
         }
-        Collections.sort(sa, new Comparator<Integer>() {
+        Arrays.sort(sa, new Comparator<Integer>() {
             public int compare(Integer i, Integer j) {
                 return s.substring(i).compareTo(s.substring(j));
             }
@@ -26,7 +26,7 @@ public class Task {
         int hi = n;
         while (lo < hi) {
             int m = (lo + hi) / 2;
-            if (head(s, sa.get(m), p.length()).compareTo(p) < 0) {
+            if (head(s, sa[m], p.length()).compareTo(p) < 0) {
                 lo = m + 1;
             } else {
                 hi = m;
@@ -37,7 +37,7 @@ public class Task {
         hi = n;
         while (lo < hi) {
             int m = (lo + hi) / 2;
-            if (head(s, sa.get(m), p.length()).compareTo(p) <= 0) {
+            if (head(s, sa[m], p.length()).compareTo(p) <= 0) {
                 lo = m + 1;
             } else {
                 hi = m;

@@ -9,7 +9,7 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Count occurrences of many keys.  Cost: O(n + matches)
-    static int countKeyMatches(String text, List<String> keys) {
+    static int countKeyMatches(String text, String[] keys) {
         int total = 0;
         for (int i = 0; i < text.length(); i++) {
             // try every key at every position
@@ -25,23 +25,23 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return countKeyMatches((String) a[0], (List<String>) a[1]);
+        return countKeyMatches((String) a[0], (String[]) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{"ushers", Arrays.<String>asList("he", "she", "his", "hers")}, 3},
-            {new Object[]{"bbbbbaababbb", Arrays.<String>asList("ba")}, 2},
-            {new Object[]{"babaaabaa", Arrays.<String>asList("aba", "a", "bb")}, 8},
-            {new Object[]{"aabbbbaaabbb", Arrays.<String>asList("aa", "aab")}, 5},
-            {new Object[]{"aba", Arrays.<String>asList("bba")}, 0},
-            {new Object[]{"abbba", Arrays.<String>asList("aba")}, 0},
-            {new Object[]{"a", Arrays.<String>asList("ab", "bab", "aba", "b")}, 0},
-            {new Object[]{"bbabbbbaab", Arrays.<String>asList("bab")}, 1},
-            {new Object[]{"abaa", Arrays.<String>asList("abb", "b")}, 1},
-            {new Object[]{"baaabbabba", Arrays.<String>asList("a", "bb")}, 7},
-            {new Object[]{"aabaaaaa", Arrays.<String>asList("aa", "ba")}, 6},
-            {new Object[]{"bbabbbb", Arrays.<String>asList("aa", "b", "aaa")}, 6}
+            {new Object[]{"ushers", new String[]{"he", "she", "his", "hers"}}, 3},
+            {new Object[]{"bbbbbaababbb", new String[]{"ba"}}, 2},
+            {new Object[]{"babaaabaa", new String[]{"aba", "a", "bb"}}, 8},
+            {new Object[]{"aabbbbaaabbb", new String[]{"aa", "aab"}}, 5},
+            {new Object[]{"aba", new String[]{"bba"}}, 0},
+            {new Object[]{"abbba", new String[]{"aba"}}, 0},
+            {new Object[]{"a", new String[]{"ab", "bab", "aba", "b"}}, 0},
+            {new Object[]{"bbabbbbaab", new String[]{"bab"}}, 1},
+            {new Object[]{"abaa", new String[]{"abb", "b"}}, 1},
+            {new Object[]{"baaabbabba", new String[]{"a", "bb"}}, 7},
+            {new Object[]{"aabaaaaa", new String[]{"aa", "ba"}}, 6},
+            {new Object[]{"bbabbbb", new String[]{"aa", "b", "aaa"}}, 6}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

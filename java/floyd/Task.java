@@ -8,7 +8,7 @@ import fi.uef.cs.tra.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static List<List<Integer>> floydWarshall(DiGraph G) {
+    static int[][] floydWarshall(DiGraph G) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -79,15 +79,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }
@@ -126,18 +128,18 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{diE(3, new int[][]{{0, 1, 3}, {1, 2, 4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 3, 7), Arrays.<Integer>asList(Integer.MAX_VALUE, 0, 4), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0))},
-            {new Object[]{diE(7, new int[][]{{6, 0, 3}, {3, 2, 7}, {6, 5, 1}, {3, 5, 5}, {4, 3, 4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 7, 0, Integer.MAX_VALUE, 5, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 11, 4, 0, 9, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE), Arrays.<Integer>asList(3, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 1, 0))},
-            {new Object[]{diE(7, new int[][]{{1, 5, 6}, {0, 2, 4}, {2, 4, 5}, {2, 3, 2}, {4, 0, 6}, {6, 2, 3}, {1, 4, 9}, {5, 0, 3}, {3, 4, 9}, {3, 5, 1}, {6, 4, 4}, {1, 6, 7}, {0, 1, 6}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 6, 4, 6, 9, 7, 13), Arrays.<Integer>asList(9, 0, 10, 12, 9, 6, 7), Arrays.<Integer>asList(6, 12, 0, 2, 5, 3, 19), Arrays.<Integer>asList(4, 10, 8, 0, 9, 1, 17), Arrays.<Integer>asList(6, 12, 10, 12, 0, 13, 19), Arrays.<Integer>asList(3, 9, 7, 9, 12, 0, 16), Arrays.<Integer>asList(9, 15, 3, 5, 4, 6, 0))},
-            {new Object[]{diE(2, new int[][]{{1, 0, 9}, {0, 1, 7}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 7), Arrays.<Integer>asList(9, 0))},
-            {new Object[]{diE(2, new int[][]{{1, 0, 3}, {0, 1, 4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 4), Arrays.<Integer>asList(3, 0))},
-            {new Object[]{diE(7, new int[0][])}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0))},
-            {new Object[]{diE(2, new int[][]{{0, 1, 8}, {1, 0, 2}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 8), Arrays.<Integer>asList(2, 0))},
-            {new Object[]{diE(5, new int[0][])}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0))},
-            {new Object[]{diE(3, new int[0][])}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, Integer.MAX_VALUE, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, 0, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, Integer.MAX_VALUE, 0))},
-            {new Object[]{diE(2, new int[][]{{0, 1, 6}, {1, 0, 1}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 6), Arrays.<Integer>asList(1, 0))},
-            {new Object[]{diE(2, new int[0][])}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, Integer.MAX_VALUE), Arrays.<Integer>asList(Integer.MAX_VALUE, 0))},
-            {new Object[]{diE(7, new int[][]{{6, 5, 5}, {4, 0, 9}, {1, 2, 8}, {2, 1, 2}, {2, 4, 8}, {4, 5, 1}, {2, 6, 8}, {0, 4, 9}, {3, 0, 1}, {1, 5, 3}, {3, 4, 6}, {5, 0, 1}, {4, 1, 3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 12, 20, Integer.MAX_VALUE, 9, 10, 28), Arrays.<Integer>asList(4, 0, 8, Integer.MAX_VALUE, 13, 3, 16), Arrays.<Integer>asList(6, 2, 0, Integer.MAX_VALUE, 8, 5, 8), Arrays.<Integer>asList(1, 9, 17, 0, 6, 7, 25), Arrays.<Integer>asList(2, 3, 11, Integer.MAX_VALUE, 0, 1, 19), Arrays.<Integer>asList(1, 13, 21, Integer.MAX_VALUE, 10, 0, 29), Arrays.<Integer>asList(6, 18, 26, Integer.MAX_VALUE, 15, 5, 0))}
+            {new Object[]{diE(3, new int[][]{{0, 1, 3}, {1, 2, 4}})}, new int[][]{{0, 3, 7}, {Integer.MAX_VALUE, 0, 4}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 0}}},
+            {new Object[]{diE(7, new int[][]{{6, 0, 3}, {3, 2, 7}, {6, 5, 1}, {3, 5, 5}, {4, 3, 4}})}, new int[][]{{0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 7, 0, Integer.MAX_VALUE, 5, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 11, 4, 0, 9, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE}, {3, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 1, 0}}},
+            {new Object[]{diE(7, new int[][]{{1, 5, 6}, {0, 2, 4}, {2, 4, 5}, {2, 3, 2}, {4, 0, 6}, {6, 2, 3}, {1, 4, 9}, {5, 0, 3}, {3, 4, 9}, {3, 5, 1}, {6, 4, 4}, {1, 6, 7}, {0, 1, 6}})}, new int[][]{{0, 6, 4, 6, 9, 7, 13}, {9, 0, 10, 12, 9, 6, 7}, {6, 12, 0, 2, 5, 3, 19}, {4, 10, 8, 0, 9, 1, 17}, {6, 12, 10, 12, 0, 13, 19}, {3, 9, 7, 9, 12, 0, 16}, {9, 15, 3, 5, 4, 6, 0}}},
+            {new Object[]{diE(2, new int[][]{{1, 0, 9}, {0, 1, 7}})}, new int[][]{{0, 7}, {9, 0}}},
+            {new Object[]{diE(2, new int[][]{{1, 0, 3}, {0, 1, 4}})}, new int[][]{{0, 4}, {3, 0}}},
+            {new Object[]{diE(7, new int[0][])}, new int[][]{{0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0}}},
+            {new Object[]{diE(2, new int[][]{{0, 1, 8}, {1, 0, 2}})}, new int[][]{{0, 8}, {2, 0}}},
+            {new Object[]{diE(5, new int[0][])}, new int[][]{{0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0}}},
+            {new Object[]{diE(3, new int[0][])}, new int[][]{{0, Integer.MAX_VALUE, Integer.MAX_VALUE}, {Integer.MAX_VALUE, 0, Integer.MAX_VALUE}, {Integer.MAX_VALUE, Integer.MAX_VALUE, 0}}},
+            {new Object[]{diE(2, new int[][]{{0, 1, 6}, {1, 0, 1}})}, new int[][]{{0, 6}, {1, 0}}},
+            {new Object[]{diE(2, new int[0][])}, new int[][]{{0, Integer.MAX_VALUE}, {Integer.MAX_VALUE, 0}}},
+            {new Object[]{diE(7, new int[][]{{6, 5, 5}, {4, 0, 9}, {1, 2, 8}, {2, 1, 2}, {2, 4, 8}, {4, 5, 1}, {2, 6, 8}, {0, 4, 9}, {3, 0, 1}, {1, 5, 3}, {3, 4, 6}, {5, 0, 1}, {4, 1, 3}})}, new int[][]{{0, 12, 20, Integer.MAX_VALUE, 9, 10, 28}, {4, 0, 8, Integer.MAX_VALUE, 13, 3, 16}, {6, 2, 0, Integer.MAX_VALUE, 8, 5, 8}, {1, 9, 17, 0, 6, 7, 25}, {2, 3, 11, Integer.MAX_VALUE, 0, 1, 19}, {1, 13, 21, Integer.MAX_VALUE, 10, 0, 29}, {6, 18, 26, Integer.MAX_VALUE, 15, 5, 0}}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

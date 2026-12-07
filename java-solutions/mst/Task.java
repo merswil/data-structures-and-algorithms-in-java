@@ -10,47 +10,54 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Kruskal: weight of a minimum spanning tree.  Cost: O(e log e)
     static int mstWeight(Graph G) {
-        List<Edge> edges = new ArrayList<>();
+        LinkedList<Edge> mst = new LinkedList<Edge>();  // result: the edges of the tree
+        AssignablePriorityQueue<Edge> Q = new AssignablePriorityQueue<Edge>();
         for (Edge e : G.edges()) {
-            edges.add(e);
+            Q.add(e, e.getWeight());  // all edges to the priority queue (lightest first)
         }
-        // Kruskal: look at the edges from the lightest to the heaviest
-        Collections.sort(edges, new Comparator<Edge>() {
-            public int compare(Edge a, Edge b) {
-                return Float.compare(a.getWeight(), b.getWeight());
-            }
-        });
-        // union-find: parent leads to the representative of the component of a vertex
-        Map<Vertex, Vertex> parent = new HashMap<>();
+        MfSet M = new MfSet();
         for (Vertex v : G.vertices()) {
-            parent.put(v, v);
+            M.add(v);  // every vertex in its own set
+        }
+        int i = G.size();  // number of sets
+        while (i > 1 && Q.size() > 0) {
+            Edge e = Q.poll();  // lightest remaining edge
+            Set<Vertex> s1 = M.find(e.getStartPoint());
+            Set<Vertex> s2 = M.find(e.getEndPoint());
+            // the ends are in different sets: the edge belongs to the tree
+            if (s1 != s2) {
+                M.merge(s1, s2);
+                mst.add(e);
+                i--;
+            }
+        }
+        // one set left = all vertices connected; otherwise there is no spanning tree
+        if (i > 1) {
+            return -1;
         }
         int total = 0;
-        int used = 0;
-        for (Edge e : edges) {
-            // component representatives of the two ends
-            Vertex a = find(parent, e.getStartPoint());
-            Vertex b = find(parent, e.getEndPoint());
-            // different components: the edge joins them, so take it
-            if (a != b) {
-                parent.put(a, b);
-                total += (int) e.getWeight();
-                used++;
+        for (Edge e : mst) {
+            total += (int) e.getWeight();
+        }
+        return total;
+    }
+    // The course's MfSet (merge-find set) is not in the jar. This small class has the same three operations.
+    static class MfSet {
+        HashMap<Vertex, Set<Vertex>> setOf = new HashMap<Vertex, Set<Vertex>>();
+        void add(Vertex v) {
+            Set<Vertex> s = new HashSet<Vertex>();
+            s.add(v);
+            setOf.put(v, s);
+        }
+        Set<Vertex> find(Vertex v) {
+            return setOf.get(v);
+        }
+        void merge(Set<Vertex> a, Set<Vertex> b) {
+            a.addAll(b);
+            for (Vertex v : b) {
+                setOf.put(v, a);
             }
         }
-        // a spanning tree has n - 1 edges; fewer means the graph is not connected
-        if (used == G.size() - 1) {
-            return total;
-        }
-        return -1;
-    }
-    // follows parents to the representative; the shortcut keeps the paths short
-    static Vertex find(Map<Vertex, Vertex> parent, Vertex x) {
-        while (parent.get(x) != x) {
-            parent.put(x, parent.get(parent.get(x)));
-            x = parent.get(x);
-        }
-        return x;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -119,15 +126,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

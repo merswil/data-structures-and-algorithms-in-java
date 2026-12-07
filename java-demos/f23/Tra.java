@@ -7,7 +7,7 @@ import java.util.*;
  * A GRAY neighbour means a back edge, which means a cycle.
  */
 public class Demo {
-    static List<String> pre = new ArrayList<>(), post = new ArrayList<>();
+    static List<String> pre = new LinkedList<>(), post = new LinkedList<>();
     static boolean cycle = false;
 
     static void visit(Vertex v) {

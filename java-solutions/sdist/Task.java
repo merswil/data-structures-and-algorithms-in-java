@@ -10,37 +10,40 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Shortest path between two vertices.  Cost: O(n² + e)
     static int shortestDistance(DiGraph G, Vertex s, Vertex t) {
-        Map<Vertex, Integer> dist = distances(G, s);
-        // t is not in the map: it cannot be reached from s
-        if (!dist.containsKey(t)) {
+        shortest(G, s);
+        // t was never reached
+        if (t.getWeight() == Float.MAX_VALUE) {
             return -1;
         }
-        return dist.get(t);
+        return (int) t.getWeight();
     }
-    // Dijkstra: shortest distance from src to every vertex it can reach
-    static Map<Vertex, Integer> distances(DiGraph G, Vertex src) {
-        // dist holds only the vertices reached so far; done = their distance is final
-        Map<Vertex, Integer> dist = new HashMap<>();
-        Set<Vertex> done = new HashSet<>();
-        dist.put(src, 0);
-        while (true) {
-            // find the unfinished vertex with the smallest distance
-            Vertex u = null;
-            for (Vertex x : dist.keySet()) {
-                if (!done.contains(x) && (u == null || dist.get(x) < dist.get(u))) {
-                    u = x;
-                }
+    // Dijkstra: afterwards the weight of every vertex holds its distance from src (Float.MAX_VALUE = not reachable)
+    static void shortest(DiGraph G, Vertex src) {
+        for (Vertex v : G.vertices()) {
+            v.setWeight(Float.MAX_VALUE);
+        }
+        src.setWeight(0);
+        // Q = the vertices that are not final yet, the nearest first (priority = weight of the vertex)
+        fi.uef.cs.tra.PriorityQueue<Vertex> Q = new fi.uef.cs.tra.PriorityQueue<Vertex>(G.size() + 1, new Comparator<Vertex>() {
+            public int compare(Vertex a, Vertex b) {
+                return Float.compare(a.getWeight(), b.getWeight());
             }
-            if (u == null) {
-                return dist;
+        });
+        for (Vertex v : G.vertices()) {
+            Q.add(v);
+        }
+        while (!Q.isEmpty()) {
+            Vertex v = Q.poll();
+            if (v.getWeight() == Float.MAX_VALUE) {
+                break;
             }
-            done.add(u);
-            // relax: can we reach the neighbour cheaper through u?
-            for (Edge e : u.edges()) {
+            for (Edge e : v.edges()) {
                 Vertex w = e.getEndPoint();
-                int d = dist.get(u) + (int) e.getWeight();
-                if (!dist.containsKey(w) || d < dist.get(w)) {
-                    dist.put(w, d);
+                float d = v.getWeight() + e.getWeight();
+                if (d < w.getWeight()) {
+                    Q.remove(w);
+                    w.setWeight(d);
+                    Q.add(w);
                 }
             }
         }
@@ -112,15 +115,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

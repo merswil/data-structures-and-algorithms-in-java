@@ -11,34 +11,27 @@ public class Task {
     // Vertices within distance L.  Cost: O(n · e)
     static int countWithin(DiGraph G, Vertex src, int limit) {
         int n = G.size();
-        // dist holds only the vertices reached so far
-        Map<Vertex, Integer> dist = new HashMap<>();
-        dist.put(src, 0);
+        long[] dist = new long[n];
+        Arrays.fill(dist, Long.MAX_VALUE / 4);
+        dist[src.getIndex()] = 0;
         // relax every edge n times
         for (int round = 0; round < n; round++) {
             for (Edge e : G.edges()) {
-                relax(dist, e);
+                int u = e.getStartPoint().getIndex();
+                int v = e.getEndPoint().getIndex();
+                if (dist[u] + (int) e.getWeight() < dist[v]) {
+                    dist[v] = dist[u] + (int) e.getWeight();
+                }
             }
         }
         // count the vertices within the limit
         int count = 0;
-        for (int d : dist.values()) {
+        for (long d : dist) {
             if (d <= limit) {
                 count++;
             }
         }
         return count;
-    }
-    // tries to improve the distance of the end of e
-    static void relax(Map<Vertex, Integer> dist, Edge e) {
-        Vertex u = e.getStartPoint();
-        Vertex v = e.getEndPoint();
-        if (dist.containsKey(u)) {
-            int d = dist.get(u) + (int) e.getWeight();
-            if (!dist.containsKey(v) || d < dist.get(v)) {
-                dist.put(v, d);
-            }
-        }
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -107,15 +100,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

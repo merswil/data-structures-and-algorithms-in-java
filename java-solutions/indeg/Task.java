@@ -9,18 +9,16 @@ import fi.uef.cs.tra.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // In-degrees and out-degrees.  Cost: O(n + e)
-    static List<List<Integer>> degrees(DiGraph G) {
+    static int[][] degrees(DiGraph G) {
         int n = G.size();
-        // inDeg.get(v) = edges coming in, outDeg.get(v) = edges going out
-        List<Integer> inDeg = new ArrayList<>(Collections.nCopies(n, 0));
-        List<Integer> outDeg = new ArrayList<>(Collections.nCopies(n, 0));
+        // inDeg[v] = edges coming in, outDeg[v] = edges going out
+        int[] inDeg = new int[n];
+        int[] outDeg = new int[n];
         for (Edge e : G.edges()) {
-            int u = e.getStartPoint().getIndex();
-            int v = e.getEndPoint().getIndex();
-            outDeg.set(u, outDeg.get(u) + 1);
-            inDeg.set(v, inDeg.get(v) + 1);
+            outDeg[e.getStartPoint().getIndex()]++;
+            inDeg[e.getEndPoint().getIndex()]++;
         }
-        return Arrays.asList(inDeg, outDeg);
+        return new int[][] {inDeg, outDeg};
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -89,15 +87,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }
@@ -136,17 +136,17 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 2), Arrays.<Integer>asList(2, 1, 0))},
-            {new Object[]{di(new int[][]{{}, {3}, {}, {1, 4}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0, 1, 1), Arrays.<Integer>asList(0, 1, 0, 2, 0))},
-            {new Object[]{di(new int[][]{{2, 3}, {3}, {1, 4}, {}, {1, 3}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 2, 1, 3, 1), Arrays.<Integer>asList(2, 1, 2, 0, 2))},
-            {new Object[]{di(new int[][]{{2, 5}, {0, 3, 4}, {4, 5}, {}, {}, {2, 4}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 0, 2, 1, 3, 2), Arrays.<Integer>asList(2, 3, 2, 0, 0, 2))},
-            {new Object[]{di(new int[][]{{}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0), Arrays.<Integer>asList(0, 0))},
-            {new Object[]{di(new int[][]{{6}, {0, 2}, {}, {1}, {2, 5}, {1, 2}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(1, 2, 3, 0, 0, 1, 1), Arrays.<Integer>asList(1, 2, 0, 1, 2, 2, 0))},
-            {new Object[]{di(new int[][]{{1, 4, 5}, {2}, {3}, {5}, {5}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 1, 1, 1, 3), Arrays.<Integer>asList(3, 1, 1, 1, 1, 0))},
-            {new Object[]{di(new int[][]{{}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0), Arrays.<Integer>asList(0, 0))},
-            {new Object[]{di(new int[][]{{}, {4}, {0, 4}, {5}, {1, 3}, {0}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(2, 1, 0, 1, 2, 1), Arrays.<Integer>asList(0, 1, 2, 1, 2, 1))},
-            {new Object[]{di(new int[][]{{}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 0), Arrays.<Integer>asList(0, 0))},
-            {new Object[]{di(new int[][]{{1}, {}, {}})}, Arrays.<List<Integer>>asList(Arrays.<Integer>asList(0, 1, 0), Arrays.<Integer>asList(1, 0, 0))}
+            {new Object[]{di(new int[][]{{1, 2}, {2}, {}})}, new int[][]{{0, 1, 2}, {2, 1, 0}}},
+            {new Object[]{di(new int[][]{{}, {3}, {}, {1, 4}, {}})}, new int[][]{{0, 1, 0, 1, 1}, {0, 1, 0, 2, 0}}},
+            {new Object[]{di(new int[][]{{2, 3}, {3}, {1, 4}, {}, {1, 3}})}, new int[][]{{0, 2, 1, 3, 1}, {2, 1, 2, 0, 2}}},
+            {new Object[]{di(new int[][]{{2, 5}, {0, 3, 4}, {4, 5}, {}, {}, {2, 4}})}, new int[][]{{1, 0, 2, 1, 3, 2}, {2, 3, 2, 0, 0, 2}}},
+            {new Object[]{di(new int[][]{{}, {}})}, new int[][]{{0, 0}, {0, 0}}},
+            {new Object[]{di(new int[][]{{6}, {0, 2}, {}, {1}, {2, 5}, {1, 2}, {}})}, new int[][]{{1, 2, 3, 0, 0, 1, 1}, {1, 2, 0, 1, 2, 2, 0}}},
+            {new Object[]{di(new int[][]{{1, 4, 5}, {2}, {3}, {5}, {5}, {}})}, new int[][]{{0, 1, 1, 1, 1, 3}, {3, 1, 1, 1, 1, 0}}},
+            {new Object[]{di(new int[][]{{}, {}})}, new int[][]{{0, 0}, {0, 0}}},
+            {new Object[]{di(new int[][]{{}, {4}, {0, 4}, {5}, {1, 3}, {0}})}, new int[][]{{2, 1, 0, 1, 2, 1}, {0, 1, 2, 1, 2, 1}}},
+            {new Object[]{di(new int[][]{{}, {}})}, new int[][]{{0, 0}, {0, 0}}},
+            {new Object[]{di(new int[][]{{1}, {}, {}})}, new int[][]{{0, 1, 0}, {1, 0, 0}}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

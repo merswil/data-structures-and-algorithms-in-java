@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static List<Integer> lcpArray(String s) {
+    static int[] lcpArray(String s) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -21,18 +21,18 @@ public class Task {
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{"banana"}, Arrays.<Integer>asList(0, 1, 3, 0, 0, 2)},
-            {new Object[]{"aaaa"}, Arrays.<Integer>asList(0, 1, 2, 3)},
-            {new Object[]{"abracadabra"}, Arrays.<Integer>asList(0, 1, 4, 1, 1, 0, 3, 0, 0, 0, 2)},
-            {new Object[]{"bbaaa"}, Arrays.<Integer>asList(0, 1, 2, 0, 1)},
-            {new Object[]{"ccccbaaba"}, Arrays.<Integer>asList(0, 1, 1, 0, 2, 0, 1, 2, 3)},
-            {new Object[]{"bb"}, Arrays.<Integer>asList(0, 1)},
-            {new Object[]{"caaa"}, Arrays.<Integer>asList(0, 1, 2, 0)},
-            {new Object[]{"bbab"}, Arrays.<Integer>asList(0, 0, 1, 1)},
-            {new Object[]{"cbbcbbcaa"}, Arrays.<Integer>asList(0, 1, 0, 3, 1, 2, 0, 1, 4)},
-            {new Object[]{"aaaccb"}, Arrays.<Integer>asList(0, 2, 1, 0, 0, 1)},
-            {new Object[]{"ccbacaaacb"}, Arrays.<Integer>asList(0, 2, 1, 2, 0, 1, 0, 1, 2, 1)},
-            {new Object[]{"cbbaccbb"}, Arrays.<Integer>asList(0, 0, 1, 1, 2, 0, 3, 1)}
+            {new Object[]{"banana"}, new int[]{0, 1, 3, 0, 0, 2}},
+            {new Object[]{"aaaa"}, new int[]{0, 1, 2, 3}},
+            {new Object[]{"abracadabra"}, new int[]{0, 1, 4, 1, 1, 0, 3, 0, 0, 0, 2}},
+            {new Object[]{"bbaaa"}, new int[]{0, 1, 2, 0, 1}},
+            {new Object[]{"ccccbaaba"}, new int[]{0, 1, 1, 0, 2, 0, 1, 2, 3}},
+            {new Object[]{"bb"}, new int[]{0, 1}},
+            {new Object[]{"caaa"}, new int[]{0, 1, 2, 0}},
+            {new Object[]{"bbab"}, new int[]{0, 0, 1, 1}},
+            {new Object[]{"cbbcbbcaa"}, new int[]{0, 1, 0, 3, 1, 2, 0, 1, 4}},
+            {new Object[]{"aaaccb"}, new int[]{0, 2, 1, 0, 0, 1}},
+            {new Object[]{"ccbacaaacb"}, new int[]{0, 2, 1, 2, 0, 1, 0, 1, 2, 1}},
+            {new Object[]{"cbbaccbb"}, new int[]{0, 0, 1, 1, 2, 0, 3, 1}}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

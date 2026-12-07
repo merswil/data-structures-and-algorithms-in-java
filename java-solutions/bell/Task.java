@@ -10,47 +10,37 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Bellman–Ford with negative edges.  Cost: O(n · e)
     static Object bellmanFord(DiGraph G, Vertex src) {
+        final int INF = Integer.MAX_VALUE;
         int n = G.size();
-        // dist holds only the vertices reached so far
-        Map<Vertex, Integer> dist = new HashMap<>();
-        dist.put(src, 0);
+        int[] dist = new int[n];
+        Arrays.fill(dist, INF);
+        dist[src.getIndex()] = 0;
         // n - 1 rounds: relax every edge each round
         for (int round = 0; round < n - 1; round++) {
             for (Edge e : G.edges()) {
-                relax(dist, e);
+                int u = e.getStartPoint().getIndex();
+                int v = e.getEndPoint().getIndex();
+                int w = (int) e.getWeight();
+                if (dist[u] != INF && dist[u] + w < dist[v]) {
+                    dist[v] = dist[u] + w;
+                }
             }
         }
         // one more round that still improves something: a negative cycle
         for (Edge e : G.edges()) {
-            if (relax(dist, e)) {
+            int u = e.getStartPoint().getIndex();
+            int v = e.getEndPoint().getIndex();
+            int w = (int) e.getWeight();
+            if (dist[u] != INF && dist[u] + w < dist[v]) {
                 return "negative cycle";
             }
         }
-        // unreachable vertices get Integer.MAX_VALUE
-        List<Integer> result = new ArrayList<>();
-        for (Vertex v : G.vertices()) {
-            if (dist.containsKey(v)) {
-                result.add(dist.get(v));
-            } else {
-                result.add(Integer.MAX_VALUE);
-            }
+        // unreachable vertices keep Integer.MAX_VALUE
+        LinkedList<Integer> result = new LinkedList<Integer>();
+        for (int i = 0; i < n; i++) {
+            result.add(dist[i]);
         }
         return result;
-    }
-    // tries to improve the distance of the end of e; true when it got better
-    static boolean relax(Map<Vertex, Integer> dist, Edge e) {
-        Vertex u = e.getStartPoint();
-        Vertex v = e.getEndPoint();
-        // u is not reached yet: nothing to offer
-        if (!dist.containsKey(u)) {
-            return false;
-        }
-        int d = dist.get(u) + (int) e.getWeight();
-        if (!dist.containsKey(v) || d < dist.get(v)) {
-            dist.put(v, d);
-            return true;
-        }
-        return false;
     }
     // ===== YOUR CODE ENDS HERE =====
 
@@ -119,15 +109,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

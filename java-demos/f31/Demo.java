@@ -9,9 +9,9 @@ public class Demo {
     public static void main(String[] args) {
         int n = 4, INF = Integer.MAX_VALUE;
         int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}, {2, 3, 5}};
-        List<List<int[]>> adj = new ArrayList<>();
+        List<List<int[]>> adj = new LinkedList<>();
         for (int i = 0; i < n; i++)
-            adj.add(new ArrayList<>());
+            adj.add(new LinkedList<>());
         for (int[] e : edges)
             adj.get(e[0]).add(new int[] {e[1], e[2]});
 

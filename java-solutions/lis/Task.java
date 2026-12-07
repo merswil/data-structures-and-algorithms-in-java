@@ -9,19 +9,19 @@ import java.util.*;
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Longest increasing subsequence.  Cost: O(n²)
-    static int lisLength(List<Integer> arr) {
-        // len.get(i) = longest increasing subsequence that ends at position i
-        List<Integer> len = new ArrayList<>();
+    static int lisLength(int[] arr) {
+        // len[i] = longest increasing subsequence that ends at arr[i]
+        int[] len = new int[arr.length];
         int best = 0;
-        for (int i = 0; i < arr.size(); i++) {
-            len.add(1);
+        for (int i = 0; i < arr.length; i++) {
+            len[i] = 1;
             for (int j = 0; j < i; j++) {
                 // arr[i] can extend a subsequence that ends at arr[j]
-                if (arr.get(j) < arr.get(i)) {
-                    len.set(i, Math.max(len.get(i), len.get(j) + 1));
+                if (arr[j] < arr[i]) {
+                    len[i] = Math.max(len[i], len[j] + 1);
                 }
             }
-            best = Math.max(best, len.get(i));
+            best = Math.max(best, len[i]);
         }
         return best;
     }
@@ -29,24 +29,24 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return lisLength((List<Integer>) a[0]);
+        return lisLength((int[]) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<Integer>asList(10, 9, 2, 5, 3, 7, 101, 18)}, 4},
-            {new Object[]{new ArrayList<Integer>()}, 0},
-            {new Object[]{Arrays.<Integer>asList(5, 4, 3)}, 1},
-            {new Object[]{Arrays.<Integer>asList(2, 16, 15, 10, 18, 23, 27, 29, 15, 30, 11, 23)}, 7},
-            {new Object[]{Arrays.<Integer>asList(20, 17, 10, 27, 13, 22, 16, 13, 5)}, 3},
-            {new Object[]{Arrays.<Integer>asList(14, 24, 7, 20, 21, 5, 29)}, 4},
-            {new Object[]{Arrays.<Integer>asList(24, 8, 26, 4, 20, 21)}, 3},
-            {new Object[]{Arrays.<Integer>asList(28, 13, 1)}, 1},
-            {new Object[]{Arrays.<Integer>asList(1, 8, 22, 9, 3, 20, 7, 24, 18, 7, 28, 7)}, 6},
-            {new Object[]{Arrays.<Integer>asList(13, 16, 7, 5, 8, 27, 24, 19, 30)}, 4},
-            {new Object[]{Arrays.<Integer>asList(16, 5, 21, 21, 26)}, 3},
-            {new Object[]{Arrays.<Integer>asList(5)}, 1},
-            {new Object[]{Arrays.<Integer>asList(8, 23, 8, 19, 17)}, 2}
+            {new Object[]{new int[]{10, 9, 2, 5, 3, 7, 101, 18}}, 4},
+            {new Object[]{new int[]{}}, 0},
+            {new Object[]{new int[]{5, 4, 3}}, 1},
+            {new Object[]{new int[]{2, 16, 15, 10, 18, 23, 27, 29, 15, 30, 11, 23}}, 7},
+            {new Object[]{new int[]{20, 17, 10, 27, 13, 22, 16, 13, 5}}, 3},
+            {new Object[]{new int[]{14, 24, 7, 20, 21, 5, 29}}, 4},
+            {new Object[]{new int[]{24, 8, 26, 4, 20, 21}}, 3},
+            {new Object[]{new int[]{28, 13, 1}}, 1},
+            {new Object[]{new int[]{1, 8, 22, 9, 3, 20, 7, 24, 18, 7, 28, 7}}, 6},
+            {new Object[]{new int[]{13, 16, 7, 5, 8, 27, 24, 19, 30}}, 4},
+            {new Object[]{new int[]{16, 5, 21, 21, 26}}, 3},
+            {new Object[]{new int[]{5}}, 1},
+            {new Object[]{new int[]{8, 23, 8, 19, 17}}, 2}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

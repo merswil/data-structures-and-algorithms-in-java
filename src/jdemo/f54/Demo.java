@@ -6,14 +6,14 @@ import java.util.*;
  * Part 3 runs the text through the automaton.
  */
 public class Demo {
-    static List<int[]> next = new ArrayList<>();  // next.get(node)[letter] = child node or -1
-    static List<List<String>> out = new ArrayList<>();
-    static List<String> label = new ArrayList<>();
+    static List<int[]> next = new LinkedList<>();  // next.get(node)[letter] = child node or -1
+    static List<List<String>> out = new LinkedList<>();
+    static List<String> label = new LinkedList<>();
     static int newNode(String s) {
         int[] row = new int[26];
         Arrays.fill(row, -1);
         next.add(row);
-        out.add(new ArrayList<>());
+        out.add(new LinkedList<>());
         label.add(s);
         return next.size() - 1;
     }
@@ -36,7 +36,7 @@ public class Demo {
 
         // failure link of node = node of the longest proper suffix that is also a prefix of some key
         int[] fail = new int[next.size()];
-        Deque<Integer> q = new ArrayDeque<>();
+        Deque<Integer> q = new LinkedList<>();
         for (int c = 0; c < 26; c++) {
             int v = next.get(0)[c];
             if (v == -1)

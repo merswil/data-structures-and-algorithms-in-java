@@ -12,33 +12,33 @@ public class Task {
     static List<Integer> kmpSearch(String text, String pat) {
         int m = pat.length();
         // prefix function of the pattern
-        List<Integer> f = new ArrayList<>(Collections.nCopies(m, 0));
+        int[] f = new int[m];
         int k = 0;
         for (int i = 1; i < m; i++) {
             while (k > 0 && pat.charAt(i) != pat.charAt(k)) {
-                k = f.get(k - 1);
+                k = f[k - 1];
             }
             if (pat.charAt(i) == pat.charAt(k)) {
                 k++;
             }
-            f.set(i, k);
+            f[i] = k;
         }
-        List<Integer> result = new ArrayList<>();
+        LinkedList<Integer> L = new LinkedList<Integer>();  // collect the results
         k = 0;
         for (int i = 0; i < text.length(); i++) {
             while (k > 0 && text.charAt(i) != pat.charAt(k)) {
-                k = f.get(k - 1);
+                k = f[k - 1];
             }
             if (text.charAt(i) == pat.charAt(k)) {
                 k++;
             }
             if (k == m) {
                 // a full match ends at i
-                result.add(i - k + 1);
-                k = f.get(k - 1);
+                L.add(i - k + 1);
+                k = f[k - 1];
             }
         }
-        return result;
+        return L;
     }
     // ===== YOUR CODE ENDS HERE =====
 

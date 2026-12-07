@@ -10,29 +10,36 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // Maximum bipartite matching.  Cost: O(n · e)
     static int maxMatching(Graph G, int L) {
-        // vertices 0 .. L-1 are the left side, the others the right side
-        // matchOf = the left vertex matched to a right vertex (not in the map = free)
-        Map<Vertex, Vertex> matchOf = new HashMap<>();
+        // vertices 0 .. L-1 are the left side, vertices L .. n-1 the right side
+        int n = G.size();
+        Vertex[] byIndex = new Vertex[n];
+        for (Vertex v : G.vertices()) {
+            byIndex[v.getIndex()] = v;
+        }
+        // matchOf[r] = left vertex matched to right vertex r, -1 = free
+        int[] matchOf = new int[n];  // matchOf[r] = left vertex matched to right vertex r
+        Arrays.fill(matchOf, -1);
         int size = 0;
-        for (Vertex x : G.vertices()) {
-            // try to find an augmenting path starting from the left vertex x
-            if (x.getIndex() < L && augment(x, new HashSet<Vertex>(), matchOf)) {
+        for (int x = 0; x < L; x++) {
+            // try to find an augmenting path starting from the free left vertex x
+            if (augment(byIndex[x], new boolean[n], matchOf, byIndex)) {
                 size++;
             }
         }
         return size;
     }
     // DFS for an augmenting path from x
-    static boolean augment(Vertex x, Set<Vertex> seen, Map<Vertex, Vertex> matchOf) {
+    static boolean augment(Vertex x, boolean[] seen, int[] matchOf, Vertex[] byIndex) {
         for (Vertex y : x.neighbors()) {
+            int yi = y.getIndex();
             // each right vertex is tried once per search
-            if (seen.contains(y)) {
+            if (seen[yi]) {
                 continue;
             }
-            seen.add(y);
+            seen[yi] = true;
             // y is free, or its partner can move to another vertex: flip the path
-            if (!matchOf.containsKey(y) || augment(matchOf.get(y), seen, matchOf)) {
-                matchOf.put(y, x);
+            if (matchOf[yi] == -1 || augment(byIndex[matchOf[yi]], seen, matchOf, byIndex)) {
+                matchOf[yi] = x.getIndex();
                 return true;
             }
         }
@@ -105,15 +112,17 @@ public class Task {
         if (!(o instanceof AbstractGraph))
             return o;
         AbstractGraph g = (AbstractGraph) o;
-        List<List<Integer>> r = new ArrayList<List<Integer>>();
+        int[][] r = new int[g.size()][];
         for (Vertex v : g.vertices()) {
-            List<Integer> l = new ArrayList<Integer>();
+            int k = 0;
             for (Vertex w : v.neighbors())
-                l.add(w.getIndex());
-            Collections.sort(l);
-            while (r.size() <= v.getIndex())
-                r.add(null);
-            r.set(v.getIndex(), l);
+                k++;
+            int[] a = new int[k];
+            k = 0;
+            for (Vertex w : v.neighbors())
+                a[k++] = w.getIndex();
+            Arrays.sort(a);
+            r[v.getIndex()] = a;
         }
         return r;
     }

@@ -53,7 +53,7 @@ var EXS = [
   { id: 'comp', w: 2, lvl: 1, title: 'Count connected components', name: 'countComponents', params: [{ n: 'adj', t: 'int[][]' }], ret: 'int',
     statement: '<p>Undirected graph as adjacency lists (both directions stored). Return the number of connected components. An isolated vertex is a component of its own.</p>',
     example: 'countComponents([[1],[0],[],[4],[3]])  →  3',
-    hints: ['Keep a seen set or list.', 'Loop over all vertices; each time you meet an unseen vertex, you found a new component: count it and DFS/BFS to mark the whole component.'],
+    hints: ['Keep a seen array.', 'Loop over all vertices; each time you meet an unseen vertex, you found a new component: count it and DFS/BFS to mark the whole component.'],
     solJS: 'function countComponents(adj) {\n  const seen = new Array(adj.length).fill(false);\n  function visit(v) { seen[v] = true; for (const w of adj[v]) if (!seen[w]) visit(w); }\n  let count = 0;\n  for (let v = 0; v < adj.length; v++) if (!seen[v]) { count++; visit(v); }\n  return count;\n}',
     solJava: 'static int countComponents(int[][] adj) {\n    boolean[] seen = new boolean[adj.length];\n    int count = 0;\n    for (int v = 0; v < adj.length; v++) if (!seen[v]) { count++; visit(adj, v, seen); }\n    return count;\n}\nstatic void visit(int[][] adj, int v, boolean[] seen) {\n    seen[v] = true;\n    for (int w : adj[v]) if (!seen[w]) visit(adj, w, seen);\n}',
     cx: 'O(V + E)', tests: function (r) { return [[[[1], [0], [], [4], [3]]], [[[]]], [[[1], [0, 2], [1]]]].concat(many(12, function () { return [undAdj(r, ri(r, 1, 10), 0.08 + r() * 0.15)]; })); } },
@@ -131,7 +131,7 @@ var EXS = [
     cx: 'O(n²) time and space (O(n) space is possible)', tests: function () { var t = []; for (var i = 1; i <= 10; i++) t.push([i]); return t.concat([[20], [50], [100]]); } },
 
   { id: 'pref', w: 5, lvl: 2, title: 'KMP prefix function', name: 'prefixFunction', params: [{ n: 'p', t: 'String' }], ret: 'int[]',
-    statement: '<p>For a non-empty string p return the list f where <code>f[i]</code> is the length of the longest proper border of <code>p[0..i]</code>, that is, the longest string that is both a proper prefix and a suffix of that part. It is the table KMP uses to decide how far to shift after a mismatch.</p>',
+    statement: '<p>For a non-empty string p return the array f where <code>f[i]</code> is the length of the longest proper border of <code>p[0..i]</code>, that is, the longest string that is both a proper prefix and a suffix of that part. It is the table KMP uses to decide how far to shift after a mismatch.</p>',
     example: 'prefixFunction("ababc")  →  [0, 0, 1, 2, 0]',
     hints: ['Keep k = length of the current border, starting with 0; f[0] = 0.', 'For each i ≥ 1: while k > 0 and p[i] ≠ p[k], set k = f[k − 1] (fall back to a shorter border).', 'If p[i] = p[k] then k++. Store f[i] = k.'],
     solJS: 'function prefixFunction(p) {\n  const f = new Array(p.length).fill(0);\n  let k = 0;\n  for (let i = 1; i < p.length; i++) {\n    while (k > 0 && p[i] !== p[k]) k = f[k - 1];   // fall back to a shorter border\n    if (p[i] === p[k]) k++;\n    f[i] = k;\n  }\n  return f;\n}',
@@ -172,7 +172,7 @@ EXS.forEach(function (e) {
   var sp = GR.SPEC[e.id];
   if (!sp) return;
   e.tra = sp; e.solJava = GR.SOL[e.id]; e.jsOnly = false;
-  var note = 'Wherever the statement or the example describes the graph as adjacency lists (adj) or as edges [u, v, w], your method receives that same graph as a course-library object G (package fi.uef.cs.tra); the lists are only used to describe it. G is built in vertex order 0 … n−1: v.getIndex() is the vertex number (use it as a key in your own Map or as a position in a List), G.vertices() lists all vertices, v.neighbors() the vertices next to v, v.edges() or G.edges() the Edge objects (e.getStartPoint(), e.getEndPoint(), e.getWeight()), and v.setColor(…) / getColor() work with Graph.WHITE, GRAY and BLACK. Colours start undefined, so set them yourself first.';
+  var note = 'Wherever the statement or the example describes the graph as adjacency lists (adj) or as edges [u, v, w], your method receives that same graph as a course-library object G (package fi.uef.cs.tra); the lists are only used to describe it. G is built in vertex order 0 … n−1: v.getIndex() is the vertex number (use it to index your own arrays), G.vertices() lists all vertices, v.neighbors() the vertices next to v, v.edges() or G.edges() the Edge objects (e.getStartPoint(), e.getEndPoint(), e.getWeight()), and v.setColor(…) / getColor() work with Graph.WHITE, GRAY and BLACK. Colours start undefined, so set them yourself first.';
   if (sp.k === 'bip') note += ' Vertices 0 … L−1 are the left side and L … n−1 the right side (right vertex r is vertex L + r).';
   if (sp.k === 'perf') note += ' Vertices 0 … n−1 are the left side and n … 2n−1 the right side (right vertex r is vertex n + r).';
   if (sp.ret) note += ' Return a new graph; it is compared as sorted adjacency lists.';
@@ -182,6 +182,8 @@ EXS.forEach(function (e) {
 var SIMPLE = require('./exsimple.js');
 EXS.forEach(function (e) { if (SIMPLE[e.id]) e.solJava = SIMPLE[e.id]; });
 var LIST = require('./exlist.js');
+/* ArrayList is not a lecture structure: the lecture's list is LinkedList */
+EXS.forEach(function (e) { if (!LIST[e.id] && SIMPLE[e.id]) e.solJava = e.solJava.replace(/ArrayList/g, 'LinkedList'); });
 EXS.forEach(function (e) { if (LIST[e.id]) e.solJava = SIMPLE[e.id].split('\n')[0] + '\n' + LIST[e.id]; });
 var COST = require('./excost.js');
 EXS.forEach(function (e) { if (COST[e.id]) e.cx = COST[e.id]; });

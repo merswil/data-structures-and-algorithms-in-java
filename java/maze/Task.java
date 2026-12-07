@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int mazeSteps(List<String> grid) {
+    static int mazeSteps(String[] grid) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,25 +16,25 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return mazeSteps((List<String>) a[0]);
+        return mazeSteps((String[]) a[0]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<String>asList("..#", "#..", "...")}, 4},
-            {new Object[]{Arrays.<String>asList(".#", "#.")}, -1},
-            {new Object[]{Arrays.<String>asList(".")}, 0},
-            {new Object[]{Arrays.<String>asList("....", "....", "###.", "#.##", "....", ".##.")}, -1},
-            {new Object[]{Arrays.<String>asList(".#", "..", "..", "..", "..", ".#")}, -1},
-            {new Object[]{Arrays.<String>asList("..#..", "##.#.", "#.#.#", "#....", ".....", "#....")}, -1},
-            {new Object[]{Arrays.<String>asList("##.", ".##")}, -1},
-            {new Object[]{Arrays.<String>asList(".#", "..")}, 2},
-            {new Object[]{Arrays.<String>asList("....##", ".#....", "..##.#", "......")}, 8},
-            {new Object[]{Arrays.<String>asList(".#...", ".#..#", "#..#.", "...#.", "..##.")}, -1},
-            {new Object[]{Arrays.<String>asList("...", "...", "...", "##.")}, 5},
-            {new Object[]{Arrays.<String>asList(".#.", "#..", "...")}, -1},
-            {new Object[]{Arrays.<String>asList("..#..#", "..#..#", "##....", "....#.", "...#..")}, -1},
-            {new Object[]{Arrays.<String>asList("....#.", "#..#..", "#...##", "#.....", "....#.", "..##..")}, 10}
+            {new Object[]{new String[]{"..#", "#..", "..."}}, 4},
+            {new Object[]{new String[]{".#", "#."}}, -1},
+            {new Object[]{new String[]{"."}}, 0},
+            {new Object[]{new String[]{"....", "....", "###.", "#.##", "....", ".##."}}, -1},
+            {new Object[]{new String[]{".#", "..", "..", "..", "..", ".#"}}, -1},
+            {new Object[]{new String[]{"..#..", "##.#.", "#.#.#", "#....", ".....", "#...."}}, -1},
+            {new Object[]{new String[]{"##.", ".##"}}, -1},
+            {new Object[]{new String[]{".#", ".."}}, 2},
+            {new Object[]{new String[]{"....##", ".#....", "..##.#", "......"}}, 8},
+            {new Object[]{new String[]{".#...", ".#..#", "#..#.", "...#.", "..##."}}, -1},
+            {new Object[]{new String[]{"...", "...", "...", "##."}}, 5},
+            {new Object[]{new String[]{".#.", "#..", "..."}}, -1},
+            {new Object[]{new String[]{"..#..#", "..#..#", "##....", "....#.", "...#.."}}, -1},
+            {new Object[]{new String[]{"....#.", "#..#..", "#...##", "#.....", "....#.", "..##.."}}, 10}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

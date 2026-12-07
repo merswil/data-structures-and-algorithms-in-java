@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Task {
     // ===== YOUR CODE STARTS HERE =====
-    static int binarySearchCost(List<Integer> arr, int key) {
+    static int binarySearchCost(int[] arr, int key) {
         // TODO: write your solution here
         throw new UnsupportedOperationException("TODO");
     }
@@ -16,24 +16,24 @@ public class Task {
 
 
     static Object run(Object[] a) {
-        return binarySearchCost((List<Integer>) a[0], (int) a[1]);
+        return binarySearchCost((int[]) a[0], (int) a[1]);
     }
 
     public static void main(String[] args) {
         Object[][] tests = {
-            {new Object[]{Arrays.<Integer>asList(1, 3, 5, 7, 9, 11, 13), 13}, 3},
-            {new Object[]{Arrays.<Integer>asList(1, 3, 5, 7, 9, 11, 13), 4}, 3},
-            {new Object[]{new ArrayList<Integer>(), 5}, 0},
-            {new Object[]{Arrays.<Integer>asList(1, 2, 23, 40, 50, 52, 58), 40}, 1},
-            {new Object[]{Arrays.<Integer>asList(11, 22, 24, 41), 53}, 3},
-            {new Object[]{Arrays.<Integer>asList(4, 16, 21, 22, 27, 35, 42, 48, 50, 51, 52, 53, 55, 60), 4}, 3},
-            {new Object[]{Arrays.<Integer>asList(21), 20}, 1},
-            {new Object[]{Arrays.<Integer>asList(33, 54), 54}, 2},
-            {new Object[]{Arrays.<Integer>asList(12, 13, 21, 25, 30, 34, 52), 13}, 2},
-            {new Object[]{Arrays.<Integer>asList(2, 4, 5, 8, 13, 14, 15, 34, 41, 53, 58), 44}, 3},
-            {new Object[]{Arrays.<Integer>asList(31, 36), 31}, 1},
-            {new Object[]{Arrays.<Integer>asList(51, 54), 8}, 1},
-            {new Object[]{Arrays.<Integer>asList(2, 10, 13, 20, 25, 26, 27, 28, 34, 44, 46, 49, 51), 49}, 3}
+            {new Object[]{new int[]{1, 3, 5, 7, 9, 11, 13}, 13}, 3},
+            {new Object[]{new int[]{1, 3, 5, 7, 9, 11, 13}, 4}, 3},
+            {new Object[]{new int[]{}, 5}, 0},
+            {new Object[]{new int[]{1, 2, 23, 40, 50, 52, 58}, 40}, 1},
+            {new Object[]{new int[]{11, 22, 24, 41}, 53}, 3},
+            {new Object[]{new int[]{4, 16, 21, 22, 27, 35, 42, 48, 50, 51, 52, 53, 55, 60}, 4}, 3},
+            {new Object[]{new int[]{21}, 20}, 1},
+            {new Object[]{new int[]{33, 54}, 54}, 2},
+            {new Object[]{new int[]{12, 13, 21, 25, 30, 34, 52}, 13}, 2},
+            {new Object[]{new int[]{2, 4, 5, 8, 13, 14, 15, 34, 41, 53, 58}, 44}, 3},
+            {new Object[]{new int[]{31, 36}, 31}, 1},
+            {new Object[]{new int[]{51, 54}, 8}, 1},
+            {new Object[]{new int[]{2, 10, 13, 20, 25, 26, 27, 28, 34, 44, 46, 49, 51}, 49}, 3}
         };
         int passed = 0;
         for (int i = 0; i < tests.length; i++) {

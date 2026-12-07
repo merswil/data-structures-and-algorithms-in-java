@@ -10,14 +10,14 @@ public class Task {
     // ===== YOUR CODE STARTS HERE =====
     // How many calls does naive Fibonacci make.  Cost: O(n)
     static int fibCalls(int n) {
-        // c.get(i) = number of calls fib(i) makes, itself included
-        List<Integer> c = new ArrayList<>();
-        c.add(1);
-        c.add(1);
+        // c[i] = number of calls fib(i) makes, itself included
+        int[] c = new int[Math.max(2, n + 1)];
+        c[0] = 1;
+        c[1] = 1;
         for (int i = 2; i <= n; i++) {
-            c.add(1 + c.get(i - 1) + c.get(i - 2));
+            c[i] = 1 + c[i - 1] + c[i - 2];
         }
-        return c.get(n);
+        return c[n];
     }
     // ===== YOUR CODE ENDS HERE =====
 
