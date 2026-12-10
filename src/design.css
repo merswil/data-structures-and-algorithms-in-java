@@ -444,3 +444,20 @@ pre.code,.runout pre.code,.jout,.exout.jout,.ex-example{max-height:none!importan
 .topbar,.subtabs,.timer{position:static!important}
 .panel[data-p=theory]>div:not([class]){position:static!important}
 .defcard{transform:none!important}
+
+/* TRA library page */
+.trahero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:22px;align-items:start;margin:10px 0 6px}
+.trahero h3{margin-top:0}.trahero p{max-width:none}
+.tralines{display:grid;gap:10px}
+.tralines div{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tralines span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#0b1118;font-weight:800}
+.tw2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.trastep{background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:6px 18px 14px}
+.trastep h4{margin:12px 0 6px}.trastep ol{padding-left:20px;margin:6px 0}.trastep li{margin:7px 0;line-height:1.5}.trastep p{max-width:none}
+.tratable td:first-child{white-space:nowrap;color:var(--accent)}
+.tratable code{font-size:.88em}
+.pitfalls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pitfalls div{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:10px 14px}
+.pitfalls b{display:block;margin-bottom:4px}.pitfalls p{margin:0;max-width:none;font-size:.93em;line-height:1.5}
+.traex{margin:16px 0}
+@media(max-width:800px){.trahero{grid-template-columns:1fr}}

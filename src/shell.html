@@ -16,6 +16,7 @@
   <a class="brand" href="#home"><span class="brand-mark">{J}</span><span class="brand-name">DSA in <b>Java</b></span></a>
   <nav class="topnav" id="topnav" aria-label="Sections">
     <a href="#home" data-top="home">Course</a>
+    <a href="#tra" data-top="tra">TRA library</a>
     <a href="#code" data-top="code">Exercises</a>
     <a href="#quiz" data-top="quiz">Quiz</a>
     <a href="#bank" data-top="bank">Past exams</a>
@@ -30,6 +31,7 @@
 <div class="scrim" id="scrim"></div>
 <nav class="rail" aria-label="Topics">
   <a href="#home" class="navtop">Start here</a>
+  <a href="#tra" class="navtop">TRA library<small>install it, learn it, try it</small></a>
   <a href="#cheat" class="navtop">Cheat sheet<small>every algorithm on one page</small></a>
   <input id="navSearch" type="search" placeholder="Find a topic …" aria-label="Find a topic">
   <div id="navTopics"></div>
@@ -85,6 +87,7 @@
   <h3>How to use the lab</h3>
   <p>Every lab has the same controls. <b>Next</b> and <b>Back</b> move one step; the yellow bar above the picture says in words what just happened and why. <b>Play</b> runs the steps automatically, and the slider jumps anywhere. Most labs also let you change the input (the graph, a word, the numbers) and rebuild the run at once.</p>
   <p>A good routine for each topic is: read the short theory, predict the next step before pressing Next, finish the lab, run and change the program, solve the exercises, then close the page and do the practice question on paper before opening its solution. In the exam you earn marks for visible steps, so always write the table or the level sums, not only the final answer.</p>
+  <div class="callout"><b class="t">New to the TRA library? <a href="#tra">Start with the TRA library page</a>: what it is, how to install it, and runnable examples.</b></div>
   <div class="callout"><b class="t">About the Java answers</b>Code uses the course library <code>fi.uef.cs.tra</code> (<code>tra2017.jar</code>): <code>DiGraph</code> and <code>Graph</code> hold <code>Vertex</code> objects. The colours are the constants <code>DiGraph.WHITE</code>, <code>DiGraph.GRAY</code>, <code>DiGraph.BLACK</code> (for an undirected <code>Graph</code>, <code>Graph.WHITE</code> and so on), and the colour of a new vertex is undefined, so every method sets all colours first. The Java answers on this page were compiled and run against the real jar.</div>
   <h3>Exam tasks and where to practise</h3>
   <div class="tw"><table><thead><tr><th>Typical exam task</th><th>Topic tabs</th></tr></thead><tbody>
@@ -291,6 +294,12 @@
 </section>
 
 <!-- ============================ EXAM ============================ -->
+<section class="page" id="tra">
+  <span class="pill">Start here</span><h2>The TRA library: what it is and how to use it</h2>
+  <p class="lede">Every Java answer in this course uses the course library <b>fi.uef.cs.tra</b>. This page explains what it is, how to install it, what each class does, and lets you run small programs with it.</p>
+  <div id="traBox"></div>
+</section>
+
 <section class="page" id="cheat">
   <span class="pill">Reference</span><h2>Cheat sheet and glossary</h2>
   <p class="lede">Every algorithm of the course: the idea in one line, what it costs, and what the exam asks. Click a row to open its topic. Below it is the glossary: every definition of the course, searchable.</p>

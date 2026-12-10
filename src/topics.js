@@ -334,6 +334,7 @@ function appInit() {
   buildHome();
   buildCheat();
   buildGlossary();
+  if (typeof traPage === 'function') traPage();
   refreshProgress();
 }
 
