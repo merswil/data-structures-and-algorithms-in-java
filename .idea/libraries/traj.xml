@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="traj">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/tra-graphs/traj.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
